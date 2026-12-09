@@ -1,0 +1,225 @@
+<!doctype html>
+<!--
+  Where Dreams Are Sewn — front-end prototype
+  index.html  : page structure only
+  style.css   : all styling
+  app.js      : all behaviour
+  data.json   : all data (concepts, palette, measurements, projects, pattern pieces and formulas)
+
+  data.json is loaded with fetch(), so open this folder with a local server
+  (VS Code Live Server works). Opening index.html straight from disk (file://) will not load the JSON.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where Dreams Are Sewn — Fashion Design Atelier</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Top navigation -->
+      <aside class="rail">
+        <div class="brand">
+          Where<br>Dreams Are <em>Sewn.</em>
+          <small>digital fashion atelier</small>
+        </div>
+        <nav class="nav">
+          <button class="active" data-tab="home"><b>01</b> Home</button>
+          <button data-tab="pattern"><b>02</b> Pattern Making</button>
+          <button data-tab="design"><b>03</b> Fashion Design</button>
+          <button data-tab="portfolio"><b>04</b> Portfolio</button>
+        </nav>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="crumb">Atelier / <span id="crumbLabel">Home</span></div>
+          <div class="top-actions">
+            <button class="pill" id="resetBtn">Reset</button>
+            <button class="pill primary" id="exportBtn">Export visuals</button>
+          </div>
+        </header>
+
+        <!-- ============ HOME ============ -->
+        <section class="page" id="homePage">
+          <div class="hero">
+            <div>
+              <div class="eyebrow">Where Dreams Are Sewn / digital atelier</div>
+              <h1>Ideas become<br><em>form.</em></h1>
+            </div>
+            <p>A professional workspace for developing garment ideas, testing proportions, drafting patterns, and building a visual record of your design practice.</p>
+          </div>
+          <div class="home-cards">
+            <article class="home-card" data-home-tab="pattern">
+              <div class="eyebrow">01 / Build the block</div>
+              <h2>Pattern Making</h2>
+              <p>Pick a project, enter body measurements, and watch the front, back and sleeve pieces redraw.</p>
+            </article>
+            <article class="home-card" data-home-tab="design">
+              <div class="eyebrow">02 / Shape the look</div>
+              <h2>Fashion Design</h2>
+              <p>Combine modular collars, sleeves, skirts, details, fabrics, and colors into a concept study.</p>
+            </article>
+            <article class="home-card" data-home-tab="portfolio">
+              <div class="eyebrow">03 / Keep the work</div>
+              <h2>Portfolio</h2>
+              <p>Upload a design sketch and a final garment image for each project to build your visual archive.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ FASHION DESIGN ============ -->
+        <section class="page hidden" id="designPage">
+          <div class="hero">
+            <div>
+              <div class="eyebrow">AI fashion design simulator</div>
+              <h1>Shape the<br><em>unseen.</em></h1>
+            </div>
+            <p>Translate instinct into a considered visual language. Explore silhouette, material, color, and detail in one focused digital studio.</p>
+          </div>
+          <div class="tab-switch">
+            <button class="active">Design workspace</button>
+            <button>Reference board</button>
+            <button>Design notes</button>
+          </div>
+          <div class="design-grid">
+            <div class="canvas-card" id="canvasCard">
+              <div class="canvas-meta">
+                <span id="canvasTag"></span>
+                <span>Maison Forme / 2026</span>
+              </div>
+              <div class="look" id="look"></div>
+              <div class="canvas-title">
+                <h2 id="lookTitle"></h2>
+                <p id="lookSubtitle"></p>
+              </div>
+              <div class="view-toggle">
+                <button class="active" data-view="model">On model</button>
+                <button data-view="flat">Flat sketch</button>
+                <button data-view="detail">Detail</button>
+              </div>
+            </div>
+            <aside class="panel" id="designPanel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-kicker">Live parameters</div>
+                  <h3>Design DNA</h3>
+                </div>
+                <span class="panel-kicker" id="savedState">Unsaved</span>
+              </div>
+              <!-- Chip groups and construction modules are built from data.json -->
+              <div id="designControls"></div>
+              <div class="control-group">
+                <div class="control-label">Pleat volume <span id="volumeValue"></span></div>
+                <input class="range" id="volume" type="range" min="15" max="95">
+              </div>
+              <div class="control-group">
+                <div class="control-label">Color palette</div>
+                <div class="swatches" id="swatches"></div>
+              </div>
+              <div class="description">
+                <strong id="descTitle"></strong>
+                <span id="description"></span>
+              </div>
+              <div class="action-row">
+                <button id="randomBtn">Random inspiration</button>
+                <button class="secondary" id="saveBtn">Save design</button>
+              </div>
+            </aside>
+          </div>
+          <div class="concepts" id="conceptGrid"></div>
+        </section>
+
+        <!-- ============ PATTERN MAKING ============ -->
+        <section class="page hidden" id="patternPage">
+          <div class="hero">
+            <div>
+              <div class="eyebrow">Pattern making / live draft</div>
+              <h1>Fit the<br><em>form.</em></h1>
+            </div>
+            <p>Choose a project, then enter measurements in inches or centimeters. Formulas run in inches from data.json and every piece redraws as you type.</p>
+          </div>
+
+          <div class="pattern-layout">
+            <div class="pattern-card">
+              <div class="panel-kicker">Project</div>
+              <div class="chips project-tabs" id="projectTabs"></div>
+              <h2 id="patternProjectName"></h2>
+              <p id="patternProjectDesc"></p>
+              <div class="piece-tabs" id="pieceTabs"></div>
+              <div class="piece-grid" id="pieceGrid"></div>
+              <div class="draft-key">
+                <span>construction / guide</span>
+                <span>dart / shaping</span>
+                <span>drag a dot to move a point</span>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-kicker">Client profile</div>
+                  <h3>Body measurements</h3>
+                </div>
+                <div class="unit-switch">
+                  <button data-unit="in">in</button>
+                  <button data-unit="cm">cm</button>
+                </div>
+              </div>
+              <div class="measure-grid full" id="measureGrid"></div>
+
+              <div class="panel-subhead">Project options · <span id="optionsFor"></span></div>
+              <div class="measure-grid full" id="optionGrid"></div>
+
+              <div class="calculation-note" id="derivedNote"></div>
+              <div class="calc-list" id="calcList"></div>
+
+              <label class="upload">
+                ＋ Import pattern template (.json)
+                <input type="file" id="patternUpload" accept=".json,application/json">
+              </label>
+              <div class="small-note" id="uploadNote">
+                A template uses the same "projects" and "pieces" format as data.json. Imported projects appear as new tabs.
+              </div>
+              <div class="action-row">
+                <button id="downloadPattern">Export draft (SVG 1:1)</button>
+                <button class="secondary" id="resetMeasurements">Reset values</button>
+              </div>
+              <div class="action-row">
+                <button class="secondary" id="resetPoints">Reset points</button>
+                <button class="secondary" id="downloadData">Download data.json</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============ PORTFOLIO ============ -->
+        <section class="page hidden" id="portfolioPage">
+          <div class="hero">
+            <div>
+              <div class="eyebrow">Archive / project portfolio</div>
+              <h1>Keep the<br><em>evidence.</em></h1>
+            </div>
+            <p>Upload a sketch and a final garment image from the website side. Projects are stored in this browser for now, so you can prototype your portfolio before connecting a database.</p>
+          </div>
+          <div class="portfolio-upload">
+            <div class="panel-kicker">Add project</div>
+            <div class="measure-grid">
+              <div class="measure"><label>Project title</label><input id="projectTitle" value="Untitled study"></div>
+              <div class="measure"><label>Short description</label><input id="projectDescription" value="A study in proportion and material."></div>
+            </div>
+            <div class="measure-grid">
+              <div class="measure"><label>Design sketch</label><input type="file" id="sketchUpload" accept="image/*"></div>
+              <div class="measure"><label>Final look</label><input type="file" id="finalUpload" accept="image/*"></div>
+            </div>
+            <button class="pill primary" id="addProject">Add to portfolio</button>
+            <div class="small-note">For this prototype, images are stored locally in your browser. A production version should upload them to cloud storage through a backend.</div>
+          </div>
+          <div class="portfolio-grid" id="portfolioGrid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

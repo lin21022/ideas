@@ -1,0 +1,1517 @@
+/* Global color tokens: clean white, baby blue, soft gray-blue, and charcoal. */ :root {
+  --ink: #2d373b;
+  --muted: #7b898e;
+  --paper: #fbfdfd;
+  --paper-2: #edf5f6;
+  --rose: #b8dce5;
+  --rose-deep: #6d9eaa;
+  --blue: #c4e4eb;
+  --blue-deep: #6d98a2;
+  --line: rgba(38, 37, 38, 0.16);
+  --shadow: 0 18px 60px rgba(75, 105, 112, 0.1);
+}
+/* Apply predictable box sizing to every element. */
+* {
+  box-sizing:border-box
+}
+/* Smooth scrolling for navigation. */
+html {
+  scroll-behavior:smooth
+}
+/* Global page background, text, and default typography. */
+body {
+  /* Outer spacing. */
+  margin:0;
+  /* Background color or image. */
+  background:var(--paper);
+  /* Text color. */
+  color:var(--ink);
+  /* Font choice. */
+  font-family:Arial,Helvetica,sans-serif;
+  /* Text size. */
+  font-size:14px;
+  /* Character spacing. */
+  letter-spacing:.01em
+}
+button,input,select {
+  font:inherit
+}
+button {
+  /* Mouse cursor. */
+  cursor:pointer
+}
+/* Main application wrapper. */
+.app {
+  /* Minimum height. */
+  min-height:100vh;
+  /* Layout mode. */
+  display:block
+}
+/* Top navigation bar. */
+.rail {
+  /* Background color or image. */
+  background:#303033;
+  /* Text color. */
+  color:#fbf9f3;
+  /* Inner spacing. */
+  padding:16px 28px;
+  /* Layout mode. */
+  display:flex;
+  /* Cross-axis alignment. */
+  align-items:center;
+  /* Space between children. */
+  gap:34px;
+  /* Positioning behavior. */
+  position:sticky;
+  /* Top offset. */
+  top:0;
+  /* Element height. */
+  height:auto;
+  /* Layer order. */
+  z-index:8
+}
+.rail .rail-rule,.rail .rail-footer,.rail .eyebrow {
+  /* Layout mode. */
+  display:none
+}
+/* Website title and brand lockup. */
+.brand {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text size. */
+  font-size:26px;
+  /* Character spacing. */
+  letter-spacing:-.04em;
+  /* Text line spacing. */
+  line-height:.95
+}
+.brand small {
+  /* Layout mode. */
+  display:block;
+  /* Font choice. */
+  font-family:Arial,sans-serif;
+  /* Text size. */
+  font-size:9px;
+  /* Character spacing. */
+  letter-spacing:.24em;
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Text color. */
+  color:#c4bfc1;
+  margin-top:10px
+}
+.rail-rule {
+  /* Element height. */
+  height:1px;
+  /* Background color or image. */
+  background:rgba(255,255,255,.2);
+  /* Outer spacing. */
+  margin:28px 0 24px
+}
+.eyebrow {
+  /* Text size. */
+  font-size:10px;
+  /* Character spacing. */
+  letter-spacing:.2em;
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Text color. */
+  color:#a9a1a3
+}
+/* Workspace navigation links. */
+.nav {
+  /* Layout mode. */
+  display:flex;
+  /* Space between children. */
+  gap:6px;
+  /* Outer spacing. */
+  margin:0 0 0 auto
+}
+.nav button {
+  /* Border style. */
+  border:0;
+  /* Background color or image. */
+  background:none;
+  /* Text color. */
+  color:#bdb8b9;
+  /* Text alignment. */
+  text-align:left;
+  /* Inner spacing. */
+  padding:10px 12px;
+  /* Corner rounding. */
+  border-radius:9px;
+  /* Layout mode. */
+  display:flex;
+  /* Space between children. */
+  gap:8px;
+  /* Cross-axis alignment. */
+  align-items:center
+}
+.nav button.active,.nav button:hover {
+  /* Background color or image. */
+  background:#454347;
+  /* Text color. */
+  color:#fff
+}
+.nav b {
+  /* Text size. */
+  font-size:10px;
+  /* Text weight. */
+  font-weight:normal;
+  /* Text color. */
+  color:#9ec8d1
+}
+.rail-footer {
+  margin-top:auto;
+  /* Text color. */
+  color:#a9a1a3;
+  /* Text size. */
+  font-size:11px;
+  /* Text line spacing. */
+  line-height:1.55
+}
+.status-dot {
+  /* Layout mode. */
+  display:inline-block;
+  /* Element width. */
+  width:7px;
+  /* Element height. */
+  height:7px;
+  /* Background color or image. */
+  background:#9ec8d1;
+  /* Corner rounding. */
+  border-radius:50%;
+  margin-right:7px
+}
+main {
+  min-width:0
+}
+/* Utility bar above each workspace. */
+.topbar {
+  /* Element height. */
+  height:68px;
+  /* Bottom border. */
+  border-bottom:1px solid var(--line);
+  /* Layout mode. */
+  display:flex;
+  /* Cross-axis alignment. */
+  align-items:center;
+  /* Main-axis alignment. */
+  justify-content:space-between;
+  /* Inner spacing. */
+  padding:0 42px;
+  /* Positioning behavior. */
+  position:sticky;
+  /* Top offset. */
+  top:0;
+  /* Background color or image. */
+  background:rgba(251,253,253,.92);
+  /* Background blur effect. */
+  backdrop-filter:blur(10px);
+  /* Layer order. */
+  z-index:4
+}
+.crumb {
+  /* Text size. */
+  font-size:11px;
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Character spacing. */
+  letter-spacing:.14em;
+  /* Text color. */
+  color:var(--muted)
+}
+.top-actions {
+  /* Layout mode. */
+  display:flex;
+  /* Cross-axis alignment. */
+  align-items:center;
+  /* Space between children. */
+  gap:10px
+}
+.pill {
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Corner rounding. */
+  border-radius:999px;
+  /* Inner spacing. */
+  padding:8px 13px;
+  /* Background color or image. */
+  background:transparent;
+  /* Text size. */
+  font-size:11px;
+  /* Text color. */
+  color:var(--ink)
+}
+.pill.primary {
+  /* Background color or image. */
+  background:var(--ink);
+  /* Text color. */
+  color:#fff;
+  /* Border color. */
+  border-color:var(--ink)
+}
+/* Main page width and outer spacing. */
+.page {
+  /* Inner spacing. */
+  padding:46px 42px 70px;
+  /* Maximum width. */
+  max-width:1500px;
+  /* Outer spacing. */
+  margin:auto
+}
+/* Editorial page introduction. */
+.hero {
+  /* Layout mode. */
+  display:flex;
+  /* Main-axis alignment. */
+  justify-content:space-between;
+  /* Space between children. */
+  gap:30px;
+  /* Cross-axis alignment. */
+  align-items:flex-end;
+  margin-bottom:34px
+}
+.hero h1 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text weight. */
+  font-weight:400;
+  /* Text size. */
+  font-size:clamp(44px,6vw,82px);
+  /* Character spacing. */
+  letter-spacing:-.07em;
+  /* Text line spacing. */
+  line-height:.88;
+  /* Outer spacing. */
+  margin:11px 0 0
+}
+.hero p {
+  /* Maximum width. */
+  max-width:370px;
+  /* Text line spacing. */
+  line-height:1.65;
+  /* Text color. */
+  color:var(--muted);
+  /* Outer spacing. */
+  margin:0 0 5px
+}
+.tab-switch {
+  /* Layout mode. */
+  display:flex;
+  /* Space between children. */
+  gap:8px;
+  /* Bottom border. */
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px
+}
+.tab-switch button {
+  /* Border style. */
+  border:0;
+  /* Background color or image. */
+  background:none;
+  /* Inner spacing. */
+  padding:12px 4px;
+  margin-right:20px;
+  /* Text color. */
+  color:var(--muted);
+  /* Positioning behavior. */
+  position:relative
+}
+.tab-switch button.active {
+  /* Text color. */
+  color:var(--ink)
+}
+.tab-switch button.active:after {
+  /* Generated content. */
+  content:"";
+  /* Element height. */
+  height:2px;
+  /* Background color or image. */
+  background:var(--rose-deep);
+  /* Positioning behavior. */
+  position:absolute;
+  /* Left offset. */
+  left:0;
+  /* Right offset. */
+  right:0;
+  /* Bottom offset. */
+  bottom:-1px
+}
+/* Preview area and control panel layout. */
+.design-grid {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
+  /* Space between children. */
+  gap:22px
+}
+/* Main fashion visualization canvas. */
+.canvas-card,.panel,.concept-card,.pattern-card {
+  /* Background color or image. */
+  background:rgba(255,255,255,.42);
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Depth/shadow effect. */
+  box-shadow:var(--shadow)
+}
+/* Main fashion visualization canvas. */
+.canvas-card {
+  /* Minimum height. */
+  min-height:650px;
+  /* Positioning behavior. */
+  position:relative;
+  /* Overflow behavior. */
+  overflow:hidden;
+  /* Background color or image. */
+  background:linear-gradient(135deg,#d9e1df 0%,#f5fafb 45%,#dbeef2 100%)
+}
+.canvas-card:before {
+  /* Generated content. */
+  content:"";
+  /* Positioning behavior. */
+  position:absolute;
+  inset:0;
+  /* Background color or image. */
+  background:radial-gradient(circle at 18% 15%,rgba(255,255,255,.78),transparent 32%),linear-gradient(120deg,transparent 48%,rgba(255,255,255,.18) 49%,transparent 50%);
+  /* Transparency. */
+  opacity:.75
+}
+.canvas-meta {
+  /* Positioning behavior. */
+  position:absolute;
+  /* Left offset. */
+  left:24px;
+  /* Right offset. */
+  right:24px;
+  /* Top offset. */
+  top:22px;
+  /* Layout mode. */
+  display:flex;
+  /* Main-axis alignment. */
+  justify-content:space-between;
+  /* Layer order. */
+  z-index:1;
+  /* Text size. */
+  font-size:10px;
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Character spacing. */
+  letter-spacing:.16em
+}
+.canvas-title {
+  /* Positioning behavior. */
+  position:absolute;
+  /* Left offset. */
+  left:27px;
+  /* Bottom offset. */
+  bottom:21px;
+  /* Layer order. */
+  z-index:1
+}
+.canvas-title h2 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text size. */
+  font-size:37px;
+  /* Text weight. */
+  font-weight:400;
+  /* Outer spacing. */
+  margin:0 0 8px;
+  /* Character spacing. */
+  letter-spacing:-.05em
+}
+.canvas-title p {
+  /* Text size. */
+  font-size:11px;
+  /* Outer spacing. */
+  margin:0;
+  /* Text color. */
+  color:#5d5a59;
+  /* Maximum width. */
+  max-width:280px;
+  /* Text line spacing. */
+  line-height:1.5
+}
+.look {
+  /* Positioning behavior. */
+  position:absolute;
+  /* Left offset. */
+  left:50%;
+  /* Top offset. */
+  top:50%;
+  /* Visual transformation. */
+  transform:translate(-50%,-49%);
+  /* Element height. */
+  height:83%;
+  /* Element width. */
+  width:62%;
+  /* Layer order. */
+  z-index:1
+}
+.look svg {
+  /* Element width. */
+  width:100%;
+  /* Element height. */
+  height:100%;
+  /* Overflow behavior. */
+  overflow:visible
+}
+.view-toggle {
+  /* Positioning behavior. */
+  position:absolute;
+  /* Right offset. */
+  right:22px;
+  /* Bottom offset. */
+  bottom:22px;
+  /* Layout mode. */
+  display:flex;
+  /* Layer order. */
+  z-index:2;
+  /* Background color or image. */
+  background:rgba(255,255,255,.5);
+  /* Border style. */
+  border:1px solid rgba(38,37,38,.18);
+  /* Corner rounding. */
+  border-radius:999px;
+  /* Inner spacing. */
+  padding:4px
+}
+.view-toggle button {
+  /* Border style. */
+  border:0;
+  /* Background color or image. */
+  background:transparent;
+  /* Corner rounding. */
+  border-radius:999px;
+  /* Inner spacing. */
+  padding:8px 10px;
+  /* Text size. */
+  font-size:10px;
+  /* Text color. */
+  color:#635f60
+}
+.view-toggle button.active {
+  /* Background color or image. */
+  background:#fff;
+  /* Text color. */
+  color:var(--ink)
+}
+/* Reusable control and information panel. */
+.panel {
+  /* Inner spacing. */
+  padding:22px
+}
+.panel-head {
+  /* Layout mode. */
+  display:flex;
+  /* Cross-axis alignment. */
+  align-items:flex-start;
+  /* Main-axis alignment. */
+  justify-content:space-between;
+  margin-bottom:20px
+}
+.panel h3 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text weight. */
+  font-weight:400;
+  /* Text size. */
+  font-size:25px;
+  /* Outer spacing. */
+  margin:0;
+  /* Character spacing. */
+  letter-spacing:-.04em
+}
+.panel-kicker {
+  /* Text size. */
+  font-size:10px;
+  /* Text color. */
+  color:var(--muted);
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Character spacing. */
+  letter-spacing:.14em;
+  margin:0 0 3px;
+  padding-bottom: 1pc;
+}
+/* Group of related design controls. */
+.control-group {
+  border-top:1px solid var(--line);
+  /* Inner spacing. */
+  padding:16px 0
+}
+.control-group:first-of-type {
+  border-top:0;
+  padding-top:0
+}
+.control-label {
+  /* Layout mode. */
+  display:flex;
+  /* Main-axis alignment. */
+  justify-content:space-between;
+  /* Cross-axis alignment. */
+  align-items:center;
+  /* Text size. */
+  font-size:11px;
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Character spacing. */
+  letter-spacing:.13em;
+  margin-bottom:10px
+}
+.control-label span {
+  /* Text size. */
+  font-size:11px;
+  /* Text color. */
+  color:var(--rose-deep);
+  /* Text capitalization. */
+  text-transform:none;
+  /* Character spacing. */
+  letter-spacing:0
+}
+/* Small selectable option buttons. */
+.chips {
+  /* Layout mode. */
+  display:flex;
+  flex-wrap:wrap;
+  /* Space between children. */
+  gap:7px
+}
+.chip {
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Background color or image. */
+  background:rgba(255,255,255,.42);
+  /* Inner spacing. */
+  padding:8px 10px;
+  /* Corner rounding. */
+  border-radius:999px;
+  /* Text size. */
+  font-size:11px;
+  /* Text color. */
+  color:#555153
+}
+.chip.active {
+  /* Border color. */
+  border-color:var(--rose-deep);
+  /* Background color or image. */
+  background:#dceff3;
+  /* Text color. */
+  color:#623840
+}
+/* Color palette controls. */
+.swatches {
+  /* Layout mode. */
+  display:flex;
+  /* Space between children. */
+  gap:10px
+}
+.swatch {
+  /* Element height. */
+  height:29px;
+  /* Element width. */
+  width:29px;
+  /* Corner rounding. */
+  border-radius:50%;
+  /* Border style. */
+  border:2px solid transparent;
+  /* Depth/shadow effect. */
+  box-shadow:0 0 0 1px var(--line)
+}
+.swatch.active {
+  /* Depth/shadow effect. */
+  box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--rose-deep)
+}
+.range {
+  /* Element width. */
+  width:100%;
+  /* Form control accent. */
+  accent-color:var(--rose-deep)
+}
+/* Automatically generated design summary. */
+.description {
+  /* Background color or image. */
+  background:#edf5f6;
+  /* Inner spacing. */
+  padding:15px;
+  margin-top:17px;
+  /* Text size. */
+  font-size:12px;
+  /* Text line spacing. */
+  line-height:1.65
+}
+.description strong {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text size. */
+  font-size:16px;
+  /* Text weight. */
+  font-weight:400;
+  /* Layout mode. */
+  display:block;
+  margin-bottom:4px
+}
+.action-row {
+  /* Layout mode. */
+  display:flex;
+  /* Space between children. */
+  gap:8px;
+  margin-top:17px
+}
+.action-row button {
+  /* Flex sizing. */
+  flex:1;
+  /* Inner spacing. */
+  padding:11px 8px;
+  /* Border style. */
+  border:1px solid var(--ink);
+  /* Background color or image. */
+  background:var(--ink);
+  /* Text color. */
+  color:#fff;
+  /* Text size. */
+  font-size:11px
+}
+.action-row button.secondary {
+  /* Background color or image. */
+  background:transparent;
+  /* Text color. */
+  color:var(--ink)
+}
+/* Default concept cards. */
+.concepts {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:repeat(3,1fr);
+  /* Space between children. */
+  gap:14px;
+  margin-top:34px
+}
+.concept-card {
+  /* Inner spacing. */
+  padding:15px;
+  /* Minimum height. */
+  min-height:150px;
+  /* Mouse cursor. */
+  cursor:pointer;
+  /* Positioning behavior. */
+  position:relative;
+  /* Overflow behavior. */
+  overflow:hidden
+}
+.concept-card:hover,.concept-card.selected {
+  /* Border color. */
+  border-color:var(--rose-deep);
+  /* Visual transformation. */
+  transform:translateY(-2px)
+}
+.concept-card h4 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text size. */
+  font-size:22px;
+  /* Text weight. */
+  font-weight:400;
+  /* Outer spacing. */
+  margin:32px 0 6px
+}
+.concept-card p {
+  /* Text size. */
+  font-size:11px;
+  /* Text line spacing. */
+  line-height:1.5;
+  /* Text color. */
+  color:var(--muted);
+  /* Outer spacing. */
+  margin:0;
+  /* Maximum width. */
+  max-width:210px
+}
+.concept-card .index {
+  /* Positioning behavior. */
+  position:absolute;
+  /* Right offset. */
+  right:14px;
+  /* Top offset. */
+  top:13px;
+  /* Text color. */
+  color:var(--rose-deep);
+  /* Text size. */
+  font-size:10px
+}
+.concept-card .mini-shape {
+  /* Positioning behavior. */
+  position:absolute;
+  /* Element width. */
+  width:100px;
+  /* Element height. */
+  height:140px;
+  /* Right offset. */
+  right:-18px;
+  /* Bottom offset. */
+  bottom:-38px;
+  /* Corner rounding. */
+  border-radius:55% 55% 0 0;
+  /* Background color or image. */
+  background:var(--card-color);
+  /* Transparency. */
+  opacity:.36;
+  /* Visual transformation. */
+  transform:rotate(12deg)
+}
+/* Pattern sketch and measurement panel layout. */
+.pattern-layout {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:minmax(0,1.6fr) minmax(320px,.8fr);
+  /* Space between children. */
+  gap:20px;
+  align-items:start
+}
+.pattern-card {
+  /* Inner spacing. */
+  padding:22px
+}
+.pattern-card h2 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text weight. */
+  font-weight:400;
+  /* Text size. */
+  font-size:30px;
+  /* Outer spacing. */
+  margin:2px 0 5px
+}
+.pattern-card p {
+  /* Text color. */
+  color:var(--muted);
+  /* Text size. */
+  font-size:12px;
+  /* Text line spacing. */
+  line-height:1.6
+}
+/* Pattern drawing workspace. */
+.pattern-stage {
+  /* Background color or image. */
+  background:#e4e7e4;
+  /* Minimum height. */
+  min-height:520px;
+  /* Layout mode. */
+  display:grid;
+  /* Grid alignment. */
+  place-items:center;
+  margin-top:18px;
+  /* Positioning behavior. */
+  position:relative;
+  /* Overflow behavior. */
+  overflow:hidden
+}
+.pattern-stage:before {
+  /* Generated content. */
+  content:"";
+  /* Positioning behavior. */
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(rgba(95,113,112,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(95,113,112,.08) 1px,transparent 1px);
+  background-size:28px 28px
+}
+.pattern-stage svg {
+  /* Element height. */
+  height:86%;
+  /* Element width. */
+  width:74%;
+  /* Positioning behavior. */
+  position:relative
+}
+/* Body measurement input grid. */
+.measure-grid {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:1fr 1fr;
+  /* Space between children. */
+  gap:10px;
+  margin-top:15px
+}
+.measure {
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Inner spacing. */
+  padding:11px;
+  /* Background color or image. */
+  background:rgba(255,255,255,.45)
+}
+.measure label {
+  /* Layout mode. */
+  display:block;
+  /* Text size. */
+  font-size:10px;
+  /* Text color. */
+  color:var(--muted);
+  /* Text capitalization. */
+  text-transform:uppercase;
+  /* Character spacing. */
+  letter-spacing:.12em;
+  margin-bottom:7px
+}
+.measure input {
+  /* Element width. */
+  width:100%;
+  /* Border style. */
+  border:0;
+  /* Bottom border. */
+  border-bottom:1px solid var(--line);
+  /* Background color or image. */
+  background:transparent;
+  /* Inner spacing. */
+  padding:5px 0;
+  /* Text size. */
+  font-size:14px;
+  outline:none
+}
+/* Calculated pattern dimensions. */
+.calc-list {
+  /* Layout mode. */
+  display:grid;
+  /* Space between children. */
+  gap:0;
+  margin-top:15px
+}
+.calc-row {
+  /* Layout mode. */
+  display:flex;
+  /* Main-axis alignment. */
+  justify-content:space-between;
+  border-top:1px solid var(--line);
+  /* Inner spacing. */
+  padding:12px 0;
+  /* Text size. */
+  font-size:12px
+}
+.calc-row span:last-child {
+  /* Text color. */
+  color:var(--rose-deep);
+  /* Text weight. */
+  font-weight:600
+}
+.upload {
+  /* Border style. */
+  border:1px dashed var(--rose-deep);
+  /* Inner spacing. */
+  padding:16px;
+  /* Text alignment. */
+  text-align:center;
+  /* Text color. */
+  color:var(--rose-deep);
+  /* Text size. */
+  font-size:11px;
+  margin-top:18px
+}
+.upload input {
+  /* Layout mode. */
+  display:none
+}
+.small-note {
+  /* Text size. */
+  font-size:10px;
+  /* Text color. */
+  color:var(--muted);
+  /* Text line spacing. */
+  line-height:1.5;
+  margin-top:10px
+}
+/* Home page entry cards. */
+.home-cards {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:repeat(3,1fr);
+  /* Space between children. */
+  gap:16px;
+  margin-top:36px
+}
+.home-card {
+  /* Minimum height. */
+  min-height:220px;
+  /* Inner spacing. */
+  padding:22px;
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Background color or image. */
+  background:rgba(255,255,255,.42);
+  /* Mouse cursor. */
+  cursor:pointer
+}
+.home-card:hover {
+  /* Border color. */
+  border-color:var(--rose-deep);
+  /* Visual transformation. */
+  transform:translateY(-2px)
+}
+.home-card h2 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text weight. */
+  font-weight:400;
+  /* Text size. */
+  font-size:30px;
+  /* Outer spacing. */
+  margin:70px 0 8px
+}
+.home-card p {
+  /* Text color. */
+  color:var(--muted);
+  /* Text size. */
+  font-size:12px;
+  /* Text line spacing. */
+  line-height:1.5
+}
+/* Portfolio project card grid. */
+.portfolio-grid {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:repeat(3,1fr);
+  /* Space between children. */
+  gap:16px;
+  margin-top:28px
+}
+.portfolio-card {
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Background color or image. */
+  background:rgba(255,255,255,.4);
+  /* Overflow behavior. */
+  overflow:hidden
+}
+.portfolio-images {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:1fr 1fr;
+  /* Element height. */
+  height:210px;
+  /* Background color or image. */
+  background:#e5ded1
+}
+.portfolio-images img {
+  /* Element width. */
+  width:100%;
+  /* Element height. */
+  height:100%;
+  /* Image fitting behavior. */
+  object-fit:cover
+}
+.portfolio-card-body {
+  /* Inner spacing. */
+  padding:15px
+}
+.portfolio-card h3 {
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text weight. */
+  font-weight:400;
+  /* Text size. */
+  font-size:22px;
+  /* Outer spacing. */
+  margin:0 0 6px
+}
+.portfolio-card p {
+  /* Text size. */
+  font-size:11px;
+  /* Text line spacing. */
+  line-height:1.5;
+  /* Text color. */
+  color:var(--muted);
+  /* Outer spacing. */
+  margin:0
+}
+.portfolio-upload {
+  /* Border style. */
+  border:1px dashed var(--rose-deep);
+  /* Inner spacing. */
+  padding:18px;
+  margin-top:20px;
+  /* Background color or image. */
+  background:rgba(255,255,255,.24)
+}
+.portfolio-upload input {
+  /* Layout mode. */
+  display:block;
+  margin-top:10px
+}
+.portfolio-upload button {
+  margin-top:12px
+}
+.hidden {
+  /* Layout mode. */
+  display:none!important
+}
+@media(max-width:980px) {
+  /* Top navigation bar. */
+  .rail {
+    /* Positioning behavior. */
+    position:relative;
+    /* Element height. */
+    height:auto;
+    /* Inner spacing. */
+    padding:16px 20px;
+    /* Layout mode. */
+    display:flex;
+    /* Cross-axis alignment. */
+    align-items:flex-start;
+    flex-wrap:wrap
+  }
+  .rail .brand {
+    /* Flex sizing. */
+    flex:1
+  }
+  /* Workspace navigation links. */
+  .nav {
+    order:3;
+    /* Element width. */
+    width:100%;
+    /* Overflow behavior. */
+    overflow:auto
+  }
+  .nav button {
+    white-space:nowrap
+  }
+  /* Utility bar above each workspace. */
+  .topbar {
+    /* Inner spacing. */
+    padding:0 20px
+  }
+  /* Main page width and outer spacing. */
+  .page {
+    /* Inner spacing. */
+    padding:30px 20px
+  }
+  /* Editorial page introduction. */
+  .hero {
+    /* Layout mode. */
+    display:block
+  }
+  .hero p {
+    margin-top:20px
+  }
+  /* Preview area and control panel layout. */
+  .design-grid,.pattern-layout {
+    /* Grid column structure. */
+    grid-template-columns:1fr
+  }
+  /* Default concept cards. */
+  .concepts,.home-cards,.portfolio-grid {
+    /* Grid column structure. */
+    grid-template-columns:1fr
+  }
+  /* Main fashion visualization canvas. */
+  .canvas-card {
+    /* Minimum height. */
+    min-height:580px
+  }
+}
+/* Modular collar, sleeve, skirt, and detail controls. */
+.component-grid {
+  /* Layout mode. */
+  display:grid;
+  /* Grid column structure. */
+  grid-template-columns:1fr 1fr;
+  /* Space between children. */
+  gap:7px
+}
+.component-card {
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Background color or image. */
+  background:rgba(255,255,255,.32);
+  /* Inner spacing. */
+  padding:10px 9px;
+  /* Text alignment. */
+  text-align:left;
+  /* Minimum height. */
+  min-height:58px;
+  /* Text color. */
+  color:var(--ink)
+}
+.component-card.active {
+  /* Border color. */
+  border-color:var(--rose-deep);
+  /* Background color or image. */
+  background:#dceff3
+}
+.component-card strong {
+  /* Layout mode. */
+  display:block;
+  /* Font choice. */
+  font-family:Georgia,serif;
+  /* Text weight. */
+  font-weight:400;
+  /* Text size. */
+  font-size:15px
+}
+.component-card small {
+  /* Layout mode. */
+  display:block;
+  /* Text color. */
+  color:var(--muted);
+  /* Text size. */
+  font-size:9px;
+  margin-top:4px
+}
+/* Inches/centimeters switch. */
+.unit-switch {
+  /* Layout mode. */
+  display:flex;
+  /* Border style. */
+  border:1px solid var(--line);
+  /* Corner rounding. */
+  border-radius:999px;
+  /* Inner spacing. */
+  padding:3px;
+  /* Space between children. */
+  gap:3px
+}
+.unit-switch button {
+  /* Border style. */
+  border:0;
+  /* Background color or image. */
+  background:transparent;
+  /* Corner rounding. */
+  border-radius:999px;
+  /* Inner spacing. */
+  padding:6px 10px;
+  /* Text size. */
+  font-size:10px
+}
+.unit-switch button.active {
+  /* Background color or image. */
+  background:var(--ink);
+  /* Text color. */
+  color:#fff
+}
+.measure-grid.full {
+  /* Grid column structure. */
+  grid-template-columns:1fr 1fr
+}
+.dimension-label {
+  /* Text size. */
+  font-size:11px;
+  fill:#6d9eaa
+}
+.dimension-line {
+  stroke:#637b7b;
+  stroke-width:1.4
+}
+.draft-key {
+  /* Layout mode. */
+  display:flex;
+  /* Space between children. */
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:11px;
+  /* Text size. */
+  font-size:10px;
+  /* Text color. */
+  color:var(--muted)
+}
+.draft-key span:before {
+  /* Generated content. */
+  content:"";
+  /* Layout mode. */
+  display:inline-block;
+  /* Element width. */
+  width:18px;
+  /* Element height. */
+  height:1px;
+  /* Background color or image. */
+  background:#637b7b;
+  /* Outer spacing. */
+  margin:0 5px 3px 0
+}
+.draft-key span:nth-child(2):before {
+  /* Background color or image. */
+  background:#6d9eaa
+}
+.calculation-note {
+  /* Background color or image. */
+  background:#e8f2f4;
+  /* Inner spacing. */
+  padding:12px;
+  /* Text size. */
+  font-size:11px;
+  /* Text line spacing. */
+  line-height:1.55;
+  margin-top:14px
+}
+.draft-outline {
+  stroke:var(--rose-deep)!important
+}
+.dimension-label {
+  fill:var(--rose-deep)!important
+}
+.component-card.active {
+  /* Background color or image. */
+  background:#dceff3!important
+}
+.chip.active {
+  /* Background color or image. */
+  background:#dceff3!important;
+  /* Text color. */
+  color:#426b75!important
+}
+.brand em {
+  /* Italic or normal text. */
+  font-style:italic;
+  /* Text color. */
+  color:#6d9eaa
+}
+
+/* =====================================================================
+   Data-driven pattern studio
+   ===================================================================== */
+.load-error {
+  background:#f6e3e3;
+  color:#7a3535;
+  padding:14px 20px;
+  font-size:13px;
+  border-bottom:1px solid #e3bcbc
+}
+.project-tabs {
+  margin:8px 0 18px
+}
+.panel-subhead {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  margin:20px 0 0;
+  padding-top:16px;
+  border-top:1px solid var(--line)
+}
+.panel-subhead span {
+  color:var(--rose-deep);
+  text-transform:none;
+  letter-spacing:0
+}
+.measure label i {
+  font-style:normal;
+  color:var(--rose-deep);
+  letter-spacing:0;
+  float:right
+}
+/* Front / back left / back right / sleeve tabs. */
+.piece-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 22px;
+  border-bottom:1px solid var(--line);
+  margin-top:18px
+}
+.piece-tabs button {
+  border:0;
+  background:none;
+  padding:12px 2px;
+  color:var(--muted);
+  position:relative
+}
+.piece-tabs button.active {
+  color:var(--ink)
+}
+.piece-tabs button.active:after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:2px;
+  background:var(--rose-deep)
+}
+.piece-tabs button.unused {
+  opacity:.45
+}
+/* Grid of pattern pieces. */
+.piece-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:16px
+}
+.piece-grid.single {
+  grid-template-columns:1fr
+}
+.piece-card {
+  border:1px solid var(--line);
+  background:#fbfdfd;
+  min-width:0;
+  display:flex;
+  flex-direction:column
+}
+.piece-card header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--line)
+}
+.piece-card h4 {
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:18px;
+  margin:0 0 3px
+}
+.piece-card small {
+  font-size:9px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em
+}
+.piece-card svg {
+  display:block;
+  width:100%;
+  height:560px;
+  touch-action:none;
+  user-select:none
+}
+.piece-grid.single .piece-card svg {
+  height:min(80vh,920px)
+}
+.piece-empty {
+  display:grid;
+  place-items:center;
+  height:560px;
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(109,158,170,.06) 10px 20px)
+}
+.piece-error {
+  color:#8a3c3c;
+  border:1px solid #e3bcbc
+}
+.piece-error code {
+  display:block;
+  margin-top:8px;
+  font-size:10px;
+  word-break:break-word
+}
+.mini-btn {
+  border:1px solid var(--line);
+  background:transparent;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:9px;
+  letter-spacing:.08em;
+  color:var(--ink)
+}
+.mini-btn:hover {
+  border-color:var(--rose-deep)
+}
+/* Drawing styles (inside the piece SVGs). */
+.d-paper {
+  fill:#fbfdfd
+}
+.d-grid {
+  fill:none;
+  stroke:rgba(95,113,112,.12);
+  stroke-width:1;
+  vector-effect:non-scaling-stroke
+}
+.d-grid.major {
+  stroke:rgba(95,113,112,.26)
+}
+.d-outline {
+  fill:rgba(196,228,235,.3);
+  stroke:var(--rose-deep);
+  stroke-width:2;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke
+}
+.d-guide {
+  fill:none;
+  stroke:#8a9a9d;
+  stroke-width:1;
+  stroke-dasharray:5 5;
+  vector-effect:non-scaling-stroke
+}
+.d-dart {
+  fill:none;
+  stroke:#c0565f;
+  stroke-width:1.5;
+  vector-effect:non-scaling-stroke
+}
+.d-label {
+  fill:#45707a;
+  font-family:Arial,Helvetica,sans-serif
+}
+.d-title {
+  fill:var(--ink);
+  opacity:.16;
+  font-family:Georgia,serif;
+  text-anchor:middle;
+  letter-spacing:.06em
+}
+.d-cut {
+  opacity:.3;
+  font-family:Arial,sans-serif;
+  letter-spacing:.04em
+}
+.d-handle {
+  fill:var(--rose-deep);
+  stroke:#fff;
+  stroke-width:1.5;
+  vector-effect:non-scaling-stroke;
+  cursor:grab
+}
+.d-handle:hover {
+  fill:var(--ink)
+}
+.d-handle.moved {
+  fill:#c0565f
+}
+/* Calculated values, grouped by piece. */
+.calc-group {
+  border-top:1px solid var(--line)
+}
+.calc-group summary {
+  cursor:pointer;
+  padding:12px 0;
+  font-family:Georgia,serif;
+  font-size:15px
+}
+.calc-group .calc-row {
+  padding:8px 0
+}
+/* Design page module rows. */
+.module-row + .module-row {
+  margin-top:12px
+}
+.module-label {
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+  margin-bottom:7px
+}
+.module-label span {
+  color:var(--rose-deep);
+  text-transform:none;
+  letter-spacing:0;
+  margin-left:4px
+}
+@media(max-width:980px) {
+  .piece-card svg,.piece-empty {
+    height:440px
+  }
+}
+.piece-card svg text {
+  letter-spacing:0
+}
+.upload {
+  display:block
+}
