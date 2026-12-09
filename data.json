@@ -64,16 +64,16 @@
   "pattern": {
     "units": "All values in this file are in inches. The website converts to cm for display only.",
     "measurements": [
-      { "id": "HT",  "label": "Height",         "default": 62.2 },
-      { "id": "B",   "label": "Bust",           "default": 34.6 },
-      { "id": "W",   "label": "Waist",          "default": 26.8 },
-      { "id": "H",   "label": "Hip",            "default": 37.8 },
-      { "id": "SW",  "label": "Shoulder width", "default": 15.5 },
-      { "id": "BL",  "label": "Back length",    "default": 16.5 },
-      { "id": "BW",  "label": "Back width",     "default": 14.2 },
-      { "id": "BPW", "label": "BP width",       "default": 7.2 },
-      { "id": "BPL", "label": "BP length",      "default": 10.5 },
-      { "id": "UA",  "label": "Upper arm",      "default": 12.4 }
+      { "id": "HT",  "label": "Height",         "default": 64.6 },
+      { "id": "B",   "label": "Bust",           "default": 34.0 },
+      { "id": "W",   "label": "Waist",          "default": 29.0 },
+      { "id": "H",   "label": "Hip",            "default": 41.0 },
+      { "id": "SW",  "label": "Shoulder width", "default": 15.0 },
+      { "id": "BL",  "label": "Back length",    "default": 15.5 },
+      { "id": "BW",  "label": "Back width",     "default": 12.5 },
+      { "id": "BPW", "label": "BP width",       "default": 6.5 },
+      { "id": "BPL", "label": "BP length",      "default": 10.0 },
+      { "id": "UA",  "label": "Upper arm",      "default": 12.0 }
     ],
     "derived": {
       "HL": "HT < 62.99 ? 7.75 : 8",
