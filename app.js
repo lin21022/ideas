@@ -69,154 +69,282 @@ function initNav() {
    ===================================================================== */
 function initDesign() {
   const D = DATA.design;
-  const state = { ...D.defaults };
+  const cats = D.categories;
+  const [cropX, cropY, W, H] = D.canvas.crop;
+  const canvas = $('#lookCanvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
 
-  /* Concept cards */
-  $('#conceptGrid').innerHTML = Object.entries(D.concepts).map(([id, c], i) => `
-    <article class="concept-card${id === state.concept ? ' selected' : ''}" data-concept="${id}" style="--card-color:${c.color}">
+  /* Current look. Saved looks are reused only if every element still exists. */
+  const valid = s => s && cats.every(c => s[c.id] === '' ? c.optional : c.items.some(i => i.id === s[c.id]))
+    && D.materials.some(m => m.id === s.material) && D.colors.some(c => c.id === s.color);
+  const saved = store.get('maison-forme-look', null);
+  const state = valid(saved) ? { ...saved } : { ...D.defaults };
+  let showModel = true;
+
+  const itemOf = catId => cats.find(c => c.id === catId).items.find(i => i.id === state[catId]) || null;
+  const material = () => D.materials.find(m => m.id === state.material);
+  const color = () => D.colors.find(c => c.id === state.color);
+
+  /* ---------- Right-side pickers ---------- */
+  $('#designControls').innerHTML = cats.map(c => `
+    <div class="control-group">
+      <div class="control-label">${esc(c.label)} ${esc(c.en || '')}${c.note ? ` <small class="control-note">${esc(c.note)}</small>` : ''}
+        <span data-value-for="${c.id}"></span></div>
+      <div class="element-grid" data-cat="${c.id}">
+        ${c.items.map(i => `
+          <button class="element-card" data-id="${i.id}" title="${esc(i.name)}">
+            <img src="${i.files}-thumb.png" alt="" loading="lazy">
+            <span>${esc(i.name)}</span>
+          </button>`).join('')}
+        ${c.optional ? `<button class="element-card none" data-id=""><i>∅</i><span>${esc(c.noneLabel || 'None')}</span></button>` : ''}
+      </div>
+    </div>`).join('');
+
+  $('#materialChips').innerHTML = D.materials.map(m =>
+    `<button class="chip" data-material="${m.id}">${esc(m.name)} <small>${esc(m.en || '')}</small></button>`).join('');
+  $('#colorList').innerHTML = D.colors.map(c =>
+    `<button class="color-option" data-color="${c.id}"><i style="background:${c.hex}"></i>${esc(c.name)}</button>`).join('');
+
+  $('#presetGrid').innerHTML = D.presets.map((p, i) => {
+    const col = D.colors.find(c => c.id === p.look.color);
+    return `<article class="concept-card" data-preset="${p.id}" style="--card-color:${col ? col.hex : '#b8dce5'}">
       <span class="index">${String(i + 1).padStart(2, '0')}</span>
       <div class="mini-shape"></div>
-      <div class="eyebrow">Concept study</div>
-      <h4>${esc(c.name)}</h4>
-      <p>${esc(c.blurb)}</p>
-    </article>`).join('');
+      <div class="eyebrow">Preset look</div>
+      <h4>${esc(p.name)}</h4>
+      <p>${esc(p.blurb || '')}</p>
+    </article>`;
+  }).join('');
 
-  /* Chip groups + construction modules */
-  const chipRow = (id, options) => `<div class="chips" data-control="${id}">${options.map(o =>
-    `<button class="chip${o === state[id] ? ' active' : ''}" data-value="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-  $('#designControls').innerHTML =
-    D.chipGroups.map(g => `
-      <div class="control-group">
-        <div class="control-label">${esc(g.label)} <span data-value-for="${g.id}">${esc(state[g.id])}</span></div>
-        ${chipRow(g.id, g.options)}
-      </div>`).join('') +
-    `<div class="control-group">
-       <div class="control-label">Construction modules</div>
-       ${D.modules.map(m => `
-         <div class="module-row">
-           <div class="module-label">${esc(m.label)} <span data-value-for="${m.id}">${esc(state[m.id])}</span></div>
-           ${chipRow(m.id, m.options)}
-         </div>`).join('')}
-     </div>`;
+  function syncControls() {
+    cats.forEach(c => {
+      $$(`.element-grid[data-cat="${c.id}"] .element-card`).forEach(b => b.classList.toggle('active', b.dataset.id === (state[c.id] || '')));
+      const it = itemOf(c.id);
+      $(`[data-value-for="${c.id}"]`).textContent = it ? it.name : (c.noneLabel || 'None');
+    });
+    $$('#materialChips .chip').forEach(b => b.classList.toggle('active', b.dataset.material === state.material));
+    $$('#colorList .color-option').forEach(b => b.classList.toggle('active', b.dataset.color === state.color));
+    $('#materialValue').textContent = material().name;
+    $('#colorValue').textContent = color().name;
+    requestAnimationFrame(revealActive);
+    const preset = D.presets.find(p => Object.keys(p.look).every(k => (p.look[k] || '') === (state[k] || '')));
+    $$('#presetGrid .concept-card').forEach(c => c.classList.toggle('selected', !!preset && c.dataset.preset === preset.id));
+    return preset;
+  }
 
-  /* Swatches */
-  $('#swatches').innerHTML = D.palette.map(c =>
-    `<button class="swatch${c === state.color ? ' active' : ''}" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join('');
-
-  $('#volume').value = state.volume;
-  $('#volumeValue').textContent = state.volume + '%';
-
-  const setChoice = (key, value) => {
-    state[key] = value;
-    $$(`.chips[data-control="${key}"] .chip`).forEach(c => c.classList.toggle('active', c.dataset.value === value));
-    const lbl = $(`[data-value-for="${key}"]`);
-    if (lbl) lbl.textContent = value;
-  };
-  const setConcept = id => {
-    state.concept = id;
-    state.color = D.concepts[id].color;
-    $$('.concept-card').forEach(c => c.classList.toggle('selected', c.dataset.concept === id));
-    $$('.swatch').forEach(s => s.classList.toggle('active', s.dataset.color === state.color));
-  };
-
-  $('#designPanel').addEventListener('click', e => {
-    const chip = e.target.closest('.chip');
-    if (chip) { setChoice(chip.closest('.chips').dataset.control, chip.dataset.value); renderLook(); return; }
-    const sw = e.target.closest('.swatch');
-    if (sw) {
-      state.color = sw.dataset.color;
-      $$('.swatch').forEach(s => s.classList.toggle('active', s === sw));
-      renderLook();
-    }
-  });
-  $('#conceptGrid').addEventListener('click', e => {
-    const card = e.target.closest('.concept-card');
-    if (card) { setConcept(card.dataset.concept); renderLook(); }
-  });
-  $('#volume').oninput = e => {
-    state.volume = +e.target.value;
-    $('#volumeValue').textContent = state.volume + '%';
+  const changed = () => {
+    $('#savedState').textContent = 'Unsaved';
     renderLook();
   };
+  /* ---------- Horizontal scrolling rows ----------
+     Each row scrolls left/right like a small window. Over a row, the normal
+     mouse wheel moves it sideways; at either end the page scrolls again. */
+  $$('#designControls .element-grid').forEach(grid => {
+    grid.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // trackpad sideways swipe: browser handles it
+      const max = grid.scrollWidth - grid.clientWidth;
+      if (max <= 0) return;
+      const atEnd = (e.deltaY < 0 && grid.scrollLeft <= 0) || (e.deltaY > 0 && grid.scrollLeft >= max - 1);
+      if (atEnd) return;
+      e.preventDefault();
+      grid.scrollLeft += e.deltaY;
+    }, { passive: false });
+  });
+  /* Bring each row's selected card into view (after presets or Random). */
+  const revealActive = () => $$('#designControls .element-card.active').forEach(card => {
+    const grid = card.parentElement;
+    const left = card.offsetLeft - grid.offsetLeft, right = left + card.offsetWidth;
+    if (left < grid.scrollLeft || right > grid.scrollLeft + grid.clientWidth) {
+      grid.scrollTo({ left: left - (grid.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  });
+
+  $('#designControls').addEventListener('click', e => {
+    const b = e.target.closest('.element-card');
+    if (!b) return;
+    state[b.closest('.element-grid').dataset.cat] = b.dataset.id;
+    changed();
+  });
+  $('#materialChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-material]');
+    if (b) { state.material = b.dataset.material; changed(); }
+  });
+  $('#colorList').addEventListener('click', e => {
+    const b = e.target.closest('[data-color]');
+    if (b) { state.color = b.dataset.color; changed(); }
+  });
+  $('#presetGrid').addEventListener('click', e => {
+    const card = e.target.closest('[data-preset]');
+    if (!card) return;
+    Object.assign(state, D.presets.find(p => p.id === card.dataset.preset).look);
+    changed();
+  });
   $$('.view-toggle button').forEach(btn => (btn.onclick = () => {
     $$('.view-toggle button').forEach(b => b.classList.toggle('active', b === btn));
-    state.view = btn.dataset.view;
-    $('#look').style.filter = state.view === 'detail' ? 'saturate(1.35) contrast(1.05)' : state.view === 'flat' ? 'grayscale(.7) contrast(1.1)' : '';
+    showModel = btn.dataset.view === 'model';
+    renderLook();
   }));
 
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   $('#randomBtn').onclick = () => {
-    setConcept(pick(Object.keys(D.concepts)));
-    [...D.chipGroups, ...D.modules].filter(g => g.id !== 'garment').forEach(g => setChoice(g.id, pick(g.options)));
-    state.volume = Math.floor(25 + Math.random() * 65);
-    $('#volume').value = state.volume;
-    $('#volumeValue').textContent = state.volume + '%';
-    renderLook();
+    cats.forEach(c => {
+      const ids = c.items.map(i => i.id);
+      state[c.id] = c.optional && Math.random() < 0.2 ? '' : pick(ids);
+    });
+    state.material = pick(D.materials).id;
+    state.color = pick(D.colors).id;
+    changed();
   };
   $('#saveBtn').onclick = () => {
-    $('#savedState').textContent = store.set('maison-forme-design', state) ? 'Saved locally' : 'Storage unavailable';
+    $('#savedState').textContent = store.set('maison-forme-look', state) ? 'Saved locally' : 'Storage unavailable';
+  };
+  $('#downloadLook').onclick = () => {
+    const out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    const o = out.getContext('2d');
+    o.fillStyle = '#ffffff';
+    o.fillRect(0, 0, W, H);
+    o.drawImage(canvas, 0, 0);
+    out.toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = `look-${cats.map(c => state[c.id] || 'none').join('-')}-${state.material}-${state.color}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
   };
 
-  function renderLook() {
-    const c = D.concepts[state.concept], vol = +state.volume, hue = state.color;
-    const wide = D.silhouetteWidth[state.silhouette] ?? 120;
-    const fill = `url(#${D.fabricFill[state.fabric] || 'cloth'})`;
-    const L = 160 - wide / 2, R = 160 + wide / 2;
+  /* ---------- Image loading ---------- */
+  const images = new Map();
+  const loadImg = src => {
+    if (!images.has(src)) {
+      images.set(src, new Promise(resolve => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => { console.warn('Missing image:', src); resolve(null); };
+        im.src = src;
+      }));
+    }
+    return images.get(src);
+  };
 
-    const collar = {
-      'V-neck': '<path d="M132 87 L160 116 L188 87"/>',
-      'Square': '<path d="M134 87 L134 108 L186 108 L186 87"/>',
-      'Round': '<path d="M132 88 Q160 108 188 88"/>',
-      'Sweetheart': '<path d="M132 88 Q146 106 160 97 Q174 106 188 88"/>'
-    }[state.collar] || '';
-    const sleeve = {
-      'Long sleeve': '<path d="M130 105 L108 132 L102 220"/><path d="M190 105 L212 132 L218 220"/>',
-      'Short sleeve': '<path d="M130 105 L108 132 L113 160"/><path d="M190 105 L212 132 L207 160"/>',
-      'Sleeveless': ''
-    }[state.sleeve] || '';
-    const detail = {
-      'Bow tie': `<path d="M160 124 l-18 -9 l3 18 Z M160 124 l18 -9 l-3 18 Z" fill="${hue}" stroke="#6b565b" stroke-width="1.5"/>`,
-      'Belt': `<path d="M${L + 4} 243 H${R - 4}" stroke="#4d4447" stroke-width="7" opacity=".75"/><rect x="152" y="236" width="16" height="14" fill="none" stroke="#edf5f6" stroke-width="2"/>`,
-      'Buttons': [130, 160, 190, 220].map(y => `<circle cx="160" cy="${y}" r="3.2" fill="#edf5f6" stroke="#6b565b"/>`).join(''),
-      'None': ''
-    }[state.detail] || '';
-    const skirt = {
-      'Pleated': '<g stroke="#fff" fill="none" opacity=".55">' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${110 + i * 20} 250 L${160 - wide + i * (wide * 2 / 5)} 465"/>`).join('') + '</g>',
-      'Straight': `<path d="M${L} 250 L${160 - wide + 20} 465 M${R} 250 L${160 + wide - 20} 465" stroke="#fff" opacity=".4"/>`,
-      'Gathered': '<g stroke="#fff" fill="none" opacity=".38">' + [0, 1, 2, 3, 4].map(i => `<path d="M${115 + i * 22} 250 Q${125 + i * 18} 330 ${160 - wide + 20 + i * ((wide * 2 - 40) / 4)} 465"/>`).join('') + '</g>'
-    }[state.skirt] || '';
+  /* ---------- Material effects ---------- */
+  const scratch = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; });
+  const tile = (size, draw) => { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; };
+  const noiseTile = tile(96, (g, s) => {
+    const d = g.createImageData(s, s);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const v = Math.random() < 0.5 ? 0 : 255;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+      d.data[i + 3] = Math.random() * 22;
+    }
+    g.putImageData(d, 0, 0);
+  });
+  const meshTile = tile(6, (g, s) => {
+    g.strokeStyle = 'rgba(255,255,255,.45)';
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 0.5); g.lineTo(s, 0.5); g.moveTo(0.5, 0); g.lineTo(0.5, s); g.stroke();
+  });
 
-    $('#look').innerHTML = `<svg viewBox="0 0 320 540">
-      <defs>
-        <linearGradient id="cloth" x1="0" x2="1"><stop stop-color="${hue}"/><stop offset=".5" stop-color="#edf5f6"/><stop offset="1" stop-color="${hue}"/></linearGradient>
-        <pattern id="soft" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${hue}"/><path d="M0 0L12 12M-3 9L3 15M9-3L15 3" stroke="#fff" opacity=".27"/></pattern>
-        <pattern id="tweed" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${hue}"/><path d="M0 1h8M0 5h8M1 0v8M5 0v8" stroke="#fff" opacity=".2"/></pattern>
-      </defs>
-      <g stroke="#4d4447" stroke-width="2" stroke-linecap="round" fill="none">
-        <path d="M132 82 Q160 68 188 82"/>${sleeve}<path d="M160 105 L160 244" opacity=".35"/>
-      </g>
-      <path d="M131 88 Q160 75 189 88 L205 137 Q${160 + wide / 3} 184 ${R} 245 L${160 + wide} 466 Q160 500 ${160 - wide} 466 L${L} 245 Q${160 - wide / 3} 184 115 137 Z" fill="${fill}" stroke="#6b565b" stroke-width="2"/>
-      <g stroke="#4d4447" stroke-width="2" stroke-linecap="round" fill="none">${collar}</g>
-      ${detail}
-      <path d="M119 140 Q160 164 201 140" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>
-      <path d="M${160 - wide} 465 Q160 ${480 + vol / 5} ${160 + wide} 465" fill="none" stroke="#785d64" stroke-width="3"/>
-      ${skirt}
-      <path d="M132 470 L124 526 M188 470 L196 526" stroke="#4d4447" stroke-width="2"/>
-      <path d="M118 528h25M177 528h25" stroke="#4d4447" stroke-width="3"/>
-    </svg>`;
+  function applyMaterial(g, effect) {
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    if (effect === 'satin') {
+      /* Diagonal light sweep plus soft vertical folds = satin sheen. */
+      const sweep = g.createLinearGradient(0, 0, W, H * 0.6);
+      [[0, 'rgba(255,255,255,0)'], [0.16, 'rgba(255,255,255,.34)'], [0.24, 'rgba(255,255,255,0)'],
+       [0.42, 'rgba(0,0,0,.16)'], [0.52, 'rgba(255,255,255,.28)'], [0.6, 'rgba(255,255,255,0)'],
+       [0.78, 'rgba(0,0,0,.14)'], [0.9, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]
+        .forEach(([o, c]) => sweep.addColorStop(o, c));
+      g.fillStyle = sweep;
+      g.fillRect(0, 0, W, H);
+      const folds = g.createLinearGradient(0, 0, W, 0);
+      for (let i = 0; i <= 14; i++) folds.addColorStop(i / 14, i % 2 ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.07)');
+      g.fillStyle = folds;
+      g.fillRect(0, 0, W, H);
+    } else if (effect === 'tulle') {
+      /* Light, sheer and slightly hazy; the layer is also drawn see-through. */
+      g.fillStyle = 'rgba(255,255,255,.18)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = g.createPattern(meshTile, 'repeat');
+      g.globalAlpha = 0.35;
+      g.fillRect(0, 0, W, H);
+    } else if (effect === 'matte') {
+      /* Flat colour with a fine grain and no shine. */
+      g.fillStyle = g.createPattern(noiseTile, 'repeat');
+      g.fillRect(0, 0, W, H);
+      const shade = g.createLinearGradient(0, 0, 0, H);
+      shade.addColorStop(0, 'rgba(0,0,0,0)');
+      shade.addColorStop(1, 'rgba(0,0,0,.08)');
+      g.fillStyle = shade;
+      g.fillRect(0, 0, W, H);
+    }
+    g.restore();
+  }
 
-    $('#canvasTag').textContent = c.tag;
-    $('#lookTitle').textContent = c.title;
-    $('#lookSubtitle').textContent = c.subtitle;
-    $('#descTitle').textContent = c.descTitle;
-    const extras = [
-      `${state.collar} neckline`,
-      state.sleeve.toLowerCase(),
-      `${state.skirt.toLowerCase()} skirt`,
-      state.detail === 'None' ? null : `${state.detail.toLowerCase()} detail`
-    ].filter(Boolean);
-    $('#description').textContent = `${c.description} ${state.garment} in ${state.fabric.toLowerCase()}, ${state.silhouette}: ${extras.join(', ')}.`;
-    $('#canvasCard').style.background = `linear-gradient(135deg,#d9e1df 0%,#f5fafb 45%,${c.color} 140%)`;
+  /* Colour + material inside one element's mask (and its shading, for skirts). */
+  function paintFill(mask, shade, hex, effect, shadeAlpha = 1) {
+    const c = scratch[0], g = c.getContext('2d');
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, W, H);
+    g.drawImage(mask, -cropX, -cropY);
+    g.globalCompositeOperation = 'source-in';
+    g.fillStyle = hex;
+    g.fillRect(0, 0, W, H);
+    if (shade) {
+      g.globalCompositeOperation = 'multiply';
+      g.globalAlpha = Math.max(0, Math.min(1, shadeAlpha));   /* lighter shading for light colours */
+      g.drawImage(shade, -cropX, -cropY);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'destination-in';
+      g.drawImage(mask, -cropX, -cropY);
+    }
+    g.globalCompositeOperation = 'source-over';
+    applyMaterial(g, effect);
+    return c;
+  }
+
+  /* ---------- Draw the look ---------- */
+  let renderToken = 0;
+  async function renderLook() {
+    const token = ++renderToken;
+    const preset = syncControls();
+    const mat = material(), col = color();
+    const layers = D.drawOrder.map(id => itemOf(id)).filter(Boolean);
+    const files = [D.model];
+    layers.forEach(it => {
+      files.push(it.files + '-lines.png');
+      if (it.fill !== false) files.push(it.files + '-mask.png');
+      if (it.shaded) files.push(it.files + '-shade.png');
+    });
+    const loaded = Object.fromEntries(await Promise.all(files.map(async f => [f, await loadImg(f)])));
+    if (token !== renderToken) return;          // a newer choice arrived while loading
+
+    ctx.clearRect(0, 0, W, H);
+    if (showModel && loaded[D.model]) ctx.drawImage(loaded[D.model], -cropX, -cropY);
+    for (const it of layers) {
+      const mask = loaded[it.files + '-mask.png'];
+      if (it.fill !== false && mask) {
+        const fill = paintFill(mask, loaded[it.files + '-shade.png'], col.hex, mat.effect,
+          (col.shade ?? 1) * (it.shadeStrength ?? 1));
+        ctx.globalAlpha = mat.effect === 'tulle' ? (mat.opacity ?? 0.58) : 1;
+        ctx.drawImage(fill, 0, 0);
+        ctx.globalAlpha = 1;
+      }
+      const lines = loaded[it.files + '-lines.png'];
+      if (lines) ctx.drawImage(lines, -cropX, -cropY);
+    }
+
+    const parts = cats.map(c => itemOf(c.id)?.name).filter(Boolean);
+    $('#canvasTag').textContent = `${mat.en || mat.name} · ${col.name}`;
+    $('#lookTitle').textContent = preset ? preset.name : 'Custom look';
+    $('#lookSubtitle').textContent = preset ? preset.en : `${col.name}${mat.name} · ${parts.length} elements`;
+    $('#descTitle').textContent = `${col.name} · ${mat.name}`;
+    $('#description').textContent = parts.join('、') + '。';
+    $('#canvasCard').style.background = `linear-gradient(135deg,#d9e1df 0%,#f5fafb 45%,${col.hex} 160%)`;
   }
 
   renderLook();
@@ -260,8 +388,12 @@ const pstate = {
   unit: 'in',
   m: {},          // measurements
   opts: {},       // projectId -> { optionKey: value }
-  overrides: {}   // "projectId:slotId" -> { pointName: [x, y] }
+  overrides: {},  // "projectId:slotId" -> { pointName: [x, y] }
+  clientId: null  // id of the saved client being edited (null = new / unsaved)
 };
+let mDefaults = {};
+let clients = {};   // id -> { id, name, m: {B: 34.6, ...}, updated }
+let clientDirty = false;
 let drag = null;
 
 const toUnit = v => (pstate.unit === 'cm' ? v * 2.54 : v);
@@ -407,16 +539,20 @@ function drawSlot(svg) {
 function initPattern() {
   const PD = DATA.pattern;
   const saved = store.get('wdas-pattern', {});
-  const defaults = Object.fromEntries(PD.measurements.map(m => [m.id, m.default]));
+  const defaults = mDefaults = Object.fromEntries(PD.measurements.map(m => [m.id, m.default]));
   pstate.m = { ...defaults, ...(saved.m || {}) };
+  loadClients();
+  pstate.clientId = clients[saved.clientId] ? saved.clientId : null;
   pstate.opts = saved.opts || {};
   pstate.overrides = saved.overrides || {};
   pstate.unit = saved.unit === 'cm' ? 'cm' : 'in';
   pstate.projectId = PD.projects[saved.projectId] ? saved.projectId : Object.keys(PD.projects)[0];
 
   renderProjectTabs();
+  renderClients();
   renderInputs();
   renderPattern();
+  initClients();
 
   $('#projectTabs').addEventListener('click', e => {
     const b = e.target.closest('[data-project]');
@@ -447,14 +583,16 @@ function initPattern() {
     if (!inp.dataset.key) return;
     const v = parseFloat(inp.value);
     if (!Number.isFinite(v)) return;
-    if (inp.dataset.kind === 'm') pstate.m[inp.dataset.key] = fromUnit(v);
+    if (inp.dataset.kind === 'm') { pstate.m[inp.dataset.key] = fromUnit(v); markClientDirty(true); }
     else (pstate.opts[pstate.projectId] ||= {})[inp.dataset.key] = fromUnit(v);
     savePattern();
     renderPattern();
   });
 
   $('#resetMeasurements').onclick = () => {
-    pstate.m = { ...defaults };
+    /* With a client selected, go back to that client's last saved values. */
+    pstate.m = pstate.clientId ? { ...defaults, ...clients[pstate.clientId].m } : { ...defaults };
+    markClientDirty(false);
     delete pstate.opts[pstate.projectId];
     savePattern();
     renderInputs(); renderPattern();
@@ -469,7 +607,8 @@ function initPattern() {
 
   $('#downloadData').onclick = () => {
     const copy = JSON.parse(JSON.stringify(DATA));
-    copy.pattern.measurements.forEach(m => (m.default = +(+pstate.m[m.id]).toFixed(3)));
+    if (!pstate.clientId) copy.pattern.measurements.forEach(m => (m.default = +(+pstate.m[m.id]).toFixed(3)));
+    copy.pattern.clients = Object.values(clients);
     for (const [pid, p] of Object.entries(copy.pattern.projects)) {
       for (const k of Object.keys(p.options || {})) p.options[k].value = +(+optionValue(pid, k)).toFixed(3);
     }
@@ -521,6 +660,105 @@ function initPattern() {
     savePattern();
     renderPattern();
   });
+}
+
+/* ---------- Saved clients ----------
+   Clients live in this browser (localStorage "wdas-clients"). The first time,
+   they are seeded from data.json → pattern.clients. "Download data.json"
+   writes every client back into the file so they can be kept or moved.
+   Measurements are always stored in inches. */
+function loadClients() {
+  const local = store.get('wdas-clients', null);
+  const list = local ? Object.values(local) : (DATA.pattern.clients || []);
+  clients = Object.fromEntries(list.filter(c => c && c.id && c.name).map(c => [c.id, c]));
+}
+function saveClients() {
+  return store.set('wdas-clients', clients);
+}
+function clientNote(text) {
+  $('#clientNote').textContent = text;
+}
+function markClientDirty(dirty) {
+  clientDirty = dirty;
+  $('#saveClient').classList.toggle('attention', dirty);
+  if (dirty) clientNote(pstate.clientId ? 'Unsaved changes, click Save client to keep them.' : 'New client: enter a name, then click Save client.');
+}
+function renderClients() {
+  const list = Object.values(clients).sort((a, b) => a.name.localeCompare(b.name));
+  $('#clientSelect').innerHTML =
+    `<option value="">— New client (unsaved) —</option>` +
+    list.map(c => `<option value="${c.id}"${c.id === pstate.clientId ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  $('#clientName').value = pstate.clientId ? clients[pstate.clientId].name : $('#clientName').value;
+  $('#deleteClient').disabled = !pstate.clientId;
+}
+function selectClient(id) {
+  pstate.clientId = id || null;
+  if (id) {
+    const c = clients[id];
+    pstate.m = { ...mDefaults, ...c.m };
+    $('#clientName').value = c.name;
+    clientNote(`Loaded ${c.name}` + (c.updated ? ` · last saved ${new Date(c.updated).toLocaleString()}` : ''));
+  } else {
+    pstate.m = { ...mDefaults };
+    $('#clientName').value = '';
+    clientNote('New client: enter a name and measurements, then click Save client.');
+  }
+  clientDirty = false;
+  $('#saveClient').classList.remove('attention');
+  savePattern();
+  renderClients(); renderInputs(); renderPattern();
+}
+function initClients() {
+  if (pstate.clientId) {
+    const savedM = { ...mDefaults, ...clients[pstate.clientId].m };
+    const changed = Object.keys(savedM).some(k => Math.abs(savedM[k] - pstate.m[k]) > 1e-9);
+    if (changed) markClientDirty(true); else clientNote(`Editing ${clients[pstate.clientId].name}`);
+  }
+  else clientNote(Object.keys(clients).length ? 'Pick a saved client, or enter a new one.' : 'No saved clients yet. Enter a name and measurements, then click Save client.');
+
+  $('#clientSelect').onchange = e => {
+    if (clientDirty && !confirm('Discard the unsaved measurement changes?')) {
+      e.target.value = pstate.clientId || '';
+      return;
+    }
+    selectClient(e.target.value);
+  };
+  $('#clientName').oninput = () => markClientDirty(true);
+
+  $('#newClient').onclick = () => {
+    if (clientDirty && !confirm('Discard the unsaved measurement changes?')) return;
+    selectClient(null);
+    $('#clientName').focus();
+  };
+
+  $('#saveClient').onclick = () => {
+    const name = $('#clientName').value.trim();
+    if (!name) { clientNote('Please enter a client name first.'); $('#clientName').focus(); return; }
+    let id = pstate.clientId;
+    if (!id) {
+      const same = Object.values(clients).find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (same && !confirm(`A client called "${same.name}" already exists. Overwrite their measurements?`)) return;
+      id = same ? same.id : 'c' + Date.now().toString(36);
+    }
+    clients[id] = { id, name, m: { ...pstate.m }, updated: new Date().toISOString() };
+    pstate.clientId = id;
+    const ok = saveClients();
+    savePattern();
+    clientDirty = false;
+    $('#saveClient').classList.remove('attention');
+    renderClients();
+    clientNote(ok ? `Saved ${name} · ${new Date().toLocaleString()}`
+                  : 'This browser blocked saving. Use "Download data.json" to keep the client.');
+  };
+
+  $('#deleteClient').onclick = () => {
+    const c = clients[pstate.clientId];
+    if (!c || !confirm(`Delete client "${c.name}"? This cannot be undone.`)) return;
+    delete clients[c.id];
+    saveClients();
+    selectClient(null);
+    clientNote(`Deleted ${c.name}.`);
+  };
 }
 
 function renderProjectTabs() {
@@ -616,7 +854,8 @@ function exportDraft(slotIds) {
 .d-dart{fill:none;stroke:#c0565f;stroke-width:.025}.d-label{fill:#45707a;font-family:Arial,sans-serif}
 .d-title{fill:#2d373b;opacity:.25;font-family:Georgia,serif;text-anchor:middle}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n3(w)}in" height="${n3(h)}in" viewBox="0 0 ${n3(w)} ${n3(h)}"><style>${css}</style>${body}</svg>`;
-  const name = `${pstate.projectId}-${slotIds.length === 1 ? slotIds[0] : 'draft'}.svg`;
+  const who = pstate.clientId ? clients[pstate.clientId].name.trim().replace(/[^\p{L}\p{N}]+/gu, '-') + '-' : '';
+  const name = `${who}${pstate.projectId}-${slotIds.length === 1 ? slotIds[0] : 'draft'}.svg`;
   download(name, svg, 'image/svg+xml');
 }
 

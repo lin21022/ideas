@@ -73,15 +73,10 @@
         <section class="page hidden" id="designPage">
           <div class="hero">
             <div>
-              <div class="eyebrow">AI fashion design simulator</div>
+              <div class="eyebrow">Fashion design simulator</div>
               <h1>Shape the<br><em>unseen.</em></h1>
             </div>
-            <p>Translate instinct into a considered visual language. Explore silhouette, material, color, and detail in one focused digital studio.</p>
-          </div>
-          <div class="tab-switch">
-            <button class="active">Design workspace</button>
-            <button>Reference board</button>
-            <button>Design notes</button>
+            <p>Choose a collar, sleeve, skirt and bodice detail on the right. The model shows the whole look, filled with the material and color you pick.</p>
           </div>
           <div class="design-grid">
             <div class="canvas-card" id="canvasCard">
@@ -89,15 +84,15 @@
                 <span id="canvasTag"></span>
                 <span>Maison Forme / 2026</span>
               </div>
-              <div class="look" id="look"></div>
+              <!-- The look is drawn on this canvas from the layers listed in data.json -->
+              <div class="look"><canvas id="lookCanvas" aria-label="Design preview on model"></canvas></div>
               <div class="canvas-title">
                 <h2 id="lookTitle"></h2>
                 <p id="lookSubtitle"></p>
               </div>
               <div class="view-toggle">
                 <button class="active" data-view="model">On model</button>
-                <button data-view="flat">Flat sketch</button>
-                <button data-view="detail">Detail</button>
+                <button data-view="garment">Garment only</button>
               </div>
             </div>
             <aside class="panel" id="designPanel">
@@ -108,15 +103,15 @@
                 </div>
                 <span class="panel-kicker" id="savedState">Unsaved</span>
               </div>
-              <!-- Chip groups and construction modules are built from data.json -->
+              <!-- Collar / sleeve / skirt / bodice detail pickers are built from data.json -->
               <div id="designControls"></div>
               <div class="control-group">
-                <div class="control-label">Pleat volume <span id="volumeValue"></span></div>
-                <input class="range" id="volume" type="range" min="15" max="95">
+                <div class="control-label">材質 Material <span id="materialValue"></span></div>
+                <div class="chips" id="materialChips"></div>
               </div>
               <div class="control-group">
-                <div class="control-label">Color palette</div>
-                <div class="swatches" id="swatches"></div>
+                <div class="control-label">顏色 Color <span id="colorValue"></span></div>
+                <div class="color-list" id="colorList"></div>
               </div>
               <div class="description">
                 <strong id="descTitle"></strong>
@@ -126,9 +121,12 @@
                 <button id="randomBtn">Random inspiration</button>
                 <button class="secondary" id="saveBtn">Save design</button>
               </div>
+              <div class="action-row">
+                <button class="secondary" id="downloadLook">Download image (PNG)</button>
+              </div>
             </aside>
           </div>
-          <div class="concepts" id="conceptGrid"></div>
+          <div class="concepts" id="presetGrid"></div>
         </section>
 
         <!-- ============ PATTERN MAKING ============ -->
@@ -167,6 +165,25 @@
                   <button data-unit="cm">cm</button>
                 </div>
               </div>
+
+              <!-- Saved clients: pick one to load, or start a new one -->
+              <div class="client-bar">
+                <div class="measure">
+                  <label>Client</label>
+                  <select id="clientSelect"></select>
+                </div>
+                <div class="measure">
+                  <label>Client name</label>
+                  <input id="clientName" placeholder="e.g. Amy Chen">
+                </div>
+              </div>
+              <div class="client-actions">
+                <button class="pill primary" id="saveClient">Save client</button>
+                <button class="pill" id="newClient">＋ New client</button>
+                <button class="pill" id="deleteClient">Delete</button>
+              </div>
+              <div class="small-note" id="clientNote"></div>
+
               <div class="measure-grid full" id="measureGrid"></div>
 
               <div class="panel-subhead">Project options · <span id="optionsFor"></span></div>

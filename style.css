@@ -1515,3 +1515,142 @@ main {
 .upload {
   display:block
 }
+
+/* Saved clients. */
+.client-bar {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+.client-bar select {
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  padding:5px 0;
+  font-size:14px;
+  color:var(--ink);
+  outline:none
+}
+.client-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:10px
+}
+.client-actions .pill:disabled {
+  opacity:.4;
+  cursor:default
+}
+#saveClient.attention {
+  background:var(--rose-deep);
+  border-color:var(--rose-deep)
+}
+#clientNote {
+  margin-bottom:14px
+}
+
+/* =====================================================================
+   Fashion design: element pickers, material and colour
+   ===================================================================== */
+.look canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain
+}
+.control-note {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:.04em;
+  text-transform:none
+}
+.element-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(84px,1fr));
+  gap:7px
+}
+.element-card {
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.5);
+  padding:6px 6px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  color:var(--ink);
+  font-size:10px;
+  line-height:1.3;
+  text-align:center
+}
+.element-card img {
+  width:100%;
+  height:72px;
+  object-fit:contain;
+  background:#fff
+}
+.element-card.none i {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:72px;
+  font-style:normal;
+  font-size:22px;
+  color:var(--muted);
+  background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(109,158,170,.08) 8px 16px)
+}
+.element-card:hover {
+  border-color:var(--rose-deep)
+}
+.element-card.active {
+  border-color:var(--rose-deep);
+  background:#dceff3;
+  box-shadow:inset 0 0 0 1px var(--rose-deep)
+}
+.chip small {
+  color:var(--muted);
+  font-size:9px
+}
+.color-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
+.color-option {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.42);
+  border-radius:999px;
+  padding:5px 12px 5px 5px;
+  font-size:11px;
+  color:var(--ink)
+}
+.color-option i {
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  box-shadow:0 0 0 1px var(--line)
+}
+.color-option.active {
+  border-color:var(--rose-deep);
+  background:#dceff3
+}
+/* Keep the model in view while scrolling the options. */
+#designPage .design-grid {
+  align-items:start
+}
+#designPage .canvas-card {
+  position:sticky;
+  top:110px;
+  height:min(880px,calc(100vh - 130px));
+  min-height:560px
+}
+@media(max-width:980px) {
+  #designPage .canvas-card {
+    position:relative;
+    top:0;
+    height:620px
+  }
+}

@@ -1,159 +1,511 @@
 {
   "design": {
-    "defaults": {
-      "garment": "Dress",
-      "silhouette": "A-line",
-      "fabric": "Satin",
-      "color": "#b8dce5",
-      "volume": 62,
-      "concept": "sweet",
-      "view": "model",
-      "collar": "Sweetheart",
-      "sleeve": "Long sleeve",
-      "skirt": "Gathered",
-      "detail": "Bow tie"
+    "canvas": {
+      "width": 1053,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        760,
+        1536
+      ],
+      "note": "Every element PNG is drawn on the same 1053x1536 transparent canvas as the model. crop = [x, y, width, height] of the area shown."
     },
-    "palette": ["#b8dce5", "#cfe8ed", "#8fbcc6", "#edf5f6", "#6d98a2"],
-    "concepts": {
-      "sweet": {
-        "name": "Sweet / Girly",
-        "blurb": "Petal volume, blush satin, and a little nostalgic softness.",
-        "tag": "Concept 01 · Sweet / Girly",
-        "title": "Petal Hour",
-        "subtitle": "A soft sculptural silhouette that holds a little room for wonder.",
-        "descTitle": "Romantic utility",
-        "description": "Light satin, pale blue, and petal volume create a soft silhouette with a clean editorial finish.",
-        "color": "#b8dce5"
-      },
-      "french": {
-        "name": "French / Formal",
-        "blurb": "Quiet structure, black ribbon, and a polished old-world line.",
-        "tag": "Concept 02 · French / Formal",
-        "title": "After Eight",
-        "subtitle": "A precise evening line with the restraint of a well-loved photograph.",
-        "descTitle": "Quiet ceremony",
-        "description": "Faded blue, a defined shoulder, and a narrow waist create a formal look with a calm modern attitude.",
-        "color": "#cfe8ed"
-      },
-      "smart": {
-        "name": "Smart / Workwear",
-        "blurb": "Useful tailoring softened with fluid proportions and warm neutrals.",
-        "tag": "Concept 03 · Smart / Workwear",
-        "title": "Soft Structure",
-        "subtitle": "A useful wardrobe study where tailoring meets a gentle, fluid proportion.",
-        "descTitle": "Modern heirloom",
-        "description": "Cotton-linen texture, warm neutrals, and a relaxed H-line make this a considered everyday uniform.",
-        "color": "#8fbcc6"
-      }
-    },
-    "chipGroups": [
-      { "id": "garment", "label": "Garment", "options": ["Dress", "Top", "Outerwear", "Skirt"] },
-      { "id": "silhouette", "label": "Silhouette", "options": ["A-line", "H-line", "X-line", "Mermaid", "Puffy"] },
-      { "id": "fabric", "label": "Fabric", "options": ["Satin", "Chiffon", "Cotton-linen", "Tweed", "Knit"] }
+    "model": "assets/design/model.png",
+    "drawOrder": [
+      "sleeve",
+      "collar",
+      "decoration",
+      "skirt"
     ],
-    "modules": [
-      { "id": "collar", "label": "Collar / neckline", "options": ["Sweetheart", "V-neck", "Square", "Round"] },
-      { "id": "sleeve", "label": "Sleeve length", "options": ["Long sleeve", "Short sleeve", "Sleeveless"] },
-      { "id": "skirt", "label": "Skirt treatment", "options": ["Gathered", "Pleated", "Straight"] },
-      { "id": "detail", "label": "Decorative detail", "options": ["Bow tie", "Belt", "Buttons", "None"] }
-    ],
-    "silhouetteWidth": { "A-line": 120, "H-line": 96, "X-line": 110, "Mermaid": 76, "Puffy": 150 },
-    "fabricFill": { "Satin": "cloth", "Chiffon": "soft", "Cotton-linen": "cloth", "Tweed": "tweed", "Knit": "tweed" }
-  },
+    "categories": [
+      {
+        "id": "collar",
+        "label": "領子設計",
+        "en": "Collar",
+        "optional": false,
+        "items": [
+          {
+            "id": "mandarin",
+            "name": "旗袍立領盤扣",
+            "files": "assets/design/collar/mandarin"
+          },
+          {
+            "id": "qipaodong",
+            "name": "旗袍開洞盤扣",
+            "files": "assets/design/collar/qipaodong"
+          },
+          {
+            "id": "yipeiby",
+            "name": "不對稱翻領",
+            "files": "assets/design/collar/yipeiby"
+          },
+          {
+            "id": "boat",
+            "name": "船型領",
+            "files": "assets/design/collar/boat"
+          },
+          {
+            "id": "liling",
+            "name": "高領",
+            "files": "assets/design/collar/liling"
+          },
+          {
+            "id": "square",
+            "name": "方領",
+            "files": "assets/design/collar/square"
+          },
+          {
+            "id": "V",
+            "name": "V領",
+            "files": "assets/design/collar/V"
+          },
+          {
+            "id": "one",
+            "name": "一字領",
+            "files": "assets/design/collar/one"
+          },
+          {
+            "id": "guabuo",
+            "name": "吊帶掛脖",
+            "files": "assets/design/collar/guabuo"
+          },
+          {
+            "id": "dull",
+            "name": "娃娃領",
+            "files": "assets/design/collar/dull"
+          },
+          {
+            "id": "lacecollar",
+            "name": "蕾絲圓領",
+            "files": "assets/design/collar/lacecollar"
+          },
+          {
+            "id": "asymround",
+            "name": "不對稱圓領",
+            "files": "assets/design/collar/asymround"
+          }
+        
 
+
+        ]
+      },
+      {
+        "id": "sleeve",
+        "label": "袖子設計",
+        "en": "Sleeve",
+        "optional": true,
+        "noneLabel": "無袖",
+        "items": [
+          {
+            "id": "fitted-long",
+            "name": "合身長袖",
+            "files": "assets/design/sleeve/fitted-long"
+          },
+          {
+            "id": "cap",
+            "name": "短泡袖",
+            "files": "assets/design/sleeve/cap"
+          },
+          {
+            "id": "bishop",
+            "name": "燈籠長袖",
+            "files": "assets/design/sleeve/bishop"
+          }
+        ]
+      },
+      {
+        "id": "skirt",
+        "label": "裙擺設計",
+        "en": "Skirt",
+        "optional": true,
+        "noneLabel": "不加裙擺",
+        "items": [
+          {
+            "id": "rose-drape",
+            "name": "玫瑰抓褶魚尾裙",
+            "files": "assets/design/skirt/rose-drape",
+            "shaded": true
+          },
+          {
+            "id": "bubble",
+            "name": "垂墜泡泡裙",
+            "files": "assets/design/skirt/bubble",
+            "shaded": true
+          },
+          {
+            "id": "tiered-ruffle",
+            "name": "多層荷葉蛋糕裙",
+            "files": "assets/design/skirt/tiered-ruffle",
+            "shaded": true
+          },
+          { "id": "pencil", 
+            "name": "直筒裙", 
+            "files": "assets/design/skirt/pencil" 
+          }
+        ]
+      },
+      {
+        "id": "decoration",
+        "label": "上衣裝飾",
+        "en": "Bodice detail",
+        "optional": true,
+        "noneLabel": "無裝飾",
+        "items": [
+          {
+            "id": "sunburst-pleats",
+            "name": "胸側放射褶",
+            "files": "assets/design/decoration/sunburst-pleats",
+            "fill": false
+          }
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "id": "satin",
+        "name": "緞面",
+        "en": "Satin",
+        "effect": "satin"
+      },
+      {
+        "id": "tulle",
+        "name": "紗",
+        "en": "Tulle",
+        "effect": "tulle",
+        "opacity": 0.58
+      },
+      {
+        "id": "matte",
+        "name": "霧面",
+        "en": "Matte",
+        "effect": "matte"
+      }
+    ],
+    "colors": [
+      {
+        "id": "white",
+        "name": "白",
+        "hex": "#ffffff",
+        "shade": 0.2
+        
+      },
+      {
+        "id": "ivory",
+        "name": "米白",
+        "hex": "#f2e8d5",
+        "shade": 0.2
+        
+      },
+      {
+        "id": "lightBlue",
+        "name": "淺藍",
+        "hex": "#b8dce5",
+        "shade": 0.8
+        
+      },
+      {
+        "id": "burgundy",
+        "name": "酒紅",
+        "hex": "#7a1f35",
+        "shade": 1.0
+        
+      }
+    ],
+    "defaults": {
+      "collar": "mandarin",
+      "sleeve": "fitted-long",
+      "skirt": "rose-drape",
+      "decoration": "sunburst-pleats",
+      "material": "satin",
+      "color": "burgundy"
+    },
+    "presets": [
+      {
+        "id": "night",
+        "name": "夜宴旗袍",
+        "en": "After Eight",
+        "blurb": "立領盤扣配玫瑰抓褶魚尾裙，酒紅緞面。",
+        "look": {
+          "collar": "mandarin",
+          "sleeve": "fitted-long",
+          "skirt": "rose-drape",
+          "decoration": "sunburst-pleats",
+          "material": "satin",
+          "color": "burgundy"
+        }
+      },
+      {
+        "id": "cloud",
+        "name": "雲朵晚宴",
+        "en": "Cloud Supper",
+        "blurb": "不對稱翻領、燈籠袖與垂墜泡泡裙，米白霧面。",
+        "look": {
+          "collar": "yipeiby",
+          "sleeve": "bishop",
+          "skirt": "bubble",
+          "decoration": "",
+          "material": "matte",
+          "color": "ivory"
+        }
+      },
+      {
+        "id": "mist",
+        "name": "晨霧紗裙",
+        "en": "Morning Mist",
+        "blurb": "船型領、短泡袖與多層荷葉裙，淺藍紗。",
+        "look": {
+          "collar": "boat",
+          "sleeve": "cap",
+          "skirt": "tiered-ruffle",
+          "decoration": "",
+          "material": "tulle",
+          "color": "lightBlue"
+        }
+      }
+    ]
+  },
   "pattern": {
     "units": "All values in this file are in inches. The website converts to cm for display only.",
     "measurements": [
-      { "id": "HT",  "label": "Height",         "default": 64.6 },
-      { "id": "B",   "label": "Bust",           "default": 34.0 },
-      { "id": "W",   "label": "Waist",          "default": 29.0 },
-      { "id": "H",   "label": "Hip",            "default": 41.0 },
-      { "id": "SW",  "label": "Shoulder width", "default": 15.0 },
-      { "id": "BL",  "label": "Back length",    "default": 15.5 },
-      { "id": "BW",  "label": "Back width",     "default": 12.5 },
-      { "id": "BPW", "label": "BP width",       "default": 6.5 },
-      { "id": "BPL", "label": "BP length",      "default": 10.0 },
-      { "id": "UA",  "label": "Upper arm",      "default": 12.0 }
+      {
+        "id": "HT",
+        "label": "Height",
+        "default": 62.2
+      },
+      {
+        "id": "B",
+        "label": "Bust",
+        "default": 34.6
+      },
+      {
+        "id": "W",
+        "label": "Waist",
+        "default": 26.8
+      },
+      {
+        "id": "H",
+        "label": "Hip",
+        "default": 37.8
+      },
+      {
+        "id": "SW",
+        "label": "Shoulder width",
+        "default": 15.5
+      },
+      {
+        "id": "BL",
+        "label": "Back length",
+        "default": 16.5
+      },
+      {
+        "id": "BW",
+        "label": "Back width",
+        "default": 14.2
+      },
+      {
+        "id": "BPW",
+        "label": "BP width",
+        "default": 7.2
+      },
+      {
+        "id": "BPL",
+        "label": "BP length",
+        "default": 10.5
+      },
+      {
+        "id": "UA",
+        "label": "Upper arm",
+        "default": 12.4
+      }
     ],
+    "clients": [],
     "derived": {
       "HL": "HT < 62.99 ? 7.75 : 8",
       "yBust": "BL/2 + 1/2"
     },
     "derivedNotes": [
-      { "label": "Hip length (height < 160 cm → 7¾ in, otherwise 8 in)", "expr": "HL" },
-      { "label": "Bust line = ½ + Back L/2", "expr": "yBust" }
+      {
+        "label": "Hip length (height < 160 cm → 7¾ in, otherwise 8 in)",
+        "expr": "HL"
+      },
+      {
+        "label": "Bust line = ½ + Back L/2",
+        "expr": "yBust"
+      }
     ],
     "slots": [
-      { "id": "front",     "label": "Front" },
-      { "id": "backLeft",  "label": "Back left" },
-      { "id": "backRight", "label": "Back right" },
-      { "id": "sleeve",    "label": "Sleeve" }
+      {
+        "id": "front",
+        "label": "Front"
+      },
+      {
+        "id": "backLeft",
+        "label": "Back left"
+      },
+      {
+        "id": "backRight",
+        "label": "Back right"
+      },
+      {
+        "id": "sleeve",
+        "label": "Sleeve"
+      }
     ],
-
     "projects": {
       "qipao": {
         "name": "Qipao dress",
         "description": "Close-fitting bodice with bust and waist darts, a slightly tapered side seam and a short sleeve.",
         "options": {
-          "length":      { "label": "Length below waist", "value": 24 },
-          "hemOffset":   { "label": "Hem taper (−) / flare (+)", "value": -0.75 },
-          "sleeveLength":{ "label": "Sleeve length", "value": 8 },
-          "sleeveHem":   { "label": "Sleeve hem width", "value": 12.5 }
+          "length": {
+            "label": "Length below waist",
+            "value": 24
+          },
+          "hemOffset": {
+            "label": "Hem taper (−) / flare (+)",
+            "value": -0.75
+          },
+          "sleeveLength": {
+            "label": "Sleeve length",
+            "value": 8
+          },
+          "sleeveHem": {
+            "label": "Sleeve hem width",
+            "value": 12.5
+          }
         },
         "slots": {
-          "front":     { "piece": "bodiceFront", "cut": "Cut 1 on fold" },
-          "backLeft":  { "piece": "bodiceBack", "mirror": true, "cut": "Cut 1" },
-          "backRight": { "piece": "bodiceBack", "cut": "Cut 1" },
-          "sleeve":    { "piece": "sleeve", "cut": "Cut 2 (mirror)" }
+          "front": {
+            "piece": "bodiceFront",
+            "cut": "Cut 1 on fold"
+          },
+          "backLeft": {
+            "piece": "bodiceBack",
+            "mirror": true,
+            "cut": "Cut 1"
+          },
+          "backRight": {
+            "piece": "bodiceBack",
+            "cut": "Cut 1"
+          },
+          "sleeve": {
+            "piece": "sleeve",
+            "cut": "Cut 2 (mirror)"
+          }
         }
       },
       "top": {
         "name": "Basic top",
         "description": "Bodice block finished just below the hip, with a long sleeve.",
         "options": {
-          "length":      { "label": "Length below waist", "value": 8.5 },
-          "hemOffset":   { "label": "Hem taper (−) / flare (+)", "value": 0.5 },
-          "sleeveLength":{ "label": "Sleeve length", "value": 23 },
-          "sleeveHem":   { "label": "Sleeve hem width", "value": 9 }
+          "length": {
+            "label": "Length below waist",
+            "value": 8.5
+          },
+          "hemOffset": {
+            "label": "Hem taper (−) / flare (+)",
+            "value": 0.5
+          },
+          "sleeveLength": {
+            "label": "Sleeve length",
+            "value": 23
+          },
+          "sleeveHem": {
+            "label": "Sleeve hem width",
+            "value": 9
+          }
         },
         "slots": {
-          "front":     { "piece": "bodiceFront", "cut": "Cut 1 on fold" },
-          "backLeft":  { "piece": "bodiceBack", "mirror": true, "cut": "Cut 1" },
-          "backRight": { "piece": "bodiceBack", "cut": "Cut 1" },
-          "sleeve":    { "piece": "sleeve", "cut": "Cut 2 (mirror)" }
+          "front": {
+            "piece": "bodiceFront",
+            "cut": "Cut 1 on fold"
+          },
+          "backLeft": {
+            "piece": "bodiceBack",
+            "mirror": true,
+            "cut": "Cut 1"
+          },
+          "backRight": {
+            "piece": "bodiceBack",
+            "cut": "Cut 1"
+          },
+          "sleeve": {
+            "piece": "sleeve",
+            "cut": "Cut 2 (mirror)"
+          }
         }
       },
       "skirt": {
         "name": "A-line skirt",
         "description": "Waist-to-hem skirt block with one dart per panel and a controlled hem flare. No sleeve.",
         "options": {
-          "length":    { "label": "Skirt length", "value": 24 },
-          "hemOffset": { "label": "Hem flare", "value": 2.5 }
+          "length": {
+            "label": "Skirt length",
+            "value": 24
+          },
+          "hemOffset": {
+            "label": "Hem flare",
+            "value": 2.5
+          }
         },
         "slots": {
-          "front":     { "piece": "skirtFront", "cut": "Cut 1 on fold" },
-          "backLeft":  { "piece": "skirtBack", "mirror": true, "cut": "Cut 1" },
-          "backRight": { "piece": "skirtBack", "cut": "Cut 1" }
+          "front": {
+            "piece": "skirtFront",
+            "cut": "Cut 1 on fold"
+          },
+          "backLeft": {
+            "piece": "skirtBack",
+            "mirror": true,
+            "cut": "Cut 1"
+          },
+          "backRight": {
+            "piece": "skirtBack",
+            "cut": "Cut 1"
+          }
         }
       },
       "gown": {
         "name": "Gown dress",
         "description": "The bodice block extended into a long, flared skirt, with a long sleeve.",
         "options": {
-          "length":      { "label": "Length below waist", "value": 40 },
-          "hemOffset":   { "label": "Hem flare", "value": 9 },
-          "sleeveLength":{ "label": "Sleeve length", "value": 23 },
-          "sleeveHem":   { "label": "Sleeve hem width", "value": 9 }
+          "length": {
+            "label": "Length below waist",
+            "value": 40
+          },
+          "hemOffset": {
+            "label": "Hem flare",
+            "value": 9
+          },
+          "sleeveLength": {
+            "label": "Sleeve length",
+            "value": 23
+          },
+          "sleeveHem": {
+            "label": "Sleeve hem width",
+            "value": 9
+          }
         },
         "slots": {
-          "front":     { "piece": "bodiceFront", "cut": "Cut 1 on fold" },
-          "backLeft":  { "piece": "bodiceBack", "mirror": true, "cut": "Cut 1" },
-          "backRight": { "piece": "bodiceBack", "cut": "Cut 1" },
-          "sleeve":    { "piece": "sleeve", "cut": "Cut 2 (mirror)" }
+          "front": {
+            "piece": "bodiceFront",
+            "cut": "Cut 1 on fold"
+          },
+          "backLeft": {
+            "piece": "bodiceBack",
+            "mirror": true,
+            "cut": "Cut 1"
+          },
+          "backRight": {
+            "piece": "bodiceBack",
+            "cut": "Cut 1"
+          },
+          "sleeve": {
+            "piece": "sleeve",
+            "cut": "Cut 2 (mirror)"
+          }
         }
       }
     },
-
     "pieces": {
       "bodiceFront": {
         "name": "Front bodice",
@@ -177,68 +529,277 @@
           "dartBelow": "min(5, length - 0.5)"
         },
         "points": {
-          "CFTop":     [0, 0],
-          "CFN":       [0, "neckD"],
-          "NSP":       ["neckW", 0],
-          "nc1":       ["neckW*0.55", "neckD"],
-          "nc2":       ["neckW", "neckD*0.45"],
-          "SP":        ["shX", "shDrop"],
-          "chestTop":  ["chestX", 0],
-          "chestBot":  ["chestX", "yBust"],
-          "ac1":       ["chestX", "yBust*0.55"],
-          "ac2":       ["chestX + 0.25", "yBust"],
-          "bustSide":  ["bustX", "yBust"],
-          "topSide":   ["bustX", 0],
-          "waistSide": ["waistX", "yWaist"],
-          "hipSide":   ["hipX", "yHip"],
-          "hc":        ["P.hipSide.x", "P.waistSide.y + (P.hipSide.y - P.waistSide.y)*0.45"],
-          "hemSide":   ["hemX", "yHem"],
-          "CFHem":     [0, "yHem"],
-          "bustCF":    [0, "P.bustSide.y"],
-          "waistCF":   [0, "P.waistSide.y"],
-          "hipCF":     [0, "P.hipSide.y"],
-          "backWaistCF":   [0, "yWaistBack"],
-          "backWaistSide": ["bustX", "yWaistBack"],
-          "BP":        ["bpX", "bpY"],
-          "sd1":       ["lerp(P.bustSide.x, P.waistSide.x, 0.2)", "lerp(P.bustSide.y, P.waistSide.y, 0.2)"],
-          "sd2":       ["lerp(P.bustSide.x, P.waistSide.x, 0.29)", "lerp(P.bustSide.y, P.waistSide.y, 0.29)"],
-          "sdApex":    ["P.BP.x + 1", "P.BP.y"],
-          "wdTop":     ["P.BP.x", "P.BP.y + 1"],
-          "wdL":       ["P.BP.x - dartHalf", "P.waistSide.y"],
-          "wdR":       ["P.BP.x + dartHalf", "P.waistSide.y"],
-          "wdBot":     ["P.BP.x", "P.waistSide.y + dartBelow"]
+          "CFTop": [
+            0,
+            0
+          ],
+          "CFN": [
+            0,
+            "neckD"
+          ],
+          "NSP": [
+            "neckW",
+            0
+          ],
+          "nc1": [
+            "neckW*0.55",
+            "neckD"
+          ],
+          "nc2": [
+            "neckW",
+            "neckD*0.45"
+          ],
+          "SP": [
+            "shX",
+            "shDrop"
+          ],
+          "chestTop": [
+            "chestX",
+            0
+          ],
+          "chestBot": [
+            "chestX",
+            "yBust"
+          ],
+          "ac1": [
+            "chestX",
+            "yBust*0.55"
+          ],
+          "ac2": [
+            "chestX + 0.25",
+            "yBust"
+          ],
+          "bustSide": [
+            "bustX",
+            "yBust"
+          ],
+          "topSide": [
+            "bustX",
+            0
+          ],
+          "waistSide": [
+            "waistX",
+            "yWaist"
+          ],
+          "hipSide": [
+            "hipX",
+            "yHip"
+          ],
+          "hc": [
+            "P.hipSide.x",
+            "P.waistSide.y + (P.hipSide.y - P.waistSide.y)*0.45"
+          ],
+          "hemSide": [
+            "hemX",
+            "yHem"
+          ],
+          "CFHem": [
+            0,
+            "yHem"
+          ],
+          "bustCF": [
+            0,
+            "P.bustSide.y"
+          ],
+          "waistCF": [
+            0,
+            "P.waistSide.y"
+          ],
+          "hipCF": [
+            0,
+            "P.hipSide.y"
+          ],
+          "backWaistCF": [
+            0,
+            "yWaistBack"
+          ],
+          "backWaistSide": [
+            "bustX",
+            "yWaistBack"
+          ],
+          "BP": [
+            "bpX",
+            "bpY"
+          ],
+          "sd1": [
+            "lerp(P.bustSide.x, P.waistSide.x, 0.2)",
+            "lerp(P.bustSide.y, P.waistSide.y, 0.2)"
+          ],
+          "sd2": [
+            "lerp(P.bustSide.x, P.waistSide.x, 0.29)",
+            "lerp(P.bustSide.y, P.waistSide.y, 0.29)"
+          ],
+          "sdApex": [
+            "P.BP.x + 1",
+            "P.BP.y"
+          ],
+          "wdTop": [
+            "P.BP.x",
+            "P.BP.y + 1"
+          ],
+          "wdL": [
+            "P.BP.x - dartHalf",
+            "P.waistSide.y"
+          ],
+          "wdR": [
+            "P.BP.x + dartHalf",
+            "P.waistSide.y"
+          ],
+          "wdBot": [
+            "P.BP.x",
+            "P.waistSide.y + dartBelow"
+          ]
         },
-        "handles": ["CFN", "NSP", "SP", "bustSide", "waistSide", "hipSide", "hemSide", "BP"],
+        "handles": [
+          "CFN",
+          "NSP",
+          "SP",
+          "bustSide",
+          "waistSide",
+          "hipSide",
+          "hemSide",
+          "BP"
+        ],
         "paths": [
-          { "style": "guide", "d": "M CFTop L topSide" },
-          { "style": "guide", "d": "M chestTop L chestBot" },
-          { "style": "guide", "d": "M bustCF L bustSide" },
-          { "style": "guide", "d": "M backWaistCF L backWaistSide" },
-          { "style": "guide", "d": "M waistCF L waistSide" },
-          { "style": "guide", "d": "M hipCF L hipSide" },
-          { "style": "outline", "d": "M CFN C nc1 nc2 NSP L SP C ac1 ac2 bustSide L waistSide Q hc hipSide L hemSide L CFHem Z" },
-          { "style": "dart", "d": "M sd1 L sdApex L sd2" },
-          { "style": "dart", "d": "M wdTop L wdL L wdBot L wdR Z" }
+          {
+            "style": "guide",
+            "d": "M CFTop L topSide"
+          },
+          {
+            "style": "guide",
+            "d": "M chestTop L chestBot"
+          },
+          {
+            "style": "guide",
+            "d": "M bustCF L bustSide"
+          },
+          {
+            "style": "guide",
+            "d": "M backWaistCF L backWaistSide"
+          },
+          {
+            "style": "guide",
+            "d": "M waistCF L waistSide"
+          },
+          {
+            "style": "guide",
+            "d": "M hipCF L hipSide"
+          },
+          {
+            "style": "outline",
+            "d": "M CFN C nc1 nc2 NSP L SP C ac1 ac2 bustSide L waistSide Q hc hipSide L hemSide L CFHem Z"
+          },
+          {
+            "style": "dart",
+            "d": "M sd1 L sdApex L sd2"
+          },
+          {
+            "style": "dart",
+            "d": "M wdTop L wdL L wdBot L wdR Z"
+          }
         ],
         "labels": [
-          { "text": "B/12", "value": "neckW", "x": "neckW/2", "y": "-0.45" },
-          { "text": "B/12 + ¼", "value": "neckD", "x": "-0.35", "y": "neckD", "anchor": "end" },
-          { "text": "drop", "value": "shDrop", "x": "shX + 0.3", "y": "shDrop/2 + 0.1", "anchor": "start" },
-          { "text": "Shoulder W/2", "value": "shX", "x": "shX/2 + 0.9", "y": "shDrop + 1" },
-          { "text": "Back W/2", "value": "chestX", "x": "chestX - 0.3", "y": "yBust*0.6", "anchor": "end" },
-          { "text": "½ + Back L/2", "value": "yBust", "x": "-0.35", "y": "yBust", "anchor": "end" },
-          { "text": "B/4 + ½", "value": "bustX", "x": "bustX/2", "y": "yBust - 0.3" },
-          { "text": "BPL + ¼", "value": "bpY", "x": "-0.35", "y": "bpY", "anchor": "end" },
-          { "text": "BPW/2", "value": "bpX", "x": "bpX/2", "y": "bpY - 0.3" },
-          { "text": "front waist +1½", "value": "yWaist - yWaistBack", "x": "-0.35", "y": "yWaist", "anchor": "end" },
-          { "text": "W/4 + 2", "value": "waistX", "x": "(bpX + dartHalf + waistX)/2", "y": "yWaist - 0.3" },
-          { "text": "dart ¾ + ¾", "value": "dartHalf*2", "x": "bpX + dartHalf + 0.3", "y": "yWaist + 1.2", "anchor": "start" },
-          { "text": "hip length", "value": "min(HL, length)", "x": "hipX + 0.35", "y": "(yWaist + yHip)/2", "anchor": "start" },
-          { "text": "H/4 + ½", "value": "hipX", "x": "hipX/2", "y": "yHip - 0.3" },
-          { "text": "length", "value": "length", "x": "0.35", "y": "yWaist + length*0.75", "anchor": "start" }
+          {
+            "text": "B/12",
+            "value": "neckW",
+            "x": "neckW/2",
+            "y": "-0.45"
+          },
+          {
+            "text": "B/12 + ¼",
+            "value": "neckD",
+            "x": "-0.35",
+            "y": "neckD",
+            "anchor": "end"
+          },
+          {
+            "text": "drop",
+            "value": "shDrop",
+            "x": "shX + 0.3",
+            "y": "shDrop/2 + 0.1",
+            "anchor": "start"
+          },
+          {
+            "text": "Shoulder W/2",
+            "value": "shX",
+            "x": "shX/2 + 0.9",
+            "y": "shDrop + 1"
+          },
+          {
+            "text": "Back W/2",
+            "value": "chestX",
+            "x": "chestX - 0.3",
+            "y": "yBust*0.6",
+            "anchor": "end"
+          },
+          {
+            "text": "½ + Back L/2",
+            "value": "yBust",
+            "x": "-0.35",
+            "y": "yBust",
+            "anchor": "end"
+          },
+          {
+            "text": "B/4 + ½",
+            "value": "bustX",
+            "x": "bustX/2",
+            "y": "yBust - 0.3"
+          },
+          {
+            "text": "BPL + ¼",
+            "value": "bpY",
+            "x": "-0.35",
+            "y": "bpY",
+            "anchor": "end"
+          },
+          {
+            "text": "BPW/2",
+            "value": "bpX",
+            "x": "bpX/2",
+            "y": "bpY - 0.3"
+          },
+          {
+            "text": "front waist +1½",
+            "value": "yWaist - yWaistBack",
+            "x": "-0.35",
+            "y": "yWaist",
+            "anchor": "end"
+          },
+          {
+            "text": "W/4 + 2",
+            "value": "waistX",
+            "x": "(bpX + dartHalf + waistX)/2",
+            "y": "yWaist - 0.3"
+          },
+          {
+            "text": "dart ¾ + ¾",
+            "value": "dartHalf*2",
+            "x": "bpX + dartHalf + 0.3",
+            "y": "yWaist + 1.2",
+            "anchor": "start"
+          },
+          {
+            "text": "hip length",
+            "value": "min(HL, length)",
+            "x": "hipX + 0.35",
+            "y": "(yWaist + yHip)/2",
+            "anchor": "start"
+          },
+          {
+            "text": "H/4 + ½",
+            "value": "hipX",
+            "x": "hipX/2",
+            "y": "yHip - 0.3"
+          },
+          {
+            "text": "length",
+            "value": "length",
+            "x": "0.35",
+            "y": "yWaist + length*0.75",
+            "anchor": "start"
+          }
         ]
       },
-
       "bodiceBack": {
         "name": "Back bodice",
         "vars": {
@@ -258,56 +819,222 @@
           "dartBelow": "min(6, length - 0.5)"
         },
         "points": {
-          "CBN":       [0, 0],
-          "NSP":       ["neckW", "-neckRise"],
-          "nc1":       ["neckW*0.6", 0],
-          "nc2":       ["neckW*0.95", "-neckRise*0.3"],
-          "SP":        ["shX", 0],
-          "bwTop":     ["backHalfW", 0],
-          "bwBot":     ["backHalfW", "yBust"],
-          "ac1":       ["backHalfW", "yBust*0.5"],
-          "ac2":       ["backHalfW + 0.2", "yBust"],
-          "bustSide":  ["bustX", "yBust"],
-          "waistSide": ["waistX", "yWaist"],
-          "hipSide":   ["hipX", "yHip"],
-          "hc":        ["P.hipSide.x", "P.waistSide.y + (P.hipSide.y - P.waistSide.y)*0.45"],
-          "hemSide":   ["hemX", "yHem"],
-          "CBHem":     [0, "yHem"],
-          "bustCB":    [0, "P.bustSide.y"],
-          "waistCB":   [0, "P.waistSide.y"],
-          "hipCB":     [0, "P.hipSide.y"],
-          "dTop":      ["dartX", "yBust"],
-          "dL":        ["dartX - dartW/2", "P.waistSide.y"],
-          "dR":        ["dartX + dartW/2", "P.waistSide.y"],
-          "dBot":      ["dartX", "P.waistSide.y + dartBelow"]
+          "CBN": [
+            0,
+            0
+          ],
+          "NSP": [
+            "neckW",
+            "-neckRise"
+          ],
+          "nc1": [
+            "neckW*0.6",
+            0
+          ],
+          "nc2": [
+            "neckW*0.95",
+            "-neckRise*0.3"
+          ],
+          "SP": [
+            "shX",
+            0
+          ],
+          "bwTop": [
+            "backHalfW",
+            0
+          ],
+          "bwBot": [
+            "backHalfW",
+            "yBust"
+          ],
+          "ac1": [
+            "backHalfW",
+            "yBust*0.5"
+          ],
+          "ac2": [
+            "backHalfW + 0.2",
+            "yBust"
+          ],
+          "bustSide": [
+            "bustX",
+            "yBust"
+          ],
+          "waistSide": [
+            "waistX",
+            "yWaist"
+          ],
+          "hipSide": [
+            "hipX",
+            "yHip"
+          ],
+          "hc": [
+            "P.hipSide.x",
+            "P.waistSide.y + (P.hipSide.y - P.waistSide.y)*0.45"
+          ],
+          "hemSide": [
+            "hemX",
+            "yHem"
+          ],
+          "CBHem": [
+            0,
+            "yHem"
+          ],
+          "bustCB": [
+            0,
+            "P.bustSide.y"
+          ],
+          "waistCB": [
+            0,
+            "P.waistSide.y"
+          ],
+          "hipCB": [
+            0,
+            "P.hipSide.y"
+          ],
+          "dTop": [
+            "dartX",
+            "yBust"
+          ],
+          "dL": [
+            "dartX - dartW/2",
+            "P.waistSide.y"
+          ],
+          "dR": [
+            "dartX + dartW/2",
+            "P.waistSide.y"
+          ],
+          "dBot": [
+            "dartX",
+            "P.waistSide.y + dartBelow"
+          ]
         },
-        "handles": ["NSP", "SP", "bustSide", "waistSide", "hipSide", "hemSide", "dTop"],
+        "handles": [
+          "NSP",
+          "SP",
+          "bustSide",
+          "waistSide",
+          "hipSide",
+          "hemSide",
+          "dTop"
+        ],
         "paths": [
-          { "style": "guide", "d": "M CBN L SP" },
-          { "style": "guide", "d": "M bwTop L bwBot" },
-          { "style": "guide", "d": "M bustCB L bustSide" },
-          { "style": "guide", "d": "M waistCB L waistSide" },
-          { "style": "guide", "d": "M hipCB L hipSide" },
-          { "style": "outline", "d": "M CBN C nc1 nc2 NSP L SP C ac1 ac2 bustSide L waistSide Q hc hipSide L hemSide L CBHem Z" },
-          { "style": "dart", "d": "M dTop L dL L dBot L dR Z" }
+          {
+            "style": "guide",
+            "d": "M CBN L SP"
+          },
+          {
+            "style": "guide",
+            "d": "M bwTop L bwBot"
+          },
+          {
+            "style": "guide",
+            "d": "M bustCB L bustSide"
+          },
+          {
+            "style": "guide",
+            "d": "M waistCB L waistSide"
+          },
+          {
+            "style": "guide",
+            "d": "M hipCB L hipSide"
+          },
+          {
+            "style": "outline",
+            "d": "M CBN C nc1 nc2 NSP L SP C ac1 ac2 bustSide L waistSide Q hc hipSide L hemSide L CBHem Z"
+          },
+          {
+            "style": "dart",
+            "d": "M dTop L dL L dBot L dR Z"
+          }
         ],
         "labels": [
-          { "text": "B/12", "value": "neckW", "x": "neckW/2", "y": "-neckRise - 0.45" },
-          { "text": "⅝", "value": "neckRise", "x": "neckW + 0.3", "y": "-neckRise/2", "anchor": "start" },
-          { "text": "½ Shoulder W", "value": "shX", "x": "shX/2 + 1", "y": "0.75" },
-          { "text": "½ Back W", "value": "backHalfW", "x": "backHalfW - 0.3", "y": "yBust*0.55", "anchor": "end" },
-          { "text": "½ + Back L/2", "value": "yBust", "x": "-0.35", "y": "yBust", "anchor": "end" },
-          { "text": "B/4 − ½", "value": "bustX", "x": "bustX/2", "y": "yBust - 0.3" },
-          { "text": "Back length", "value": "yWaist", "x": "-0.35", "y": "yWaist", "anchor": "end" },
-          { "text": "W/4 + ½ + dart", "value": "waistX", "x": "(dartX + waistX)/2 + 0.6", "y": "yWaist - 0.3" },
-          { "text": "BPW/2", "value": "dartX", "x": "dartX/2", "y": "yWaist + 0.7" },
-          { "text": "dart ½ + ½", "value": "dartW", "x": "dartX + dartW/2 + 0.3", "y": "yWaist + 1.6", "anchor": "start" },
-          { "text": "hip length", "value": "min(HL, length)", "x": "hipX + 0.35", "y": "(yWaist + yHip)/2", "anchor": "start" },
-          { "text": "H/4 − ½", "value": "hipX", "x": "hipX/2", "y": "yHip - 0.3" },
-          { "text": "length", "value": "length", "x": "0.35", "y": "yWaist + length*0.75", "anchor": "start" }
+          {
+            "text": "B/12",
+            "value": "neckW",
+            "x": "neckW/2",
+            "y": "-neckRise - 0.45"
+          },
+          {
+            "text": "⅝",
+            "value": "neckRise",
+            "x": "neckW + 0.3",
+            "y": "-neckRise/2",
+            "anchor": "start"
+          },
+          {
+            "text": "½ Shoulder W",
+            "value": "shX",
+            "x": "shX/2 + 1",
+            "y": "0.75"
+          },
+          {
+            "text": "½ Back W",
+            "value": "backHalfW",
+            "x": "backHalfW - 0.3",
+            "y": "yBust*0.55",
+            "anchor": "end"
+          },
+          {
+            "text": "½ + Back L/2",
+            "value": "yBust",
+            "x": "-0.35",
+            "y": "yBust",
+            "anchor": "end"
+          },
+          {
+            "text": "B/4 − ½",
+            "value": "bustX",
+            "x": "bustX/2",
+            "y": "yBust - 0.3"
+          },
+          {
+            "text": "Back length",
+            "value": "yWaist",
+            "x": "-0.35",
+            "y": "yWaist",
+            "anchor": "end"
+          },
+          {
+            "text": "W/4 + ½ + dart",
+            "value": "waistX",
+            "x": "(dartX + waistX)/2 + 0.6",
+            "y": "yWaist - 0.3"
+          },
+          {
+            "text": "BPW/2",
+            "value": "dartX",
+            "x": "dartX/2",
+            "y": "yWaist + 0.7"
+          },
+          {
+            "text": "dart ½ + ½",
+            "value": "dartW",
+            "x": "dartX + dartW/2 + 0.3",
+            "y": "yWaist + 1.6",
+            "anchor": "start"
+          },
+          {
+            "text": "hip length",
+            "value": "min(HL, length)",
+            "x": "hipX + 0.35",
+            "y": "(yWaist + yHip)/2",
+            "anchor": "start"
+          },
+          {
+            "text": "H/4 − ½",
+            "value": "hipX",
+            "x": "hipX/2",
+            "y": "yHip - 0.3"
+          },
+          {
+            "text": "length",
+            "value": "length",
+            "x": "0.35",
+            "y": "yWaist + length*0.75",
+            "anchor": "start"
+          }
         ]
       },
-
       "sleeve": {
         "name": "Sleeve",
         "vars": {
@@ -318,44 +1045,151 @@
           "hemHalf": "sleeveHem/2"
         },
         "points": {
-          "top":   [0, 0],
-          "bL":    ["-hw", "capH"],
-          "bR":    ["hw", "capH"],
-          "c0L":   ["-hw", 0],
-          "c0R":   ["hw", 0],
-          "mL":    ["-hw/2", "capH*0.45"],
-          "mR":    ["hw/2", "capH*0.5"],
-          "bc1":   ["-hw*0.8", "capH*0.95"],
-          "bc2":   ["-hw*0.65", "capH*0.62"],
-          "bc3":   ["-hw*0.3", "capH*0.15"],
-          "bc4":   ["-hw*0.12", 0],
-          "fc1":   ["hw*0.8", "capH*0.97"],
-          "fc2":   ["hw*0.62", "capH*0.68"],
-          "fc3":   ["hw*0.3", "capH*0.15"],
-          "fc4":   ["hw*0.12", 0],
-          "hL":    ["-hemHalf", "SLen"],
-          "hR":    ["hemHalf", "SLen"],
-          "cHem":  [0, "SLen"]
+          "top": [
+            0,
+            0
+          ],
+          "bL": [
+            "-hw",
+            "capH"
+          ],
+          "bR": [
+            "hw",
+            "capH"
+          ],
+          "c0L": [
+            "-hw",
+            0
+          ],
+          "c0R": [
+            "hw",
+            0
+          ],
+          "mL": [
+            "-hw/2",
+            "capH*0.45"
+          ],
+          "mR": [
+            "hw/2",
+            "capH*0.5"
+          ],
+          "bc1": [
+            "-hw*0.8",
+            "capH*0.95"
+          ],
+          "bc2": [
+            "-hw*0.65",
+            "capH*0.62"
+          ],
+          "bc3": [
+            "-hw*0.3",
+            "capH*0.15"
+          ],
+          "bc4": [
+            "-hw*0.12",
+            0
+          ],
+          "fc1": [
+            "hw*0.8",
+            "capH*0.97"
+          ],
+          "fc2": [
+            "hw*0.62",
+            "capH*0.68"
+          ],
+          "fc3": [
+            "hw*0.3",
+            "capH*0.15"
+          ],
+          "fc4": [
+            "hw*0.12",
+            0
+          ],
+          "hL": [
+            "-hemHalf",
+            "SLen"
+          ],
+          "hR": [
+            "hemHalf",
+            "SLen"
+          ],
+          "cHem": [
+            0,
+            "SLen"
+          ]
         },
-        "handles": ["top", "bL", "bR", "hL", "hR"],
+        "handles": [
+          "top",
+          "bL",
+          "bR",
+          "hL",
+          "hR"
+        ],
         "paths": [
-          { "style": "guide", "d": "M c0L L c0R" },
-          { "style": "guide", "d": "M c0L L bL" },
-          { "style": "guide", "d": "M c0R L bR" },
-          { "style": "guide", "d": "M bL L bR" },
-          { "style": "guide", "d": "M top L cHem" },
-          { "style": "outline", "d": "M bL C bc1 bc2 mL C bc3 bc4 top C fc4 fc3 mR C fc2 fc1 bR L hR L hL Z" }
+          {
+            "style": "guide",
+            "d": "M c0L L c0R"
+          },
+          {
+            "style": "guide",
+            "d": "M c0L L bL"
+          },
+          {
+            "style": "guide",
+            "d": "M c0R L bR"
+          },
+          {
+            "style": "guide",
+            "d": "M bL L bR"
+          },
+          {
+            "style": "guide",
+            "d": "M top L cHem"
+          },
+          {
+            "style": "outline",
+            "d": "M bL C bc1 bc2 mL C bc3 bc4 top C fc4 fc3 mR C fc2 fc1 bR L hR L hL Z"
+          }
         ],
         "labels": [
-          { "text": "cap height", "value": "capH", "x": "-hw - 0.35", "y": "capH/2", "anchor": "end" },
-          { "text": "Upper arm + 2", "value": "bicep", "x": "0", "y": "capH - 0.3" },
-          { "text": "sleeve length", "value": "SLen", "x": "0.35", "y": "capH + (SLen - capH)/2", "anchor": "start" },
-          { "text": "hem", "value": "sleeveHem", "x": "0", "y": "SLen + 0.6" },
-          { "text": "back", "x": "-hw/2", "y": "capH + 1" },
-          { "text": "front", "x": "hw/2", "y": "capH + 1" }
+          {
+            "text": "cap height",
+            "value": "capH",
+            "x": "-hw - 0.35",
+            "y": "capH/2",
+            "anchor": "end"
+          },
+          {
+            "text": "Upper arm + 2",
+            "value": "bicep",
+            "x": "0",
+            "y": "capH - 0.3"
+          },
+          {
+            "text": "sleeve length",
+            "value": "SLen",
+            "x": "0.35",
+            "y": "capH + (SLen - capH)/2",
+            "anchor": "start"
+          },
+          {
+            "text": "hem",
+            "value": "sleeveHem",
+            "x": "0",
+            "y": "SLen + 0.6"
+          },
+          {
+            "text": "back",
+            "x": "-hw/2",
+            "y": "capH + 1"
+          },
+          {
+            "text": "front",
+            "x": "hw/2",
+            "y": "capH + 1"
+          }
         ]
       },
-
       "skirtFront": {
         "name": "Front skirt",
         "vars": {
@@ -370,36 +1204,124 @@
           "dartX": "waistX/2"
         },
         "points": {
-          "CFW":    [0, 0],
-          "wc":     ["waistX*0.6", 0],
-          "WS":     ["waistX", "-raise"],
-          "HS":     ["hipX", "yHip"],
-          "hc":     ["P.HS.x", "P.WS.y + (P.HS.y - P.WS.y)*0.4"],
-          "HemS":   ["hemX", "yHem"],
-          "hemC":   ["P.HemS.x*0.55", "yHem + hemOffset*0.05"],
-          "CFHem":  [0, "yHem"],
-          "hipCF":  [0, "P.HS.y"],
-          "dL":     ["dartX - dartW/2", "-raise*0.1"],
-          "dR":     ["dartX + dartW/2", "-raise*0.15"],
-          "dTip":   ["dartX", "dartLen"]
+          "CFW": [
+            0,
+            0
+          ],
+          "wc": [
+            "waistX*0.6",
+            0
+          ],
+          "WS": [
+            "waistX",
+            "-raise"
+          ],
+          "HS": [
+            "hipX",
+            "yHip"
+          ],
+          "hc": [
+            "P.HS.x",
+            "P.WS.y + (P.HS.y - P.WS.y)*0.4"
+          ],
+          "HemS": [
+            "hemX",
+            "yHem"
+          ],
+          "hemC": [
+            "P.HemS.x*0.55",
+            "yHem + hemOffset*0.05"
+          ],
+          "CFHem": [
+            0,
+            "yHem"
+          ],
+          "hipCF": [
+            0,
+            "P.HS.y"
+          ],
+          "dL": [
+            "dartX - dartW/2",
+            "-raise*0.1"
+          ],
+          "dR": [
+            "dartX + dartW/2",
+            "-raise*0.15"
+          ],
+          "dTip": [
+            "dartX",
+            "dartLen"
+          ]
         },
-        "handles": ["WS", "HS", "HemS", "dTip"],
+        "handles": [
+          "WS",
+          "HS",
+          "HemS",
+          "dTip"
+        ],
         "paths": [
-          { "style": "guide", "d": "M hipCF L HS" },
-          { "style": "outline", "d": "M CFW Q wc WS Q hc HS L HemS Q hemC CFHem Z" },
-          { "style": "dart", "d": "M dL L dTip L dR" }
+          {
+            "style": "guide",
+            "d": "M hipCF L HS"
+          },
+          {
+            "style": "outline",
+            "d": "M CFW Q wc WS Q hc HS L HemS Q hemC CFHem Z"
+          },
+          {
+            "style": "dart",
+            "d": "M dL L dTip L dR"
+          }
         ],
         "labels": [
-          { "text": "W/4 + ¼ + dart", "value": "waistX", "x": "waistX/2", "y": "-raise - 0.5" },
-          { "text": "raise", "value": "raise", "x": "waistX + 0.3", "y": "-raise/2", "anchor": "start" },
-          { "text": "dart", "value": "dartW", "x": "dartX", "y": "dartLen + 0.6" },
-          { "text": "hip length", "value": "yHip", "x": "-0.35", "y": "yHip", "anchor": "end" },
-          { "text": "H/4 + ½", "value": "hipX", "x": "hipX/2", "y": "yHip - 0.3" },
-          { "text": "length", "value": "length", "x": "0.35", "y": "(yHip + yHem)/2", "anchor": "start" },
-          { "text": "flare", "value": "hemOffset", "x": "hemX + 0.3", "y": "yHem - 0.4", "anchor": "start" }
+          {
+            "text": "W/4 + ¼ + dart",
+            "value": "waistX",
+            "x": "waistX/2",
+            "y": "-raise - 0.5"
+          },
+          {
+            "text": "raise",
+            "value": "raise",
+            "x": "waistX + 0.3",
+            "y": "-raise/2",
+            "anchor": "start"
+          },
+          {
+            "text": "dart",
+            "value": "dartW",
+            "x": "dartX",
+            "y": "dartLen + 0.6"
+          },
+          {
+            "text": "hip length",
+            "value": "yHip",
+            "x": "-0.35",
+            "y": "yHip",
+            "anchor": "end"
+          },
+          {
+            "text": "H/4 + ½",
+            "value": "hipX",
+            "x": "hipX/2",
+            "y": "yHip - 0.3"
+          },
+          {
+            "text": "length",
+            "value": "length",
+            "x": "0.35",
+            "y": "(yHip + yHem)/2",
+            "anchor": "start"
+          },
+          {
+            "text": "flare",
+            "value": "hemOffset",
+            "x": "hemX + 0.3",
+            "y": "yHem - 0.4",
+            "anchor": "start"
+          }
         ]
       },
-
       "skirtBack": {
         "name": "Back skirt",
         "vars": {
@@ -415,33 +1337,123 @@
           "dartX": "waistX/2"
         },
         "points": {
-          "CBW":    [0, "cbDrop"],
-          "wc":     ["waistX*0.5", "cbDrop*0.4"],
-          "WS":     ["waistX", "-raise"],
-          "HS":     ["hipX", "yHip"],
-          "hc":     ["P.HS.x", "P.WS.y + (P.HS.y - P.WS.y)*0.4"],
-          "HemS":   ["hemX", "yHem"],
-          "hemC":   ["P.HemS.x*0.55", "yHem + hemOffset*0.05"],
-          "CBHem":  [0, "yHem"],
-          "hipCB":  [0, "P.HS.y"],
-          "dL":     ["dartX - dartW/2", "cbDrop*0.1"],
-          "dR":     ["dartX + dartW/2", "-raise*0.05"],
-          "dTip":   ["dartX", "dartLen"]
+          "CBW": [
+            0,
+            "cbDrop"
+          ],
+          "wc": [
+            "waistX*0.5",
+            "cbDrop*0.4"
+          ],
+          "WS": [
+            "waistX",
+            "-raise"
+          ],
+          "HS": [
+            "hipX",
+            "yHip"
+          ],
+          "hc": [
+            "P.HS.x",
+            "P.WS.y + (P.HS.y - P.WS.y)*0.4"
+          ],
+          "HemS": [
+            "hemX",
+            "yHem"
+          ],
+          "hemC": [
+            "P.HemS.x*0.55",
+            "yHem + hemOffset*0.05"
+          ],
+          "CBHem": [
+            0,
+            "yHem"
+          ],
+          "hipCB": [
+            0,
+            "P.HS.y"
+          ],
+          "dL": [
+            "dartX - dartW/2",
+            "cbDrop*0.1"
+          ],
+          "dR": [
+            "dartX + dartW/2",
+            "-raise*0.05"
+          ],
+          "dTip": [
+            "dartX",
+            "dartLen"
+          ]
         },
-        "handles": ["CBW", "WS", "HS", "HemS", "dTip"],
+        "handles": [
+          "CBW",
+          "WS",
+          "HS",
+          "HemS",
+          "dTip"
+        ],
         "paths": [
-          { "style": "guide", "d": "M hipCB L HS" },
-          { "style": "outline", "d": "M CBW Q wc WS Q hc HS L HemS Q hemC CBHem Z" },
-          { "style": "dart", "d": "M dL L dTip L dR" }
+          {
+            "style": "guide",
+            "d": "M hipCB L HS"
+          },
+          {
+            "style": "outline",
+            "d": "M CBW Q wc WS Q hc HS L HemS Q hemC CBHem Z"
+          },
+          {
+            "style": "dart",
+            "d": "M dL L dTip L dR"
+          }
         ],
         "labels": [
-          { "text": "W/4 − ¼ + dart", "value": "waistX", "x": "waistX/2", "y": "-raise - 0.5" },
-          { "text": "CB drop", "value": "cbDrop", "x": "-0.35", "y": "cbDrop", "anchor": "end" },
-          { "text": "dart", "value": "dartW", "x": "dartX", "y": "dartLen + 0.6" },
-          { "text": "hip length", "value": "yHip", "x": "-0.35", "y": "yHip", "anchor": "end" },
-          { "text": "H/4 − ½", "value": "hipX", "x": "hipX/2", "y": "yHip - 0.3" },
-          { "text": "length", "value": "length", "x": "0.35", "y": "(yHip + yHem)/2", "anchor": "start" },
-          { "text": "flare", "value": "hemOffset", "x": "hemX + 0.3", "y": "yHem - 0.4", "anchor": "start" }
+          {
+            "text": "W/4 − ¼ + dart",
+            "value": "waistX",
+            "x": "waistX/2",
+            "y": "-raise - 0.5"
+          },
+          {
+            "text": "CB drop",
+            "value": "cbDrop",
+            "x": "-0.35",
+            "y": "cbDrop",
+            "anchor": "end"
+          },
+          {
+            "text": "dart",
+            "value": "dartW",
+            "x": "dartX",
+            "y": "dartLen + 0.6"
+          },
+          {
+            "text": "hip length",
+            "value": "yHip",
+            "x": "-0.35",
+            "y": "yHip",
+            "anchor": "end"
+          },
+          {
+            "text": "H/4 − ½",
+            "value": "hipX",
+            "x": "hipX/2",
+            "y": "yHip - 0.3"
+          },
+          {
+            "text": "length",
+            "value": "length",
+            "x": "0.35",
+            "y": "(yHip + yHem)/2",
+            "anchor": "start"
+          },
+          {
+            "text": "flare",
+            "value": "hemOffset",
+            "x": "hemX + 0.3",
+            "y": "yHem - 0.4",
+            "anchor": "start"
+          }
         ]
       }
     }
