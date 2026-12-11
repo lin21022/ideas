@@ -84,10 +84,13 @@
             "id": "asymround",
             "name": "不對稱圓領",
             "files": "assets/design/collar/asymround"
+          },
+          {
+            "id": "dongling",
+            "name": "盪領",
+            "files": "assets/design/collar/dongling"
           }
         
-
-
         ]
       },
       {
@@ -103,9 +106,19 @@
             "files": "assets/design/sleeve/fitted-long"
           },
           {
+            "id": "fitted-short",
+            "name": "合身短袖",
+            "files": "assets/design/sleeve/shorttight"
+          },
+          {
             "id": "cap",
-            "name": "短泡袖",
+            "name": "短泡泡袖",
             "files": "assets/design/sleeve/cap"
+          },
+          {
+            "id": "capshort",
+            "name": "小飛袖",
+            "files": "assets/design/sleeve/capshort"
           },
           {
             "id": "bishop",
@@ -173,7 +186,7 @@
         "name": "紗",
         "en": "Tulle",
         "effect": "tulle",
-        "opacity": 0.58
+        "opacity": 0.9
       },
       {
         "id": "matte",
@@ -183,34 +196,29 @@
       }
     ],
     "colors": [
-      {
-        "id": "white",
-        "name": "白",
-        "hex": "#ffffff",
-        "shade": 0.2
-        
-      },
-      {
-        "id": "ivory",
-        "name": "米白",
-        "hex": "#f2e8d5",
-        "shade": 0.2
-        
-      },
-      {
-        "id": "lightBlue",
-        "name": "淺藍",
-        "hex": "#b8dce5",
-        "shade": 0.8
-        
-      },
-      {
-        "id": "burgundy",
-        "name": "酒紅",
-        "hex": "#7a1f35",
-        "shade": 1.0
-        
-      }
+      { "id": "white",     "name": "白",       "hex": "#ffffff", "shade": 0.2 },
+      { "id": "pearl",     "name": "珍珠白",   "hex": "#f5f2ec", "shade": 0.45 },
+      { "id": "ivory",     "name": "米白",     "hex": "#f2e8d5", "shade": 0.2 },
+      { "id": "nude",      "name": "裸膚色",   "hex": "#dfc6b0", "shade": 0.2 },
+      { "id": "champagne", "name": "香檳金",   "hex": "#e9d8b6", "shade": 0.6 },
+      { "id": "gold",      "name": "古典金",   "hex": "#c8a45e", "shade": 0.6 },
+      { "id": "silver",    "name": "月光銀",   "hex": "#c9cdd2", "shade": 0.7 },
+      { "id": "lightBlue", "name": "水藍",     "hex": "#B9D9EB", "shade": 0.6 },
+      { "id": "BabyBlue",  "name": "嬰兒藍",   "hex": "#A7C7E7", "shade": 0.6 },
+      { "id": "dustyBlue", "name": "霧霾藍",   "hex": "#9fb4c6", "shade": 0.85 },
+      { "id": "sapphire",  "name": "寶石藍",   "hex": "#24467d", "shade": 1 },
+      { "id": "midnight",  "name": "午夜藍",   "hex": "#1d2a40", "shade": 1 },
+      { "id": "sage",      "name": "鼠尾草綠", "hex": "#aab9a2", "shade": 0.85 },
+      { "id": "lavender",  "name": "薰衣草紫", "hex": "#c5b8d8", "shade": 0.8 },
+      { "id": "sakura",    "name": "櫻花粉",   "hex": "#f6dde2", "shade": 0.45 },
+      { "id": "blush",     "name": "裸粉",     "hex": "#ecc9c4", "shade": 0.55 },
+      { "id": "lotusPink", "name": "藕粉",     "hex": "#dbb7b9", "shade": 0.7 },
+      { "id": "dustyRose", "name": "乾燥玫瑰", "hex": "#c4979b", "shade": 0.8 },
+      { "id": "coral",     "name": "珊瑚粉",   "hex": "#e9a093", "shade": 0.8 },
+      { "id": "rose",      "name": "玫瑰粉",   "hex": "#d27186", "shade": 0.9 },
+      { "id": "burgundy",  "name": "酒紅",     "hex": "#7a1f35", "shade": 1 },
+      { "id": "black",     "name": "經典黑",   "hex": "#1b1b1e", "shade": 1 }
+ 
     ],
     "defaults": {
       "collar": "mandarin",
@@ -526,7 +534,9 @@
           "bpX": "BPW/2",
           "bpY": "BPL + 1/4",
           "dartHalf": "0.75",
-          "dartBelow": "min(5, length - 0.5)"
+          "dartBelow": "min(5, length - 0.5)",
+          "sideDartHalf": "3/4",
+          "sideDartFromBP": "1"
         },
         "points": {
           "CFTop": [
@@ -553,6 +563,10 @@
             "shX",
             "shDrop"
           ],
+          "spTop": [
+            "P.SP.x",
+            0
+          ],
           "chestTop": [
             "chestX",
             0
@@ -561,17 +575,29 @@
             "chestX",
             "yBust"
           ],
-          "ac1": [
-            "chestX",
-            "yBust*0.55"
-          ],
-          "ac2": [
-            "chestX + 0.25",
-            "yBust"
-          ],
           "bustSide": [
             "bustX",
             "yBust"
+          ],
+          "g1": [
+            "chestX",
+            "yBust/3"
+          ],
+          "armA": [
+            "chestX",
+            "yBust*2/3"
+          ],
+          "aCF": [
+            0,
+            "P.armA.y"
+          ],
+          "a2c1": [
+            "P.armA.x",
+            "P.armA.y + (P.bustSide.y - P.armA.y)*0.55"
+          ],
+          "a2c2": [
+            "P.armA.x + (P.bustSide.x - P.armA.x)*0.4",
+            "P.bustSide.y"
           ],
           "topSide": [
             "bustX",
@@ -621,17 +647,25 @@
             "bpX",
             "bpY"
           ],
+          "bpCF": [
+            0,
+            "P.BP.y"
+          ],
+          "sdMid": [
+            "xOnLine(P.bustSide, P.waistSide, (P.bustSide.y + P.waistSide.y)/2)",
+            "(P.bustSide.y + P.waistSide.y)/2"
+          ],
           "sd1": [
-            "lerp(P.bustSide.x, P.waistSide.x, 0.2)",
-            "lerp(P.bustSide.y, P.waistSide.y, 0.2)"
+            "xOnLine(P.bustSide, P.waistSide, P.sdMid.y - sideDartHalf)",
+            "P.sdMid.y - sideDartHalf"
           ],
           "sd2": [
-            "lerp(P.bustSide.x, P.waistSide.x, 0.29)",
-            "lerp(P.bustSide.y, P.waistSide.y, 0.29)"
+            "xOnLine(P.bustSide, P.waistSide, P.sdMid.y + sideDartHalf)",
+            "P.sdMid.y + sideDartHalf"
           ],
           "sdApex": [
-            "P.BP.x + 1",
-            "P.BP.y"
+            "P.BP.x + (P.sdMid.x - P.BP.x) * sideDartFromBP / dist(P.BP, P.sdMid)",
+            "P.BP.y + (P.sdMid.y - P.BP.y) * sideDartFromBP / dist(P.BP, P.sdMid)"
           ],
           "wdTop": [
             "P.BP.x",
@@ -654,13 +688,19 @@
           "CFN",
           "NSP",
           "SP",
+          "armA",
           "bustSide",
           "waistSide",
           "hipSide",
           "hemSide",
-          "BP"
+          "BP",
+          "sdMid"
         ],
         "paths": [
+          {
+            "style": "guide",
+            "d": "M BP L sdMid"
+          },
           {
             "style": "guide",
             "d": "M CFTop L topSide"
@@ -684,10 +724,6 @@
           {
             "style": "guide",
             "d": "M hipCF L hipSide"
-          },
-          {
-            "style": "outline",
-            "d": "M CFN C nc1 nc2 NSP L SP C ac1 ac2 bustSide L waistSide Q hc hipSide L hemSide L CFHem Z"
           },
           {
             "style": "dart",
@@ -797,6 +833,152 @@
             "x": "0.35",
             "y": "yWaist + length*0.75",
             "anchor": "start"
+          },
+          {
+            "text": "side dart ¾ + ¾",
+            "value": "sideDartHalf*2",
+            "x": "P.sdMid.x + 0.35",
+            "y": "P.sdMid.y",
+            "anchor": "start"
+          }
+        ],
+        "outline": [
+          {
+            "edge": "neck",
+            "d": "M CFN C nc1 nc2 NSP",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "shoulder",
+            "d": "L SP",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "armhole",
+            "d": "L armA C a2c1 a2c2 bustSide",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "side",
+            "d": "L waistSide Q hc hipSide L hemSide",
+            "sa": "saSide"
+          },
+          {
+            "edge": "hem",
+            "d": "L CFHem",
+            "sa": "saHem"
+          },
+          {
+            "edge": "centerFront (fold)",
+            "d": "Z",
+            "sa": 0
+          }
+        ],
+        "marks": [
+          "g1"
+        ],
+        "dims": [
+          {
+            "type": "h",
+            "from": "CFTop",
+            "to": "NSP",
+            "at": "-1.2"
+          },
+          {
+            "type": "h",
+            "from": "CFTop",
+            "to": "SP",
+            "at": "-2.2"
+          },
+          {
+            "type": "v",
+            "from": "spTop",
+            "to": "SP",
+            "at": "P.SP.x + 1"
+          },
+          {
+            "type": "v",
+            "from": "CFTop",
+            "to": "CFN",
+            "at": "-0.9"
+          },
+          {
+            "type": "v",
+            "from": "CFTop",
+            "to": "bustCF",
+            "at": "-1.8"
+          },
+          {
+            "type": "v",
+            "from": "CFTop",
+            "to": "BP",
+            "at": "-2.7"
+          },
+          {
+            "type": "v",
+            "from": "CFTop",
+            "to": "waistCF",
+            "at": "-3.6"
+          },
+          {
+            "type": "h",
+            "from": "aCF",
+            "to": "armA",
+            "at": "P.armA.y"
+          },
+          {
+            "type": "h",
+            "from": "bustCF",
+            "to": "bustSide",
+            "at": "P.bustSide.y"
+          },
+          {
+            "type": "h",
+            "from": "bpCF",
+            "to": "BP",
+            "at": "P.BP.y"
+          },
+          {
+            "type": "h",
+            "from": "wdL",
+            "to": "wdR",
+            "at": "P.waistSide.y - 0.5"
+          },
+          {
+            "type": "h",
+            "from": "waistCF",
+            "to": "waistSide",
+            "at": "P.waistSide.y + 0.7"
+          },
+          {
+            "type": "h",
+            "from": "hipCF",
+            "to": "hipSide",
+            "at": "P.hipSide.y"
+          },
+          {
+            "type": "v",
+            "from": "waistSide",
+            "to": "hipSide",
+            "at": "max(P.hipSide.x, P.waistSide.x, P.hemSide.x) + 1.8"
+          },
+          {
+            "type": "v",
+            "from": "waistSide",
+            "to": "hemSide",
+            "at": "max(P.hipSide.x, P.waistSide.x, P.hemSide.x) + 2.8"
+          },
+          {
+            "type": "h",
+            "from": "CFHem",
+            "to": "hemSide",
+            "at": "P.hemSide.y + 1.9"
+          },
+          {
+            "type": "v",
+            "from": "bustSide",
+            "to": "sdMid",
+            "at": "max(P.hipSide.x, P.waistSide.x, P.hemSide.x) + 1.8"
           }
         ]
       },
@@ -847,17 +1029,29 @@
             "backHalfW",
             "yBust"
           ],
-          "ac1": [
-            "backHalfW",
-            "yBust*0.5"
-          ],
-          "ac2": [
-            "backHalfW + 0.2",
-            "yBust"
-          ],
           "bustSide": [
             "bustX",
             "yBust"
+          ],
+          "g1": [
+            "backHalfW",
+            "yBust/3"
+          ],
+          "armA": [
+            "backHalfW",
+            "yBust*2/3"
+          ],
+          "aCB": [
+            0,
+            "P.armA.y"
+          ],
+          "a2c1": [
+            "P.armA.x",
+            "P.armA.y + (P.bustSide.y - P.armA.y)*0.55"
+          ],
+          "a2c2": [
+            "P.armA.x + (P.bustSide.x - P.armA.x)*0.4",
+            "P.bustSide.y"
           ],
           "waistSide": [
             "waistX",
@@ -906,11 +1100,16 @@
           "dBot": [
             "dartX",
             "P.waistSide.y + dartBelow"
+          ],
+          "dC": [
+            "dartX",
+            "P.waistSide.y"
           ]
         },
         "handles": [
           "NSP",
           "SP",
+          "armA",
           "bustSide",
           "waistSide",
           "hipSide",
@@ -937,10 +1136,6 @@
           {
             "style": "guide",
             "d": "M hipCB L hipSide"
-          },
-          {
-            "style": "outline",
-            "d": "M CBN C nc1 nc2 NSP L SP C ac1 ac2 bustSide L waistSide Q hc hipSide L hemSide L CBHem Z"
           },
           {
             "style": "dart",
@@ -1032,6 +1227,121 @@
             "x": "0.35",
             "y": "yWaist + length*0.75",
             "anchor": "start"
+          }
+        ],
+        "outline": [
+          {
+            "edge": "neck",
+            "d": "M CBN C nc1 nc2 NSP",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "shoulder",
+            "d": "L SP",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "armhole",
+            "d": "L armA C a2c1 a2c2 bustSide",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "side",
+            "d": "L waistSide Q hc hipSide L hemSide",
+            "sa": "saSide"
+          },
+          {
+            "edge": "hem",
+            "d": "L CBHem",
+            "sa": "saHem"
+          },
+          {
+            "edge": "centerBack",
+            "d": "Z",
+            "sa": "saCB"
+          }
+        ],
+        "marks": [
+          "g1"
+        ],
+        "dims": [
+          {
+            "type": "h",
+            "from": "CBN",
+            "to": "NSP",
+            "at": "-neckRise - 1.2"
+          },
+          {
+            "type": "h",
+            "from": "CBN",
+            "to": "SP",
+            "at": "-neckRise - 2.2"
+          },
+          {
+            "type": "v",
+            "from": "CBN",
+            "to": "bustCB",
+            "at": "-1.9"
+          },
+          {
+            "type": "v",
+            "from": "CBN",
+            "to": "waistCB",
+            "at": "-2.8"
+          },
+          {
+            "type": "h",
+            "from": "aCB",
+            "to": "armA",
+            "at": "P.armA.y"
+          },
+          {
+            "type": "h",
+            "from": "bustCB",
+            "to": "bustSide",
+            "at": "P.bustSide.y"
+          },
+          {
+            "type": "h",
+            "from": "dL",
+            "to": "dR",
+            "at": "P.waistSide.y - 0.5"
+          },
+          {
+            "type": "h",
+            "from": "waistCB",
+            "to": "waistSide",
+            "at": "P.waistSide.y + 0.7"
+          },
+          {
+            "type": "h",
+            "from": "waistCB",
+            "to": "dC",
+            "at": "P.waistSide.y + 1.6"
+          },
+          {
+            "type": "h",
+            "from": "hipCB",
+            "to": "hipSide",
+            "at": "P.hipSide.y"
+          },
+          {
+            "type": "v",
+            "from": "waistSide",
+            "to": "hipSide",
+            "at": "max(P.hipSide.x, P.waistSide.x, P.hemSide.x) + 1.8"
+          },
+          {
+            "type": "v",
+            "from": "waistSide",
+            "to": "hemSide",
+            "at": "max(P.hipSide.x, P.waistSide.x, P.hemSide.x) + 2.8"
+          },
+          {
+            "type": "h",
+            "from": "CBHem",
+            "to": "hemSide",
+            "at": "P.hemSide.y + 1.9"
           }
         ]
       },
@@ -1145,10 +1455,6 @@
           {
             "style": "guide",
             "d": "M top L cHem"
-          },
-          {
-            "style": "outline",
-            "d": "M bL C bc1 bc2 mL C bc3 bc4 top C fc4 fc3 mR C fc2 fc1 bR L hR L hL Z"
           }
         ],
         "labels": [
@@ -1181,12 +1487,62 @@
           {
             "text": "back",
             "x": "-hw/2",
-            "y": "capH + 1"
+            "y": "capH + 1",
+            "always": true
           },
           {
             "text": "front",
             "x": "hw/2",
-            "y": "capH + 1"
+            "y": "capH + 1",
+            "always": true
+          }
+        ],
+        "outline": [
+          {
+            "edge": "cap",
+            "d": "M bL C bc1 bc2 mL C bc3 bc4 top C fc4 fc3 mR C fc2 fc1 bR",
+            "sa": "saUpper"
+          },
+          {
+            "edge": "underarm front",
+            "d": "L hR",
+            "sa": "saSide"
+          },
+          {
+            "edge": "hem",
+            "d": "L hL",
+            "sa": "saHem"
+          },
+          {
+            "edge": "underarm back",
+            "d": "Z",
+            "sa": "saSide"
+          }
+        ],
+        "dims": [
+          {
+            "type": "v",
+            "from": "top",
+            "to": "bL",
+            "at": "-hw - 1.9"
+          },
+          {
+            "type": "h",
+            "from": "bL",
+            "to": "bR",
+            "at": "capH"
+          },
+          {
+            "type": "v",
+            "from": "top",
+            "to": "cHem",
+            "at": "hw + 2"
+          },
+          {
+            "type": "h",
+            "from": "hL",
+            "to": "hR",
+            "at": "SLen + 1.9"
           }
         ]
       },
@@ -1251,6 +1607,10 @@
           "dTip": [
             "dartX",
             "dartLen"
+          ],
+          "waistTopRef": [
+            0,
+            "-raise"
           ]
         },
         "handles": [
@@ -1263,10 +1623,6 @@
           {
             "style": "guide",
             "d": "M hipCF L HS"
-          },
-          {
-            "style": "outline",
-            "d": "M CFW Q wc WS Q hc HS L HemS Q hemC CFHem Z"
           },
           {
             "style": "dart",
@@ -1319,6 +1675,66 @@
             "x": "hemX + 0.3",
             "y": "yHem - 0.4",
             "anchor": "start"
+          }
+        ],
+        "outline": [
+          {
+            "edge": "waist",
+            "d": "M CFW Q wc WS",
+            "sa": "saWaist"
+          },
+          {
+            "edge": "side",
+            "d": "Q hc HS L HemS",
+            "sa": "saSide"
+          },
+          {
+            "edge": "hem",
+            "d": "Q hemC CFHem",
+            "sa": "saHem"
+          },
+          {
+            "edge": "center front (fold)",
+            "d": "Z",
+            "sa": 0
+          }
+        ],
+        "dims": [
+          {
+            "type": "h",
+            "from": "CFW",
+            "to": "WS",
+            "at": "-raise - 1.3"
+          },
+          {
+            "type": "v",
+            "from": "CFW",
+            "to": "hipCF",
+            "at": "-0.9"
+          },
+          {
+            "type": "v",
+            "from": "CFW",
+            "to": "CFHem",
+            "at": "-1.8"
+          },
+          {
+            "type": "h",
+            "from": "hipCF",
+            "to": "HS",
+            "at": "P.HS.y"
+          },
+          {
+            "type": "h",
+            "from": "dL",
+            "to": "dR",
+            "at": "0.9"
+          },
+          {
+            "type": "h",
+            "from": "CFHem",
+            "to": "HemS",
+            "at": "yHem + 1.9 + abs(hemOffset)*0.05"
           }
         ]
       },
@@ -1384,6 +1800,10 @@
           "dTip": [
             "dartX",
             "dartLen"
+          ],
+          "waistTopRef": [
+            0,
+            "-raise"
           ]
         },
         "handles": [
@@ -1397,10 +1817,6 @@
           {
             "style": "guide",
             "d": "M hipCB L HS"
-          },
-          {
-            "style": "outline",
-            "d": "M CBW Q wc WS Q hc HS L HemS Q hemC CBHem Z"
           },
           {
             "style": "dart",
@@ -1454,8 +1870,95 @@
             "y": "yHem - 0.4",
             "anchor": "start"
           }
+        ],
+        "outline": [
+          {
+            "edge": "waist",
+            "d": "M CBW Q wc WS",
+            "sa": "saWaist"
+          },
+          {
+            "edge": "side",
+            "d": "Q hc HS L HemS",
+            "sa": "saSide"
+          },
+          {
+            "edge": "hem",
+            "d": "Q hemC CBHem",
+            "sa": "saHem"
+          },
+          {
+            "edge": "centerBack",
+            "d": "Z",
+            "sa": "saCB"
+          }
+        ],
+        "dims": [
+          {
+            "type": "h",
+            "from": "CBW",
+            "to": "WS",
+            "at": "-raise - 1.3"
+          },
+          {
+            "type": "v",
+            "from": "CBW",
+            "to": "hipCB",
+            "at": "-1.9"
+          },
+          {
+            "type": "v",
+            "from": "CBW",
+            "to": "CBHem",
+            "at": "-2.8"
+          },
+          {
+            "type": "h",
+            "from": "hipCB",
+            "to": "HS",
+            "at": "P.HS.y"
+          },
+          {
+            "type": "h",
+            "from": "dL",
+            "to": "dR",
+            "at": "0.9"
+          },
+          {
+            "type": "h",
+            "from": "CBHem",
+            "to": "HemS",
+            "at": "yHem + 1.9 + abs(hemOffset)*0.05"
+          }
         ]
       }
-    }
+    },
+    "seamAllowances": [
+      {
+        "id": "saUpper",
+        "label": "Above underarm",
+        "default": 0.5
+      },
+      {
+        "id": "saSide",
+        "label": "Below underarm",
+        "default": 1
+      },
+      {
+        "id": "saHem",
+        "label": "Hem",
+        "default": 1
+      },
+      {
+        "id": "saCB",
+        "label": "Centre back",
+        "default": 1
+      },
+      {
+        "id": "saWaist",
+        "label": "Skirt waist",
+        "default": 0.5
+      }
+    ]
   }
 }

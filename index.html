@@ -1,40 +1,44 @@
 <!doctype html>
 <!--
-  Where Dreams Are Sewn — front-end prototype
-  index.html  : page structure only
-  style.css   : all styling
-  app.js      : all behaviour
-  data.json   : all data (concepts, palette, measurements, projects, pattern pieces and formulas)
+  Where Dreams Are Sewn
+  index.html  : page structure
+  style.css   : look and feel (white + light blue, lace, magazine typography)
+  app.js      : behaviour
+  data.json   : all data (design elements, measurements, projects, pattern formulas)
 
-  data.json is loaded with fetch(), so open this folder with a local server
-  (VS Code Live Server works). Opening index.html straight from disk (file://) will not load the JSON.
+  Open this folder with a local server (VS Code Live Server). data.json does not load from file://.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Where Dreams Are Sewn — Fashion Design Atelier</title>
+    <title>Where Dreams Are Sewn — Digital Couture Atelier</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="app">
-      <!-- Top navigation -->
+
+      <!-- ============ TOP NAVIGATION ============ -->
       <aside class="rail">
         <div class="brand">
-          Where<br>Dreams Are <em>Sewn.</em>
-          <small>digital fashion atelier</small>
+          Where Dreams Are <em>Sewn</em>
+          <small>digital couture atelier</small>
         </div>
         <nav class="nav">
-          <button class="active" data-tab="home"><b>01</b> Home</button>
-          <button data-tab="pattern"><b>02</b> Pattern Making</button>
-          <button data-tab="design"><b>03</b> Fashion Design</button>
-          <button data-tab="portfolio"><b>04</b> Portfolio</button>
+          <button class="active" data-tab="home">Home</button>
+          <button data-tab="pattern">Pattern Making</button>
+          <button data-tab="design">Fashion Design</button>
+          <button data-tab="portfolio">Portfolio</button>
         </nav>
       </aside>
 
       <main>
+        <!-- ============ SECTION BAR (shows the title of the open page) ============ -->
         <header class="topbar">
-          <div class="crumb">Atelier / <span id="crumbLabel">Home</span></div>
+          <div class="crumb">
+            <span class="crumb-index" id="crumbIndex">Prologue</span>
+            <span class="crumb-title" id="crumbLabel">Dreams Begin Here</span>
+          </div>
           <div class="top-actions">
             <button class="pill" id="resetBtn">Reset</button>
             <button class="pill primary" id="exportBtn">Export visuals</button>
@@ -43,46 +47,106 @@
 
         <!-- ============ HOME ============ -->
         <section class="page" id="homePage">
-          <div class="hero">
-            <div>
-              <div class="eyebrow">Where Dreams Are Sewn / digital atelier</div>
-              <h1>Ideas become<br><em>form.</em></h1>
+          <!-- First screen: the brand overview, like a magazine cover -->
+          <div class="cover">
+            <div class="cover-frame">
+
+              <div class="cover-top">
+                <p class="cover-side">Every gown<br>begins as<br>a whisper</p>
+                <div class="cover-title">
+                  <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span><span class="sparkle s4">✧</span>
+                  <div class="eyebrow">Where Dreams Are Sewn · Digital Couture Atelier</div>
+                  <h1>Dreams Begin <em>Here</em></h1>
+                  <div class="cover-rule">
+                    <span></span><i></i><span class="script"> Little Details, Lasting Memories </span><i></i><span></span>
+                  </div>
+                </div>
+                <p class="cover-side right">Measured<br>with care,<br>made to last</p>
+              </div>
+
+              <div class="cover-stage">
+                <div class="paper-note n1"><span class="tape"></span>Something blue,<br>something new.</div>
+                <div class="paper-note n2 ivory"><span class="tape"></span>Every girl<br>deserves her<br>fairytale.</div>
+                <div class="oval-window">
+                  <!-- The dressed model is drawn by app.js (see HOME_DEFAULTS) -->
+                  <div class="oval-inner" data-home-look="cover"></div>
+                  <svg class="doily" viewBox="0 0 360 480" aria-hidden="true">
+            <defs>
+              <mask id="doilyMask">
+                <rect width="360" height="480" fill="#000"/>
+                <ellipse cx="180" cy="240" rx="168" ry="224" fill="#fff"/>
+                <g fill="#fff"><circle cx="346.0" cy="240.0" r="11"/><circle cx="345.2" cy="261.8" r="11"/><circle cx="342.8" cy="283.3" r="11"/><circle cx="338.9" cy="304.4" r="11"/><circle cx="333.4" cy="325.0" r="11"/><circle cx="326.4" cy="344.7" r="11"/><circle cx="318.0" cy="363.3" r="11"/><circle cx="308.3" cy="380.8" r="11"/><circle cx="297.4" cy="397.0" r="11"/><circle cx="285.3" cy="411.6" r="11"/><circle cx="272.2" cy="424.6" r="11"/><circle cx="258.3" cy="435.8" r="11"/><circle cx="243.5" cy="445.1" r="11"/><circle cx="228.2" cy="452.4" r="11"/><circle cx="212.4" cy="457.7" r="11"/><circle cx="196.3" cy="460.9" r="11"/><circle cx="180.0" cy="462.0" r="11"/><circle cx="163.7" cy="460.9" r="11"/><circle cx="147.6" cy="457.7" r="11"/><circle cx="131.8" cy="452.4" r="11"/><circle cx="116.5" cy="445.1" r="11"/><circle cx="101.7" cy="435.8" r="11"/><circle cx="87.8" cy="424.6" r="11"/><circle cx="74.7" cy="411.6" r="11"/><circle cx="62.6" cy="397.0" r="11"/><circle cx="51.7" cy="380.8" r="11"/><circle cx="42.0" cy="363.3" r="11"/><circle cx="33.6" cy="344.7" r="11"/><circle cx="26.6" cy="325.0" r="11"/><circle cx="21.1" cy="304.4" r="11"/><circle cx="17.2" cy="283.3" r="11"/><circle cx="14.8" cy="261.8" r="11"/><circle cx="14.0" cy="240.0" r="11"/><circle cx="14.8" cy="218.2" r="11"/><circle cx="17.2" cy="196.7" r="11"/><circle cx="21.1" cy="175.6" r="11"/><circle cx="26.6" cy="155.0" r="11"/><circle cx="33.6" cy="135.3" r="11"/><circle cx="42.0" cy="116.7" r="11"/><circle cx="51.7" cy="99.2" r="11"/><circle cx="62.6" cy="83.0" r="11"/><circle cx="74.7" cy="68.4" r="11"/><circle cx="87.8" cy="55.4" r="11"/><circle cx="101.7" cy="44.2" r="11"/><circle cx="116.5" cy="34.9" r="11"/><circle cx="131.8" cy="27.6" r="11"/><circle cx="147.6" cy="22.3" r="11"/><circle cx="163.7" cy="19.1" r="11"/><circle cx="180.0" cy="18.0" r="11"/><circle cx="196.3" cy="19.1" r="11"/><circle cx="212.4" cy="22.3" r="11"/><circle cx="228.2" cy="27.6" r="11"/><circle cx="243.5" cy="34.9" r="11"/><circle cx="258.3" cy="44.2" r="11"/><circle cx="272.2" cy="55.4" r="11"/><circle cx="285.3" cy="68.4" r="11"/><circle cx="297.4" cy="83.0" r="11"/><circle cx="308.3" cy="99.2" r="11"/><circle cx="318.0" cy="116.7" r="11"/><circle cx="326.4" cy="135.3" r="11"/><circle cx="333.4" cy="155.0" r="11"/><circle cx="338.9" cy="175.6" r="11"/><circle cx="342.8" cy="196.7" r="11"/><circle cx="345.2" cy="218.2" r="11"/></g>
+                <ellipse cx="180" cy="240" rx="138" ry="192" fill="#000"/>
+                <g fill="#000"><circle cx="338.0" cy="240.0" r="2.6"/><circle cx="337.1" cy="262.4" r="2.6"/><circle cx="334.5" cy="284.5" r="2.6"/><circle cx="330.3" cy="306.1" r="2.6"/><circle cx="324.3" cy="327.0" r="2.6"/><circle cx="316.8" cy="347.0" r="2.6"/><circle cx="307.8" cy="365.8" r="2.6"/><circle cx="297.4" cy="383.2" r="2.6"/><circle cx="285.7" cy="399.0" r="2.6"/><circle cx="272.9" cy="413.1" r="2.6"/><circle cx="259.0" cy="425.3" r="2.6"/><circle cx="244.3" cy="435.5" r="2.6"/><circle cx="228.8" cy="443.5" r="2.6"/><circle cx="212.9" cy="449.3" r="2.6"/><circle cx="196.5" cy="452.8" r="2.6"/><circle cx="180.0" cy="454.0" r="2.6"/><circle cx="163.5" cy="452.8" r="2.6"/><circle cx="147.1" cy="449.3" r="2.6"/><circle cx="131.2" cy="443.5" r="2.6"/><circle cx="115.7" cy="435.5" r="2.6"/><circle cx="101.0" cy="425.3" r="2.6"/><circle cx="87.1" cy="413.1" r="2.6"/><circle cx="74.3" cy="399.0" r="2.6"/><circle cx="62.6" cy="383.2" r="2.6"/><circle cx="52.2" cy="365.8" r="2.6"/><circle cx="43.2" cy="347.0" r="2.6"/><circle cx="35.7" cy="327.0" r="2.6"/><circle cx="29.7" cy="306.1" r="2.6"/><circle cx="25.5" cy="284.5" r="2.6"/><circle cx="22.9" cy="262.4" r="2.6"/><circle cx="22.0" cy="240.0" r="2.6"/><circle cx="22.9" cy="217.6" r="2.6"/><circle cx="25.5" cy="195.5" r="2.6"/><circle cx="29.7" cy="173.9" r="2.6"/><circle cx="35.7" cy="153.0" r="2.6"/><circle cx="43.2" cy="133.0" r="2.6"/><circle cx="52.2" cy="114.2" r="2.6"/><circle cx="62.6" cy="96.8" r="2.6"/><circle cx="74.3" cy="81.0" r="2.6"/><circle cx="87.1" cy="66.9" r="2.6"/><circle cx="101.0" cy="54.7" r="2.6"/><circle cx="115.7" cy="44.5" r="2.6"/><circle cx="131.2" cy="36.5" r="2.6"/><circle cx="147.1" cy="30.7" r="2.6"/><circle cx="163.5" cy="27.2" r="2.6"/><circle cx="180.0" cy="26.0" r="2.6"/><circle cx="196.5" cy="27.2" r="2.6"/><circle cx="212.9" cy="30.7" r="2.6"/><circle cx="228.8" cy="36.5" r="2.6"/><circle cx="244.3" cy="44.5" r="2.6"/><circle cx="259.0" cy="54.7" r="2.6"/><circle cx="272.9" cy="66.9" r="2.6"/><circle cx="285.7" cy="81.0" r="2.6"/><circle cx="297.4" cy="96.8" r="2.6"/><circle cx="307.8" cy="114.2" r="2.6"/><circle cx="316.8" cy="133.0" r="2.6"/><circle cx="324.3" cy="153.0" r="2.6"/><circle cx="330.3" cy="173.9" r="2.6"/><circle cx="334.5" cy="195.5" r="2.6"/><circle cx="337.1" cy="217.6" r="2.6"/><circle cx="326.8" cy="250.5" r="1.6"/><circle cx="325.2" cy="271.4" r="1.6"/><circle cx="322.0" cy="292.0" r="1.6"/><circle cx="317.2" cy="312.0" r="1.6"/><circle cx="311.0" cy="331.3" r="1.6"/><circle cx="303.3" cy="349.5" r="1.6"/><circle cx="294.2" cy="366.5" r="1.6"/><circle cx="283.9" cy="382.1" r="1.6"/><circle cx="272.5" cy="396.2" r="1.6"/><circle cx="260.1" cy="408.6" r="1.6"/><circle cx="246.7" cy="419.1" r="1.6"/><circle cx="232.7" cy="427.6" r="1.6"/><circle cx="218.0" cy="434.2" r="1.6"/><circle cx="203.0" cy="438.5" r="1.6"/><circle cx="187.7" cy="440.7" r="1.6"/><circle cx="172.3" cy="440.7" r="1.6"/><circle cx="157.0" cy="438.5" r="1.6"/><circle cx="142.0" cy="434.2" r="1.6"/><circle cx="127.3" cy="427.6" r="1.6"/><circle cx="113.3" cy="419.1" r="1.6"/><circle cx="99.9" cy="408.6" r="1.6"/><circle cx="87.5" cy="396.2" r="1.6"/><circle cx="76.1" cy="382.1" r="1.6"/><circle cx="65.8" cy="366.5" r="1.6"/><circle cx="56.7" cy="349.5" r="1.6"/><circle cx="49.0" cy="331.3" r="1.6"/><circle cx="42.8" cy="312.0" r="1.6"/><circle cx="38.0" cy="292.0" r="1.6"/><circle cx="34.8" cy="271.4" r="1.6"/><circle cx="33.2" cy="250.5" r="1.6"/><circle cx="33.2" cy="229.5" r="1.6"/><circle cx="34.8" cy="208.6" r="1.6"/><circle cx="38.0" cy="188.0" r="1.6"/><circle cx="42.8" cy="168.0" r="1.6"/><circle cx="49.0" cy="148.7" r="1.6"/><circle cx="56.7" cy="130.5" r="1.6"/><circle cx="65.8" cy="113.5" r="1.6"/><circle cx="76.1" cy="97.9" r="1.6"/><circle cx="87.5" cy="83.8" r="1.6"/><circle cx="99.9" cy="71.4" r="1.6"/><circle cx="113.3" cy="60.9" r="1.6"/><circle cx="127.3" cy="52.4" r="1.6"/><circle cx="142.0" cy="45.8" r="1.6"/><circle cx="157.0" cy="41.5" r="1.6"/><circle cx="172.3" cy="39.3" r="1.6"/><circle cx="187.7" cy="39.3" r="1.6"/><circle cx="203.0" cy="41.5" r="1.6"/><circle cx="218.0" cy="45.8" r="1.6"/><circle cx="232.7" cy="52.4" r="1.6"/><circle cx="246.7" cy="60.9" r="1.6"/><circle cx="260.1" cy="71.4" r="1.6"/><circle cx="272.5" cy="83.8" r="1.6"/><circle cx="283.9" cy="97.9" r="1.6"/><circle cx="294.2" cy="113.5" r="1.6"/><circle cx="303.3" cy="130.5" r="1.6"/><circle cx="311.0" cy="148.7" r="1.6"/><circle cx="317.2" cy="168.0" r="1.6"/><circle cx="322.0" cy="188.0" r="1.6"/><circle cx="325.2" cy="208.6" r="1.6"/><circle cx="326.8" cy="229.5" r="1.6"/><ellipse cx="331.8" cy="250.8" rx="1.6" ry="4.2" transform="rotate(93.0 331.8 250.8)"/><ellipse cx="326.8" cy="293.6" rx="1.6" ry="4.2" transform="rotate(105.0 326.8 293.6)"/><ellipse cx="315.4" cy="334.0" rx="1.6" ry="4.2" transform="rotate(117.0 315.4 334.0)"/><ellipse cx="298.1" cy="370.3" rx="1.6" ry="4.2" transform="rotate(129.0 298.1 370.3)"/><ellipse cx="275.7" cy="400.9" rx="1.6" ry="4.2" transform="rotate(141.0 275.7 400.9)"/><ellipse cx="249.0" cy="424.4" rx="1.6" ry="4.2" transform="rotate(153.0 249.0 424.4)"/><ellipse cx="219.3" cy="439.9" rx="1.6" ry="4.2" transform="rotate(165.0 219.3 439.9)"/><ellipse cx="188.0" cy="446.7" rx="1.6" ry="4.2" transform="rotate(177.0 188.0 446.7)"/><ellipse cx="156.2" cy="444.5" rx="1.6" ry="4.2" transform="rotate(189.0 156.2 444.5)"/><ellipse cx="125.5" cy="433.3" rx="1.6" ry="4.2" transform="rotate(201.0 125.5 433.3)"/><ellipse cx="97.2" cy="413.6" rx="1.6" ry="4.2" transform="rotate(213.0 97.2 413.6)"/><ellipse cx="72.5" cy="386.4" rx="1.6" ry="4.2" transform="rotate(225.0 72.5 386.4)"/><ellipse cx="52.5" cy="352.7" rx="1.6" ry="4.2" transform="rotate(237.0 52.5 352.7)"/><ellipse cx="38.1" cy="314.2" rx="1.6" ry="4.2" transform="rotate(249.0 38.1 314.2)"/><ellipse cx="29.9" cy="272.4" rx="1.6" ry="4.2" transform="rotate(261.0 29.9 272.4)"/><ellipse cx="28.2" cy="229.2" rx="1.6" ry="4.2" transform="rotate(273.0 28.2 229.2)"/><ellipse cx="33.2" cy="186.4" rx="1.6" ry="4.2" transform="rotate(285.0 33.2 186.4)"/><ellipse cx="44.6" cy="146.0" rx="1.6" ry="4.2" transform="rotate(297.0 44.6 146.0)"/><ellipse cx="61.9" cy="109.7" rx="1.6" ry="4.2" transform="rotate(309.0 61.9 109.7)"/><ellipse cx="84.3" cy="79.1" rx="1.6" ry="4.2" transform="rotate(321.0 84.3 79.1)"/><ellipse cx="111.0" cy="55.6" rx="1.6" ry="4.2" transform="rotate(333.0 111.0 55.6)"/><ellipse cx="140.7" cy="40.1" rx="1.6" ry="4.2" transform="rotate(345.0 140.7 40.1)"/><ellipse cx="172.0" cy="33.3" rx="1.6" ry="4.2" transform="rotate(357.0 172.0 33.3)"/><ellipse cx="203.8" cy="35.5" rx="1.6" ry="4.2" transform="rotate(369.0 203.8 35.5)"/><ellipse cx="234.5" cy="46.7" rx="1.6" ry="4.2" transform="rotate(381.0 234.5 46.7)"/><ellipse cx="262.8" cy="66.4" rx="1.6" ry="4.2" transform="rotate(393.0 262.8 66.4)"/><ellipse cx="287.5" cy="93.6" rx="1.6" ry="4.2" transform="rotate(405.0 287.5 93.6)"/><ellipse cx="307.5" cy="127.3" rx="1.6" ry="4.2" transform="rotate(417.0 307.5 127.3)"/><ellipse cx="321.9" cy="165.8" rx="1.6" ry="4.2" transform="rotate(429.0 321.9 165.8)"/><ellipse cx="330.1" cy="207.6" rx="1.6" ry="4.2" transform="rotate(441.0 330.1 207.6)"/><circle cx="350.0" cy="240.0" r="2.2"/><circle cx="349.2" cy="262.2" r="2.2"/><circle cx="346.7" cy="284.1" r="2.2"/><circle cx="342.7" cy="305.6" r="2.2"/><circle cx="337.1" cy="326.5" r="2.2"/><circle cx="329.9" cy="346.5" r="2.2"/><circle cx="321.3" cy="365.6" r="2.2"/><circle cx="311.4" cy="383.4" r="2.2"/><circle cx="300.2" cy="399.8" r="2.2"/><circle cx="287.8" cy="414.7" r="2.2"/><circle cx="274.4" cy="427.9" r="2.2"/><circle cx="260.1" cy="439.3" r="2.2"/><circle cx="245.1" cy="448.8" r="2.2"/><circle cx="229.3" cy="456.3" r="2.2"/><circle cx="213.2" cy="461.7" r="2.2"/><circle cx="196.7" cy="464.9" r="2.2"/><circle cx="180.0" cy="466.0" r="2.2"/><circle cx="163.3" cy="464.9" r="2.2"/><circle cx="146.8" cy="461.7" r="2.2"/><circle cx="130.7" cy="456.3" r="2.2"/><circle cx="114.9" cy="448.8" r="2.2"/><circle cx="99.9" cy="439.3" r="2.2"/><circle cx="85.6" cy="427.9" r="2.2"/><circle cx="72.2" cy="414.7" r="2.2"/><circle cx="59.8" cy="399.8" r="2.2"/><circle cx="48.6" cy="383.4" r="2.2"/><circle cx="38.7" cy="365.6" r="2.2"/><circle cx="30.1" cy="346.5" r="2.2"/><circle cx="22.9" cy="326.5" r="2.2"/><circle cx="17.3" cy="305.6" r="2.2"/><circle cx="13.3" cy="284.1" r="2.2"/><circle cx="10.8" cy="262.2" r="2.2"/><circle cx="10.0" cy="240.0" r="2.2"/><circle cx="10.8" cy="217.8" r="2.2"/><circle cx="13.3" cy="195.9" r="2.2"/><circle cx="17.3" cy="174.4" r="2.2"/><circle cx="22.9" cy="153.5" r="2.2"/><circle cx="30.1" cy="133.5" r="2.2"/><circle cx="38.7" cy="114.4" r="2.2"/><circle cx="48.6" cy="96.6" r="2.2"/><circle cx="59.8" cy="80.2" r="2.2"/><circle cx="72.2" cy="65.3" r="2.2"/><circle cx="85.6" cy="52.1" r="2.2"/><circle cx="99.9" cy="40.7" r="2.2"/><circle cx="114.9" cy="31.2" r="2.2"/><circle cx="130.7" cy="23.7" r="2.2"/><circle cx="146.8" cy="18.3" r="2.2"/><circle cx="163.3" cy="15.1" r="2.2"/><circle cx="180.0" cy="14.0" r="2.2"/><circle cx="196.7" cy="15.1" r="2.2"/><circle cx="213.2" cy="18.3" r="2.2"/><circle cx="229.3" cy="23.7" r="2.2"/><circle cx="245.1" cy="31.2" r="2.2"/><circle cx="260.1" cy="40.7" r="2.2"/><circle cx="274.4" cy="52.1" r="2.2"/><circle cx="287.8" cy="65.3" r="2.2"/><circle cx="300.2" cy="80.2" r="2.2"/><circle cx="311.4" cy="96.6" r="2.2"/><circle cx="321.3" cy="114.4" r="2.2"/><circle cx="329.9" cy="133.5" r="2.2"/><circle cx="337.1" cy="153.5" r="2.2"/><circle cx="342.7" cy="174.4" r="2.2"/><circle cx="346.7" cy="195.9" r="2.2"/><circle cx="349.2" cy="217.8" r="2.2"/></g>
+              </mask>
+            </defs>
+            <rect class="doily-lace" width="360" height="480" mask="url(#doilyMask)"/>
+            <ellipse class="doily-line" cx="180" cy="240" rx="138" ry="192" fill="none" stroke-width="1.2"/>
+            <ellipse class="doily-line" cx="180" cy="240" rx="164" ry="220" fill="none" stroke-width=".8" stroke-dasharray="1 4"/>
+          </svg>
+                </div>
+                <div class="paper-note n3 ivory"><span class="tape"></span>Say yes<br>to the dream.</div>
+                <div class="paper-note n4"><span class="tape"></span>Measure twice,<br>dream always.</div>
+              </div>
+
+              <div class="cover-bottom">
+                <p class="cover-side">From the first<br>measurement</p>
+                <div class="cover-collection">
+                  <h2>Collection No. 1</h2>
+                  <p>A digital atelier for drafting patterns, dressing dreams and keeping every finished gown.</p>
+                </div>
+                <p class="cover-side right">To the<br>final fitting</p>
+              </div>
+
+              <a class="scroll-cue" href="#homeChapters">Scroll to begin <span>↓</span></a>
             </div>
-            <p>A professional workspace for developing garment ideas, testing proportions, drafting patterns, and building a visual record of your design practice.</p>
           </div>
-          <div class="home-cards">
-            <article class="home-card" data-home-tab="pattern">
-              <div class="eyebrow">01 / Build the block</div>
-              <h2>Pattern Making</h2>
-              <p>Pick a project, enter body measurements, and watch the front, back and sleeve pieces redraw.</p>
-            </article>
-            <article class="home-card" data-home-tab="design">
-              <div class="eyebrow">02 / Shape the look</div>
-              <h2>Fashion Design</h2>
-              <p>Combine modular collars, sleeves, skirts, details, fabrics, and colors into a concept study.</p>
-            </article>
-            <article class="home-card" data-home-tab="portfolio">
-              <div class="eyebrow">03 / Keep the work</div>
-              <h2>Portfolio</h2>
-              <p>Upload a design sketch and a final garment image for each project to build your visual archive.</p>
-            </article>
+
+          <!-- Below the cover: the three rooms of the atelier -->
+          <div class="chapters" id="homeChapters">
+            <div class="chapters-head">
+              <div class="eyebrow">The Atelier</div>
+              <h2><span class="sparkle c1">✦</span><span class="sparkle c2">✧</span>Three Rooms, <em>One Dream</em><span class="sparkle c3">✦</span><span class="sparkle c4">✧</span></h2>
+            </div>
+            <div class="home-cards">
+              <article class="home-card" data-home-tab="pattern">
+                <div class="card-art"><img class="card-photo" src="assets/home/pattern-tools.jpg" alt="Pattern making tools"></div>
+                <div class="eyebrow">Chapter 01 · Pattern Making</div>
+                <h3>Shape the Blueprint</h3>
+                <p>Draft every piece from a client's own measurements, with seam allowance, darts and true-to-scale export.</p>
+                <span class="card-link">Enter the atelier →</span>
+              </article>
+              <article class="home-card" data-home-tab="design">
+                <!-- Drawn by app.js (see HOME_DEFAULTS) -->
+                <div class="card-art card-art-look" data-home-look="designCard"></div>
+                <div class="eyebrow">Chapter 02 · Fashion Design</div>
+                <h3>See Yourself in the Dream</h3>
+                <p>Compose collars, sleeves, skirts and details on the model, then choose the fabric and colour.</p>
+                <span class="card-link">Start designing →</span>
+              </article>
+              <article class="home-card" data-home-tab="portfolio">
+                <div class="card-art"><img class="card-photo" src="assets/home/portfolio-books.jpg" alt="Fashion design portfolio books"></div>
+                <div class="eyebrow">Chapter 03 · Portfolio</div>
+                <h3>The Dream Lives On</h3>
+                <p>Keep each sketch beside its finished gown and build a quiet archive of your work.</p>
+                <span class="card-link">Open the archive →</span>
+              </article>
+            </div>
           </div>
         </section>
 
         <!-- ============ FASHION DESIGN ============ -->
         <section class="page hidden" id="designPage">
-          <div class="hero">
-            <div>
-              <div class="eyebrow">Fashion design simulator</div>
-              <h1>Shape the<br><em>unseen.</em></h1>
-            </div>
-            <p>Choose a collar, sleeve, skirt and bodice detail on the right. The model shows the whole look, filled with the material and color you pick.</p>
-          </div>
+          <header class="page-head">
+            <div class="eyebrow">Chapter 02 · Fashion Design</div>
+            <h1>See Yourself in the <em>Dream</em></h1>
+            <p>Choose a collar, sleeve, skirt and bodice detail. The model wears the whole look in the fabric and colour you pick.</p>
+          </header>
           <div class="design-grid">
             <div class="canvas-card" id="canvasCard">
               <div class="canvas-meta">
                 <span id="canvasTag"></span>
-                <span>Maison Forme / 2026</span>
+                <span>Look Book · 2026</span>
               </div>
               <!-- The look is drawn on this canvas from the layers listed in data.json -->
               <div class="look"><canvas id="lookCanvas" aria-label="Design preview on model"></canvas></div>
@@ -106,11 +170,11 @@
               <!-- Collar / sleeve / skirt / bodice detail pickers are built from data.json -->
               <div id="designControls"></div>
               <div class="control-group">
-                <div class="control-label">材質 Material <span id="materialValue"></span></div>
+                <div class="control-label">Material <span id="materialValue"></span></div>
                 <div class="chips" id="materialChips"></div>
               </div>
               <div class="control-group">
-                <div class="control-label">顏色 Color <span id="colorValue"></span></div>
+                <div class="control-label">Colour <span id="colorValue"></span></div>
                 <div class="color-list" id="colorList"></div>
               </div>
               <div class="description">
@@ -126,47 +190,37 @@
               </div>
             </aside>
           </div>
+          <div class="section-label"><span>Preset looks</span></div>
           <div class="concepts" id="presetGrid"></div>
         </section>
 
         <!-- ============ PATTERN MAKING ============ -->
         <section class="page hidden" id="patternPage">
-          <div class="hero">
-            <div>
-              <div class="eyebrow">Pattern making / live draft</div>
-              <h1>Fit the<br><em>form.</em></h1>
-            </div>
-            <p>Choose a project, then enter measurements in inches or centimeters. Formulas run in inches from data.json and every piece redraws as you type.</p>
-          </div>
+          <header class="page-head">
+            <div class="eyebrow">Chapter 01 · Pattern Making</div>
+            <h1>Shape the <em>Blueprint</em></h1>
+            <p>Choose a client and her measurements, and every pattern piece redraws to fit her.</p>
+          </header>
 
-          <div class="pattern-layout">
-            <div class="pattern-card">
-              <div class="panel-kicker">Project</div>
-              <div class="chips project-tabs" id="projectTabs"></div>
+          <!-- Project choice -->
+          <div class="project-bar">
+            <div class="panel-kicker">Project</div>
+            <div class="chips project-tabs" id="projectTabs"></div>
+            <div class="project-info">
               <h2 id="patternProjectName"></h2>
               <p id="patternProjectDesc"></p>
-              <div class="piece-tabs" id="pieceTabs"></div>
-              <div class="piece-grid" id="pieceGrid"></div>
-              <div class="draft-key">
-                <span>construction / guide</span>
-                <span>dart / shaping</span>
-                <span>drag a dot to move a point</span>
-              </div>
             </div>
+          </div>
 
-            <aside class="panel">
-              <div class="panel-head">
+          <!-- Row 1: client (left) → her measurements (right) -->
+          <div class="pm-top">
+            <section class="block" id="clientBlock">
+              <div class="block-head">
                 <div>
-                  <div class="panel-kicker">Client profile</div>
-                  <h3>Body measurements</h3>
-                </div>
-                <div class="unit-switch">
-                  <button data-unit="in">in</button>
-                  <button data-unit="cm">cm</button>
+                  <div class="panel-kicker">01 · Client</div>
+                  <h3>Client profile</h3>
                 </div>
               </div>
-
-              <!-- Saved clients: pick one to load, or start a new one -->
               <div class="client-bar">
                 <div class="measure">
                   <label>Client</label>
@@ -183,43 +237,99 @@
                 <button class="pill" id="deleteClient">Delete</button>
               </div>
               <div class="small-note" id="clientNote"></div>
+            </section>
 
-              <div class="measure-grid full" id="measureGrid"></div>
-
-              <div class="panel-subhead">Project options · <span id="optionsFor"></span></div>
-              <div class="measure-grid full" id="optionGrid"></div>
-
-              <div class="calculation-note" id="derivedNote"></div>
-              <div class="calc-list" id="calcList"></div>
-
-              <label class="upload">
-                ＋ Import pattern template (.json)
-                <input type="file" id="patternUpload" accept=".json,application/json">
-              </label>
-              <div class="small-note" id="uploadNote">
-                A template uses the same "projects" and "pieces" format as data.json. Imported projects appear as new tabs.
+            <section class="block" id="measureBlock">
+              <div class="block-head">
+                <div>
+                  <div class="panel-kicker">02 · Body measurements</div>
+                  <h3>Body Measurements</h3>
+                </div>
+                <div class="block-tools">
+                  <div class="unit-switch">
+                    <button data-unit="in">in</button>
+                    <button data-unit="cm">cm</button>
+                  </div>
+                  <button class="pill" id="resetMeasurements">Reset values</button>
+                </div>
               </div>
-              <div class="action-row">
-                <button id="downloadPattern">Export draft (SVG 1:1)</button>
-                <button class="secondary" id="resetMeasurements">Reset values</button>
+              <div class="measure-grid wide" id="measureGrid"></div>
+              <div class="small-note">Body measurements belong to the selected client. Save the client to keep them.</div>
+              <div class="measure-sub">
+                <div>
+                  <div class="panel-subhead">Garment options · <span id="optionsFor"></span></div>
+                  <div class="measure-grid wide" id="optionGrid"></div>
+                </div>
+                <div>
+                  <div class="panel-subhead">Seam allowance</div>
+                  <div class="measure-grid wide" id="seamGrid"></div>
+                </div>
               </div>
-              <div class="action-row">
-                <button class="secondary" id="resetPoints">Reset points</button>
-                <button class="secondary" id="downloadData">Download data.json</button>
+            </section>
+          </div>
+
+          <!-- Row 2: the draft (left) beside its calculated numbers (right) -->
+          <div class="pm-main">
+            <section class="block draft-block">
+              <div class="block-head">
+                <div>
+                  <div class="panel-kicker">Draft</div>
+                  <h3>Pattern pieces</h3>
+                </div>
+                <div class="block-tools">
+                  <button class="pill" id="resetPoints">Reset points</button>
+                  <button class="pill primary" id="downloadPattern">Export draft · SVG 1:1</button>
+                </div>
               </div>
+              <div class="piece-tabs" id="pieceTabs"></div>
+              <div class="draft-toggles">
+                <label><input type="checkbox" data-show="dims" checked> Dimensions</label>
+                <label><input type="checkbox" data-show="seam" checked> Seam allowance</label>
+                <label><input type="checkbox" data-show="formulas"> Formulas</label>
+              </div>
+              <div class="piece-grid" id="pieceGrid"></div>
+              <div class="draft-key">
+                <span class="k-outline">Stitch line</span>
+                <span class="k-seam">Cut line</span>
+                <span class="k-guide">Guide</span>
+                <span class="k-dart">Dart</span>
+                <span class="k-dim">Dimension</span>
+                <span class="k-drag">Drag a dot to adjust</span>
+                <span class="k-zoom">⌘ / Ctrl + scroll to zoom · drag to pan · double-click to fit</span>
+              </div>
+            </section>
+
+            <aside class="pm-side">
+              <section class="block calc-block" id="calcBlock">
+                <div class="block-head">
+                  <div>
+                    <div class="panel-kicker">03 · Calculations</div>
+                    <h3>Drafting numbers</h3>
+                  </div>
+                </div>
+                <div class="calculation-note" id="derivedNote"></div>
+                <div class="calc-list" id="calcList"></div>
+                <label class="upload">
+                  ＋ Import pattern template (.json)
+                  <input type="file" id="patternUpload" accept=".json,application/json">
+                </label>
+                <div class="small-note" id="uploadNote">A template uses the same "projects" and "pieces" format as data.json. Imported projects appear as new tabs.</div>
+                <div class="action-row">
+                  <button class="secondary" id="downloadData">Download data.json</button>
+                </div>
+              </section>
+
             </aside>
           </div>
         </section>
 
         <!-- ============ PORTFOLIO ============ -->
         <section class="page hidden" id="portfolioPage">
-          <div class="hero">
-            <div>
-              <div class="eyebrow">Archive / project portfolio</div>
-              <h1>Keep the<br><em>evidence.</em></h1>
-            </div>
-            <p>Upload a sketch and a final garment image from the website side. Projects are stored in this browser for now, so you can prototype your portfolio before connecting a database.</p>
-          </div>
+          <header class="page-head">
+            <div class="eyebrow">Chapter 03 · Portfolio</div>
+            <h1>The Dream <em>Lives On</em></h1>
+            <p>Keep each design sketch beside its finished gown. Projects are stored in this browser for now.</p>
+          </header>
           <div class="portfolio-upload">
             <div class="panel-kicker">Add project</div>
             <div class="measure-grid">
@@ -235,6 +345,11 @@
           </div>
           <div class="portfolio-grid" id="portfolioGrid"></div>
         </section>
+
+        <footer class="site-footer">
+          <p class="script">where dreams are sewn</p>
+          <p>Digital couture atelier · 2026</p>
+        </footer>
       </main>
     </div>
     <script src="app.js"></script>

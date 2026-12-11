@@ -34,15 +34,25 @@ async function init() {
   try {
     const res = await fetch('data.json', { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    DATA = await res.json();
+    const text = await res.text();
+    try {
+      DATA = JSON.parse(text);
+    } catch (parseErr) {
+      /* Show roughly where the JSON is broken (usually a missing or extra comma). */
+      const pos = +(String(parseErr.message).match(/position (\d+)/) || [])[1];
+      const line = Number.isFinite(pos) ? text.slice(0, pos).split('\n').length : null;
+      throw new Error('data.json has a format error' + (line ? ' near line ' + line : '') + ': ' + parseErr.message);
+    }
   } catch (err) {
     console.error(err);
-    document.body.insertAdjacentHTML('afterbegin',
-      '<div class="load-error">Could not load <code>data.json</code>. Open this folder with a local server ' +
-      '(for example VS Code Live Server). Browsers block JSON loading from file://.</div>');
+    const msg = String(err.message || err).startsWith('data.json has')
+      ? esc(err.message)
+      : 'Could not load <code>data.json</code>. Open this folder with a local server (for example VS Code Live Server). Browsers block JSON loading from file://.';
+    document.body.insertAdjacentHTML('afterbegin', '<div class="load-error">' + msg + '</div>');
     return;
   }
   initNav();
+  initHome();
   initDesign();
   initPattern();
   initPortfolio();
@@ -52,11 +62,19 @@ async function init() {
    NAVIGATION
    ===================================================================== */
 function initNav() {
-  const labels = { home: 'Home', pattern: 'Pattern making', design: 'Fashion design', portfolio: 'Portfolio' };
+  /* Section bar: [small index, page title] for each page. */
+  const labels = {
+    home: ['Prologue', 'Dreams Begin Here'],
+    pattern: ['Chapter 01 · Pattern Making', 'Shape the Blueprint'],
+    design: ['Chapter 02 · Fashion Design', 'See Yourself in the Dream'],
+    portfolio: ['Chapter 03 · Portfolio', 'The Dream Lives On']
+  };
   const goTo = tab => {
+    window.scrollTo({ top: 0 });
+    if ($('#crumbIndex')) $('#crumbIndex').textContent = labels[tab][0];
     $$('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     Object.keys(labels).forEach(name => $('#' + name + 'Page').classList.toggle('hidden', name !== tab));
-    $('#crumbLabel').textContent = labels[tab];
+    $('#crumbLabel').textContent = labels[tab][1];
   };
   $$('.nav button').forEach(b => (b.onclick = () => goTo(b.dataset.tab)));
   $$('.home-card').forEach(c => (c.onclick = () => goTo(c.dataset.homeTab)));
@@ -70,11 +88,10 @@ function initNav() {
 function initDesign() {
   const D = DATA.design;
   const cats = D.categories;
-  const [cropX, cropY, W, H] = D.canvas.crop;
+  const [, , W, H] = D.canvas.crop;
   const canvas = $('#lookCanvas');
   canvas.width = W;
   canvas.height = H;
-  const ctx = canvas.getContext('2d');
 
   /* Current look. Saved looks are reused only if every element still exists. */
   const valid = s => s && cats.every(c => s[c.id] === '' ? c.optional : c.items.some(i => i.id === s[c.id]))
@@ -90,7 +107,7 @@ function initDesign() {
   /* ---------- Right-side pickers ---------- */
   $('#designControls').innerHTML = cats.map(c => `
     <div class="control-group">
-      <div class="control-label">${esc(c.label)} ${esc(c.en || '')}${c.note ? ` <small class="control-note">${esc(c.note)}</small>` : ''}
+      <div class="control-label"><div>${esc(c.en || c.label)} <small class="control-note">${esc(c.en ? c.label : '')}${c.note ? ' · ' + esc(c.note) : ''}</small></div>
         <span data-value-for="${c.id}"></span></div>
       <div class="element-grid" data-cat="${c.id}">
         ${c.items.map(i => `
@@ -216,138 +233,192 @@ function initDesign() {
     }, 'image/png');
   };
 
-  /* ---------- Image loading ---------- */
-  const images = new Map();
-  const loadImg = src => {
-    if (!images.has(src)) {
-      images.set(src, new Promise(resolve => {
-        const im = new Image();
-        im.onload = () => resolve(im);
-        im.onerror = () => { console.warn('Missing image:', src); resolve(null); };
-        im.src = src;
-      }));
-    }
-    return images.get(src);
-  };
-
-  /* ---------- Material effects ---------- */
-  const scratch = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; });
-  const tile = (size, draw) => { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; };
-  const noiseTile = tile(96, (g, s) => {
-    const d = g.createImageData(s, s);
-    for (let i = 0; i < d.data.length; i += 4) {
-      const v = Math.random() < 0.5 ? 0 : 255;
-      d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
-      d.data[i + 3] = Math.random() * 22;
-    }
-    g.putImageData(d, 0, 0);
-  });
-  const meshTile = tile(6, (g, s) => {
-    g.strokeStyle = 'rgba(255,255,255,.45)';
-    g.lineWidth = 1;
-    g.beginPath(); g.moveTo(0, 0.5); g.lineTo(s, 0.5); g.moveTo(0.5, 0); g.lineTo(0.5, s); g.stroke();
-  });
-
-  function applyMaterial(g, effect) {
-    g.save();
-    g.globalCompositeOperation = 'source-atop';
-    if (effect === 'satin') {
-      /* Diagonal light sweep plus soft vertical folds = satin sheen. */
-      const sweep = g.createLinearGradient(0, 0, W, H * 0.6);
-      [[0, 'rgba(255,255,255,0)'], [0.16, 'rgba(255,255,255,.34)'], [0.24, 'rgba(255,255,255,0)'],
-       [0.42, 'rgba(0,0,0,.16)'], [0.52, 'rgba(255,255,255,.28)'], [0.6, 'rgba(255,255,255,0)'],
-       [0.78, 'rgba(0,0,0,.14)'], [0.9, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]
-        .forEach(([o, c]) => sweep.addColorStop(o, c));
-      g.fillStyle = sweep;
-      g.fillRect(0, 0, W, H);
-      const folds = g.createLinearGradient(0, 0, W, 0);
-      for (let i = 0; i <= 14; i++) folds.addColorStop(i / 14, i % 2 ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.07)');
-      g.fillStyle = folds;
-      g.fillRect(0, 0, W, H);
-    } else if (effect === 'tulle') {
-      /* Light, sheer and slightly hazy; the layer is also drawn see-through. */
-      g.fillStyle = 'rgba(255,255,255,.18)';
-      g.fillRect(0, 0, W, H);
-      g.fillStyle = g.createPattern(meshTile, 'repeat');
-      g.globalAlpha = 0.35;
-      g.fillRect(0, 0, W, H);
-    } else if (effect === 'matte') {
-      /* Flat colour with a fine grain and no shine. */
-      g.fillStyle = g.createPattern(noiseTile, 'repeat');
-      g.fillRect(0, 0, W, H);
-      const shade = g.createLinearGradient(0, 0, 0, H);
-      shade.addColorStop(0, 'rgba(0,0,0,0)');
-      shade.addColorStop(1, 'rgba(0,0,0,.08)');
-      g.fillStyle = shade;
-      g.fillRect(0, 0, W, H);
-    }
-    g.restore();
-  }
-
-  /* Colour + material inside one element's mask (and its shading, for skirts). */
-  function paintFill(mask, shade, hex, effect, shadeAlpha = 1) {
-    const c = scratch[0], g = c.getContext('2d');
-    g.globalCompositeOperation = 'source-over';
-    g.globalAlpha = 1;
-    g.clearRect(0, 0, W, H);
-    g.drawImage(mask, -cropX, -cropY);
-    g.globalCompositeOperation = 'source-in';
-    g.fillStyle = hex;
-    g.fillRect(0, 0, W, H);
-    if (shade) {
-      g.globalCompositeOperation = 'multiply';
-      g.globalAlpha = Math.max(0, Math.min(1, shadeAlpha));   /* lighter shading for light colours */
-      g.drawImage(shade, -cropX, -cropY);
-      g.globalAlpha = 1;
-      g.globalCompositeOperation = 'destination-in';
-      g.drawImage(mask, -cropX, -cropY);
-    }
-    g.globalCompositeOperation = 'source-over';
-    applyMaterial(g, effect);
-    return c;
-  }
-
-  /* ---------- Draw the look ---------- */
-  let renderToken = 0;
+  /* ---------- Draw the look (uses drawLook below) ---------- */
   async function renderLook() {
-    const token = ++renderToken;
     const preset = syncControls();
     const mat = material(), col = color();
-    const layers = D.drawOrder.map(id => itemOf(id)).filter(Boolean);
-    const files = [D.model];
-    layers.forEach(it => {
-      files.push(it.files + '-lines.png');
-      if (it.fill !== false) files.push(it.files + '-mask.png');
-      if (it.shaded) files.push(it.files + '-shade.png');
-    });
-    const loaded = Object.fromEntries(await Promise.all(files.map(async f => [f, await loadImg(f)])));
-    if (token !== renderToken) return;          // a newer choice arrived while loading
-
-    ctx.clearRect(0, 0, W, H);
-    if (showModel && loaded[D.model]) ctx.drawImage(loaded[D.model], -cropX, -cropY);
-    for (const it of layers) {
-      const mask = loaded[it.files + '-mask.png'];
-      if (it.fill !== false && mask) {
-        const fill = paintFill(mask, loaded[it.files + '-shade.png'], col.hex, mat.effect,
-          (col.shade ?? 1) * (it.shadeStrength ?? 1));
-        ctx.globalAlpha = mat.effect === 'tulle' ? (mat.opacity ?? 0.58) : 1;
-        ctx.drawImage(fill, 0, 0);
-        ctx.globalAlpha = 1;
-      }
-      const lines = loaded[it.files + '-lines.png'];
-      if (lines) ctx.drawImage(lines, -cropX, -cropY);
-    }
-
+    const done = await drawLook(canvas, state, { showModel });
+    if (done === false) return;                 // a newer choice arrived while loading
     const parts = cats.map(c => itemOf(c.id)?.name).filter(Boolean);
     $('#canvasTag').textContent = `${mat.en || mat.name} · ${col.name}`;
     $('#lookTitle').textContent = preset ? preset.name : 'Custom look';
     $('#lookSubtitle').textContent = preset ? preset.en : `${col.name}${mat.name} · ${parts.length} elements`;
     $('#descTitle').textContent = `${col.name} · ${mat.name}`;
     $('#description').textContent = parts.join('、') + '。';
-    $('#canvasCard').style.background = `linear-gradient(135deg,#d9e1df 0%,#f5fafb 45%,${col.hex} 160%)`;
+    $('#canvasCard').style.background = `linear-gradient(160deg,#ffffff 0%,#f3f7f9 58%,${col.hex}38 100%)`;
   }
 
   renderLook();
+}
+
+/* =====================================================================
+   LOOK RENDERER
+   Draws a look (collar / sleeve / skirt / detail + material + colour) on
+   any canvas. Used by the Fashion Design page and by the Home page.
+   ===================================================================== */
+const lookImages = new Map();
+function loadImg(src) {
+  if (!lookImages.has(src)) {
+    lookImages.set(src, new Promise(resolve => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => { console.warn('Missing image:', src); resolve(null); };
+      im.src = src;
+    }));
+  }
+  return lookImages.get(src);
+}
+let lookTiles = null;
+function getTiles() {
+  if (lookTiles) return lookTiles;
+  const tile = (size, draw) => { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return c; };
+  lookTiles = {
+    noise: tile(96, (g, s) => {
+      const d = g.createImageData(s, s);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const v = Math.random() < 0.5 ? 0 : 255;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+        d.data[i + 3] = Math.random() * 22;
+      }
+      g.putImageData(d, 0, 0);
+    }),
+    mesh: tile(6, (g, s) => {
+      g.strokeStyle = 'rgba(255,255,255,.45)';
+      g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, 0.5); g.lineTo(s, 0.5); g.moveTo(0.5, 0); g.lineTo(0.5, s); g.stroke();
+    })
+  };
+  return lookTiles;
+}
+
+function applyMaterial(g, effect, W, H) {
+  const T = getTiles();
+  g.save();
+  g.globalCompositeOperation = 'source-atop';
+    if (effect === 'satin') {
+    /* Diagonal light sweep plus soft vertical folds = satin sheen. */
+    const sweep = g.createLinearGradient(0, 0, W, H * 0.6);
+    [[0, 'rgba(255,255,255,0)'], [0.16, 'rgba(255,255,255,.34)'], [0.24, 'rgba(255,255,255,0)'],
+     [0.42, 'rgba(70,95,115,.10)'], [0.52, 'rgba(255,255,255,.28)'], [0.6, 'rgba(255,255,255,0)'],
+     [0.78, 'rgba(70,95,115,.08)'], [0.9, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]
+      .forEach(([o, c]) => sweep.addColorStop(o, c));
+    g.fillStyle = sweep;
+    g.fillRect(0, 0, W, H);
+    const folds = g.createLinearGradient(0, 0, W, 0);
+    for (let i = 0; i <= 14; i++) folds.addColorStop(i / 14, i % 2 ? 'rgba(255,255,255,.12)' : 'rgba(70,95,115,.025)');
+  } else if (effect === 'tulle') {
+    /* Light, sheer and slightly hazy; the layer is also drawn see-through. */
+    g.fillStyle = 'rgba(255,255,255,.18)';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = g.createPattern(T.mesh, 'repeat');
+    g.globalAlpha = 0.35;
+    g.fillRect(0, 0, W, H);
+  } else if (effect === 'matte') {
+    /* Flat colour with a fine grain and no shine. */
+    g.fillStyle = g.createPattern(T.noise, 'repeat');
+    g.fillRect(0, 0, W, H);
+    const shade = g.createLinearGradient(0, 0, 0, H);
+    shade.addColorStop(0, 'rgba(0,0,0,0)');
+    shade.addColorStop(1, 'rgba(0,0,0,.05)');
+    g.fillStyle = shade;
+    g.fillRect(0, 0, W, H);
+  }
+  g.restore();
+}
+
+/* Draw one look. Returns false if a newer drawing on the same canvas started meanwhile. */
+async function drawLook(canvas, look, { showModel = true, crop } = {}) {
+  const D = DATA.design;
+  const [cropX, cropY, W, H] = crop || D.canvas.crop;
+  if (canvas.width !== W) canvas.width = W;
+  if (canvas.height !== H) canvas.height = H;
+  const token = canvas._lookToken = (canvas._lookToken || 0) + 1;
+
+  const itemOf = catId => D.categories.find(c => c.id === catId)?.items.find(i => i.id === look[catId]) || null;
+  const mat = D.materials.find(m => m.id === look.material) || D.materials[0];
+  const col = D.colors.find(c => c.id === look.color) || D.colors[0];
+  const layers = D.drawOrder.map(itemOf).filter(Boolean);
+  const files = [D.model];
+  layers.forEach(it => {
+    files.push(it.files + '-lines.png');
+    if (it.fill !== false) files.push(it.files + '-mask.png');
+    if (it.shaded) files.push(it.files + '-shade.png');
+  });
+  const loaded = Object.fromEntries(await Promise.all(files.map(async f => [f, await loadImg(f)])));
+  if (token !== canvas._lookToken) return false;
+
+  if (!canvas._scratch || canvas._scratch.width !== W || canvas._scratch.height !== H) {
+    canvas._scratch = document.createElement('canvas');
+    canvas._scratch.width = W;
+    canvas._scratch.height = H;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  if (showModel && loaded[D.model]) ctx.drawImage(loaded[D.model], -cropX, -cropY);
+  for (const it of layers) {
+    const mask = loaded[it.files + '-mask.png'];
+    if (it.fill !== false && mask) {
+      const g = canvas._scratch.getContext('2d');
+      const shade = loaded[it.files + '-shade.png'];
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+      g.clearRect(0, 0, W, H);
+      g.drawImage(mask, -cropX, -cropY);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = col.hex;
+      g.fillRect(0, 0, W, H);
+      if (shade) {
+        g.globalCompositeOperation = 'multiply';
+        g.globalAlpha = Math.max(0, Math.min(1, (col.shade ?? 1) * (it.shadeStrength ?? 1)));
+        g.drawImage(shade, -cropX, -cropY);
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = 'destination-in';
+        g.drawImage(mask, -cropX, -cropY);
+      }
+      g.globalCompositeOperation = 'source-over';
+      applyMaterial(g, mat.effect, W, H);
+      ctx.globalAlpha = mat.effect === 'tulle' ? (mat.opacity ?? 0.58) : 1;
+      ctx.drawImage(canvas._scratch, 0, 0);
+      ctx.globalAlpha = 1;
+    }
+    const lines = loaded[it.files + '-lines.png'];
+    if (lines) ctx.drawImage(lines, -cropX, -cropY);
+  }
+  return true;
+}
+
+/* =====================================================================
+   HOME PAGE LOOKS
+   The two dressed models on the Home page. To change them, edit these
+   looks (element ids from data.json), or add to data.json:
+     "home": { "cover": { "look": {...}, "crop": [x, y, w, h] },
+               "designCard": { "image": "assets/home/my-model.png" } }
+   "image" shows your own picture instead of a drawn look.
+   crop = the part of the 1053 x 1536 drawing canvas to show.
+   ===================================================================== */
+const HOME_DEFAULTS = {
+  /* Pictures: "position" = which point of the picture stays centred (x% y%). */
+  cover: { image: 'assets/home/cover-qipao.jpg', position: '50% 50%' },
+  designCard: { image: 'assets/home/card-qipao.jpg', position: '50% 44%' }
+  /* To show a drawn look instead, use for example:
+     cover: { look: { collar: 'boat', sleeve: 'cap', skirt: 'tiered-ruffle', decoration: '', material: 'satin', color: 'white' },
+              crop: [90, 0, 520, 1536] } */
+};
+function initHome() {
+  const cfg = { ...HOME_DEFAULTS, ...(DATA.home || {}) };
+  $$('[data-home-look]').forEach(holder => {
+    const c = cfg[holder.dataset.homeLook];
+    if (!c) return;
+    holder.innerHTML = '';
+    if (c.image) {
+      holder.innerHTML = `<img class="home-look home-photo" src="${esc(c.image)}" alt="" style="object-position:${esc(c.position || '50% 45%')}">`;
+      return;
+    }
+    const cv = document.createElement('canvas');
+    cv.className = 'home-look';
+    holder.appendChild(cv);
+    drawLook(cv, c.look, { showModel: true, crop: c.crop });
+  });
 }
 
 /* =====================================================================
@@ -359,7 +430,10 @@ function initDesign() {
    ===================================================================== */
 const HELPERS = {
   min: Math.min, max: Math.max, abs: Math.abs, sqrt: Math.sqrt, round: Math.round,
-  PI: Math.PI, lerp: (a, b, t) => a + (b - a) * t
+  PI: Math.PI, lerp: (a, b, t) => a + (b - a) * t,
+  /* x of the straight line A→B at height y, e.g. a point on the side seam. */
+  dist: (A, B) => Math.hypot(B.x - A.x, B.y - A.y) || 1,
+  xOnLine: (A, B, y) => (Math.abs(B.y - A.y) < 1e-9 ? A.x : A.x + (B.x - A.x) * (y - A.y) / (B.y - A.y))
 };
 const fnCache = new Map();
 
@@ -388,6 +462,8 @@ const pstate = {
   unit: 'in',
   m: {},          // measurements
   opts: {},       // projectId -> { optionKey: value }
+  sa: {},         // seam allowances, e.g. { saUpper: 0.5, saSide: 1 }
+  show: { dims: true, seam: true, formulas: false },   // what is drawn on the pieces
   overrides: {},  // "projectId:slotId" -> { pointName: [x, y] }
   clientId: null  // id of the saved client being edited (null = new / unsaved)
 };
@@ -398,15 +474,18 @@ let drag = null;
 
 const toUnit = v => (pstate.unit === 'cm' ? v * 2.54 : v);
 const fromUnit = v => (pstate.unit === 'cm' ? v / 2.54 : v);
-const fmtU = v => toUnit(v).toFixed(pstate.unit === 'cm' ? 1 : 2).replace(/\.?0+$/, '') + ' ' + pstate.unit;
+const fmtNum = v => toUnit(v).toFixed(pstate.unit === 'cm' ? 1 : 2).replace(/\.?0+$/, '');
+const fmtU = v => fmtNum(v) + ' ' + pstate.unit;
 const n3 = v => +v.toFixed(3);
 
 const project = () => DATA.pattern.projects[pstate.projectId];
 const optionValue = (pid, key) => pstate.opts[pid]?.[key] ?? DATA.pattern.projects[pid].options[key].value;
+const saValue = id => pstate.sa[id] ?? (DATA.pattern.seamAllowances || []).find(s => s.id === id)?.default ?? 0;
 const savePattern = () => store.set('wdas-pattern', pstate);
 
 function baseScope() {
   const s = { ...HELPERS, ...pstate.m };
+  for (const sa of DATA.pattern.seamAllowances || []) s[sa.id] = saValue(sa.id);
   for (const [k, e] of Object.entries(DATA.pattern.derived || {})) s[k] = evalExpr(e, s, 'derived.' + k);
   for (const k of Object.keys(project().options || {})) s[k] = optionValue(pstate.projectId, k);
   return s;
@@ -418,25 +497,158 @@ function computeSlot(slotId) {
   if (!slot) return null;
   const piece = DATA.pattern.pieces[slot.piece];
   if (!piece) throw new Error(`Piece "${slot.piece}" is not defined in pattern.pieces`);
+  const where = slot.piece;
   const scope = baseScope();
-  for (const [k, e] of Object.entries(piece.vars || {})) scope[k] = evalExpr(e, scope, `${slot.piece}.vars.${k}`);
+  for (const [k, e] of Object.entries(piece.vars || {})) scope[k] = evalExpr(e, scope, `${where}.vars.${k}`);
   const P = {};
   scope.P = P;
   const ov = pstate.overrides[pstate.projectId + ':' + slotId] || {};
   for (const [name, [ex, ey]] of Object.entries(piece.points)) {
     P[name] = ov[name]
       ? { x: ov[name][0], y: ov[name][1], moved: true }
-      : { x: evalExpr(ex, scope, `${slot.piece}.points.${name}.x`), y: evalExpr(ey, scope, `${slot.piece}.points.${name}.y`) };
+      : { x: evalExpr(ex, scope, `${where}.points.${name}.x`), y: evalExpr(ey, scope, `${where}.points.${name}.y`) };
   }
   const labels = (piece.labels || []).map((l, i) => ({
     text: l.text,
-    value: l.value != null ? evalExpr(l.value, scope, `${slot.piece}.labels[${i}]`) : null,
-    x: evalExpr(l.x, scope, `${slot.piece}.labels[${i}].x`),
-    y: evalExpr(l.y, scope, `${slot.piece}.labels[${i}].y`),
-    anchor: l.anchor || 'middle'
+    value: l.value != null ? evalExpr(l.value, scope, `${where}.labels[${i}]`) : null,
+    x: evalExpr(l.x, scope, `${where}.labels[${i}].x`),
+    y: evalExpr(l.y, scope, `${where}.labels[${i}].y`),
+    anchor: l.anchor || 'middle',
+    always: !!l.always
   }));
   const slotDef = DATA.pattern.slots.find(s => s.id === slotId);
-  return { slotId, slotLabel: slotDef?.label || slotId, slot, piece, P, labels, m: slot.mirror ? -1 : 1 };
+  const comp = { slotId, slotLabel: slotDef?.label || slotId, slot, piece, P, labels, m: slot.mirror ? -1 : 1 };
+
+  /* Outline edges → sampled polylines, each with its own seam allowance. */
+  comp.edges = [];
+  let cur = null, origin = null;
+  for (const [i, e] of (piece.outline || []).entries()) {
+    const r = samplePath(e.d, comp, cur, origin);
+    if (!origin) origin = r.pts[0];
+    comp.edges.push({ name: e.edge || 'edge ' + i, pts: dedupe(r.pts), sa: evalExpr(e.sa ?? 0, scope, `${where}.outline[${i}].sa`) });
+    cur = r.end;
+  }
+  comp.outlineD = (piece.outline || []).map(e => e.d).join(' ');
+  comp.seam = comp.edges.length ? seamLine(comp.edges) : null;
+
+  /* Dimension lines: the number is the real distance between the two points. */
+  comp.dims = (piece.dims || []).map((d, i) => {
+    const a = P[d.from], b = P[d.to];
+    if (!a || !b) throw new Error(`${where}.dims[${i}]: unknown point "${!a ? d.from : d.to}"`);
+    const at = evalExpr(d.at, scope, `${where}.dims[${i}].at`);
+    const value = d.type === 'v' ? Math.abs(b.y - a.y) : d.type === 'h' ? Math.abs(b.x - a.x) : Math.hypot(b.x - a.x, b.y - a.y);
+    return { type: d.type, a, b, at, value, name: d.label || '' };
+  });
+  return comp;
+}
+
+/* ---------- Geometry helpers ---------- */
+const dedupe = pts => pts.filter((p, i) => i === 0 || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 1e-6);
+
+/* Turn "M A C c1 c2 B L D Z" into a list of [x, y] points (curves sampled). */
+function samplePath(spec, comp, start, origin) {
+  const toks = spec.trim().split(/\s+/);
+  const pt = name => {
+    const p = comp.P[name];
+    if (!p) throw new Error(`Unknown point "${name}" in outline of ${comp.slot.piece}`);
+    return [p.x, p.y];
+  };
+  const out = start ? [start] : [];
+  let cur = start, i = 0;
+  while (i < toks.length) {
+    const c = toks[i++];
+    if (c === 'M') { cur = pt(toks[i++]); out.push(cur); }
+    else if (c === 'L') { cur = pt(toks[i++]); out.push(cur); }
+    else if (c === 'Q') {
+      const c1 = pt(toks[i++]), e = pt(toks[i++]);
+      for (let k = 1; k <= 16; k++) {
+        const t = k / 16, u = 1 - t;
+        out.push([u * u * cur[0] + 2 * u * t * c1[0] + t * t * e[0], u * u * cur[1] + 2 * u * t * c1[1] + t * t * e[1]]);
+      }
+      cur = e;
+    } else if (c === 'C') {
+      const c1 = pt(toks[i++]), c2 = pt(toks[i++]), e = pt(toks[i++]);
+      for (let k = 1; k <= 24; k++) {
+        const t = k / 24, u = 1 - t;
+        out.push([
+          u * u * u * cur[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * e[0],
+          u * u * u * cur[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * e[1]
+        ]);
+      }
+      cur = e;
+    } else if (c === 'Z') {
+      const o = origin || out[0];
+      out.push(o); cur = o;
+    } else throw new Error(`Unexpected "${c}" in outline of ${comp.slot.piece}`);
+  }
+  return { pts: out, end: cur };
+}
+
+function segIntersect(p1, p2, p3, p4, asLines = false) {
+  const d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0]);
+  if (Math.abs(d) < 1e-9) return null;
+  const t = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d;
+  const u = ((p3[0] - p1[0]) * (p2[1] - p1[1]) - (p3[1] - p1[1]) * (p2[0] - p1[0])) / d;
+  if (!asLines && (t < 0 || t > 1 || u < 0 || u > 1)) return null;
+  return { p: [p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])], t, u };
+}
+
+/* Offset every edge outwards by its own allowance and join the corners. */
+function seamLine(edges) {
+  const all = edges.flatMap(e => e.pts);
+  let area = 0;
+  for (let i = 0; i < all.length; i++) {
+    const a = all[i], b = all[(i + 1) % all.length];
+    area += a[0] * b[1] - b[0] * a[1];
+  }
+  const s = area > 0 ? 1 : -1;            // which side is "outside"
+  const nrm = (a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    return s > 0 ? [dy / L, -dx / L] : [-dy / L, dx / L];
+  };
+  const off = edges.map(e => {
+    const p = e.pts, d = e.sa;
+    if (p.length < 2 || !d) return p.map(q => q.slice());
+    return p.map((q, i) => {
+      const n1 = i > 0 ? nrm(p[i - 1], q) : null;
+      const n2 = i < p.length - 1 ? nrm(q, p[i + 1]) : null;
+      let n = n1 && n2 ? [n1[0] + n2[0], n1[1] + n2[1]] : (n1 || n2);
+      const L = Math.hypot(n[0], n[1]);
+      n = L < 1e-6 ? (n1 || n2) : [n[0] / L, n[1] / L];
+      const ref = n1 || n2;
+      const k = d / Math.max(0.4, n[0] * ref[0] + n[1] * ref[1]);   // keep the distance at bends
+      return [q[0] + n[0] * k, q[1] + n[1] * k];
+    });
+  });
+  const N = off.length;
+  for (let i = 0; i < N; i++) {
+    const A = off[i], B = off[(i + 1) % N];
+    if (A.length < 2 || B.length < 2) continue;
+    let joined = false;
+    /* Inside corner: the two offset lines cross; cut both at the crossing. */
+    for (let a = A.length - 2; a >= Math.max(0, A.length - 20) && !joined; a--) {
+      for (let b = 0; b < Math.min(B.length - 1, 20); b++) {
+        const X = segIntersect(A[a], A[a + 1], B[b], B[b + 1]);
+        if (X) {
+          A.splice(a + 1, A.length - a - 1, X.p);
+          B.splice(0, b + 1, X.p);
+          joined = true;
+          break;
+        }
+      }
+    }
+    /* Outside corner: extend both lines until they meet (if not too far). */
+    if (!joined) {
+      const X = segIntersect(A[A.length - 2], A[A.length - 1], B[0], B[1], true);
+      const corner = edges[i].pts[edges[i].pts.length - 1];
+      const lim = 3 * Math.max(edges[i].sa, edges[(i + 1) % N].sa, 0.3);
+      if (X && Math.hypot(X.p[0] - corner[0], X.p[1] - corner[1]) < lim) {
+        A[A.length - 1] = X.p;
+        B[0] = X.p;
+      }
+    }
+  }
+  return dedupe(off.flat());
 }
 
 /* Build an SVG path "d" from a spec such as "M CFN C nc1 nc2 NSP L SP Z". */
@@ -458,26 +670,72 @@ function mirroredAnchor(anchor, m) {
 }
 
 /* Returns { inner, box, fs }: the drawing markup in inches plus its bounds. */
-function pieceMarkup(comp, { handles = true } = {}) {
-  const pts = Object.values(comp.P).map(p => [p.x * comp.m, p.y]);
+function pieceMarkup(comp, { handles = true, show = pstate.show } = {}) {
+  const m = comp.m;
+  const pts = Object.values(comp.P).map(p => [p.x * m, p.y]);
   let minX = Math.min(...pts.map(p => p[0])), maxX = Math.max(...pts.map(p => p[0]));
   let minY = Math.min(...pts.map(p => p[1])), maxY = Math.max(...pts.map(p => p[1]));
   const fs = Math.min(0.6, Math.max(0.26, Math.max(maxY - minY, (maxX - minX) * 1.4) / 62));
+  const grow = (x, y) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); };
 
-  const labels = comp.labels.map(l => {
-    const x = l.x * comp.m, anchor = mirroredAnchor(l.anchor, comp.m), txt = labelText(l);
+  /* Formula labels (optional) and plain text labels marked "always". */
+  const labels = comp.labels.filter(l => show.formulas || l.always).map(l => {
+    const x = l.x * m, anchor = mirroredAnchor(l.anchor, m), txt = labelText(l);
     const w = txt.length * fs * 0.52;
     const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
-    minX = Math.min(minX, x0); maxX = Math.max(maxX, x0 + w);
-    minY = Math.min(minY, l.y - fs); maxY = Math.max(maxY, l.y + fs * 0.3);
+    grow(x0, l.y - fs); grow(x0 + w, l.y + fs * 0.3);
     return `<text class="d-label" x="${n3(x)}" y="${n3(l.y)}" font-size="${n3(fs)}" text-anchor="${anchor}">${esc(txt)}</text>`;
   }).join('');
 
+  /* Guides and darts, then the outline (stitch line), then the seam line (cut line). */
   const paths = comp.piece.paths.map(p => `<path class="d-${p.style}" d="${buildPath(p.d, comp)}"/>`).join('');
+  const outline = comp.outlineD ? `<path class="d-outline" d="${buildPath(comp.outlineD, comp)}"/>` : '';
+  let seam = '';
+  if (show.seam && comp.seam) {
+    comp.seam.forEach(([x, y]) => grow(x * m, y));
+    seam = `<path class="d-seam" fill="none" stroke="#d0342c" stroke-width="1.6" stroke-dasharray="0.5 4.5" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M${comp.seam.map(([x, y]) => `${n3(x * m)} ${n3(y)}`).join(' L')} Z"/>`;
+  }
 
-  const outlinePts = pts;
-  const cx = (Math.min(...outlinePts.map(p => p[0])) + Math.max(...outlinePts.map(p => p[0]))) / 2;
-  const cyTop = Math.min(...outlinePts.map(p => p[1])), cyBot = Math.max(...outlinePts.map(p => p[1]));
+  /* Dimension lines with the measured distance only. */
+  const dfs = fs * 0.92, tick = fs * 0.35;
+  const dims = !show.dims ? '' : comp.dims.filter(d => d.value > 0.05).map(d => {
+    const txt = (d.name ? d.name + ' ' : '') + fmtNum(d.value);
+    const tw = txt.length * dfs * 0.55;
+    let s = '';
+    if (d.type === 'h') {
+      const x1 = d.a.x * m, x2 = d.b.x * m, y = d.at;
+      [[x1, d.a.y], [x2, d.b.y]].forEach(([x, py]) => {
+        if (Math.abs(py - y) > 0.05) s += `<line class="d-ext" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(x)}" y1="${n3(py)}" x2="${n3(x)}" y2="${n3(y + Math.sign(y - py) * tick)}"/>`;
+        s += `<line class="d-dim" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(x - tick)}" y1="${n3(y + tick)}" x2="${n3(x + tick)}" y2="${n3(y - tick)}"/>`;
+      });
+      s += `<line class="d-dim" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(x1)}" y1="${n3(y)}" x2="${n3(x2)}" y2="${n3(y)}"/>`;
+      const cx = (x1 + x2) / 2;
+      s += `<text class="d-dimtext" fill="#2d5f6b" stroke="#fbfdfd" paint-order="stroke" text-anchor="middle" x="${n3(cx)}" y="${n3(y - dfs * 0.35)}" font-size="${n3(dfs)}" stroke-width="${n3(dfs * 0.3)}">${esc(txt)}</text>`;
+      grow(Math.min(x1, x2, cx - tw / 2), y - dfs * 1.4); grow(Math.max(x1, x2, cx + tw / 2), y + tick);
+    } else if (d.type === 'v') {
+      const x = d.at * m, y1 = d.a.y, y2 = d.b.y;
+      [[d.a.x * m, y1], [d.b.x * m, y2]].forEach(([px, y]) => {
+        if (Math.abs(px - x) > 0.05) s += `<line class="d-ext" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(px)}" y1="${n3(y)}" x2="${n3(x + Math.sign(x - px) * tick)}" y2="${n3(y)}"/>`;
+        s += `<line class="d-dim" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(x - tick)}" y1="${n3(y + tick)}" x2="${n3(x + tick)}" y2="${n3(y - tick)}"/>`;
+      });
+      s += `<line class="d-dim" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(x)}" y1="${n3(y1)}" x2="${n3(x)}" y2="${n3(y2)}"/>`;
+      const cy = (y1 + y2) / 2, tx = x - dfs * 0.35;
+      s += `<text class="d-dimtext" fill="#2d5f6b" stroke="#fbfdfd" paint-order="stroke" text-anchor="middle" x="${n3(tx)}" y="${n3(cy)}" font-size="${n3(dfs)}" stroke-width="${n3(dfs * 0.3)}" transform="rotate(-90 ${n3(tx)} ${n3(cy)})">${esc(txt)}</text>`;
+      grow(x - dfs * 1.4, Math.min(y1, y2, cy - tw / 2)); grow(x + tick, Math.max(y1, y2, cy + tw / 2));
+    } else {
+      const ax = d.a.x * m, bx = d.b.x * m;
+      s += `<line class="d-dim" stroke="#6d9eaa" vector-effect="non-scaling-stroke" x1="${n3(ax)}" y1="${n3(d.a.y)}" x2="${n3(bx)}" y2="${n3(d.b.y)}"/>`;
+      s += `<text class="d-dimtext" fill="#2d5f6b" stroke="#fbfdfd" paint-order="stroke" text-anchor="middle" x="${n3((ax + bx) / 2)}" y="${n3((d.a.y + d.b.y) / 2 - dfs * 0.35)}" font-size="${n3(dfs)}" stroke-width="${n3(dfs * 0.3)}">${esc(txt)}</text>`;
+    }
+    return s;
+  }).join('');
+
+  /* Small hollow circles: division marks such as the ⅓ point on the armhole guide. */
+  const marks = (comp.piece.marks || []).filter(k => comp.P[k]).map(k =>
+    `<circle class="d-mark" fill="#fff" stroke="#6d9eaa" vector-effect="non-scaling-stroke" cx="${n3(comp.P[k].x * m)}" cy="${n3(comp.P[k].y)}" r="${n3(fs * 0.28)}"/>`).join('');
+
+  const cx = (Math.min(...pts.map(p => p[0])) + Math.max(...pts.map(p => p[0]))) / 2;
+  const cyTop = Math.min(...pts.map(p => p[1])), cyBot = Math.max(...pts.map(p => p[1]));
   const cy = cyTop + (cyBot - cyTop) * 0.62;
   const title = `<text class="d-title" x="${n3(cx)}" y="${n3(cy)}" font-size="${n3(fs * 2)}">${esc(comp.slotLabel.toUpperCase())}</text>` +
     (comp.slot.cut ? `<text class="d-title d-cut" x="${n3(cx)}" y="${n3(cy + fs * 1.6)}" font-size="${n3(fs * 1.1)}">${esc(comp.slot.cut)}</text>` : '');
@@ -485,13 +743,13 @@ function pieceMarkup(comp, { handles = true } = {}) {
   const handleMarkup = handles
     ? (comp.piece.handles || []).filter(h => comp.P[h]).map(h => {
         const p = comp.P[h];
-        return `<circle class="d-handle${p.moved ? ' moved' : ''}" data-point="${h}" cx="${n3(p.x * comp.m)}" cy="${n3(p.y)}" r="${n3(fs * 0.38)}"><title>${h}</title></circle>`;
+        return `<circle class="d-handle${p.moved ? ' moved' : ''}" data-point="${h}" cx="${n3(p.x * m)}" cy="${n3(p.y)}" r="${n3(fs * 0.38)}"><title>${h}</title></circle>`;
       }).join('')
     : '';
 
-  const pad = 0.6;
+  const pad = 0.5;
   return {
-    inner: title + paths + labels + handleMarkup,
+    inner: title + paths + seam + outline + marks + dims + labels + handleMarkup,
     box: { x: minX - pad, y: minY - pad, w: maxX - minX + pad * 2, h: maxY - minY + pad * 2 },
     fs
   };
@@ -516,14 +774,47 @@ function gridMarkup(box) {
     `<path class="d-grid" d="${minor}"/><path class="d-grid major" d="${maj}"/>`;
 }
 
+/* Zoom per piece window: "projectId:slotId" -> { k, cx, cy } */
+const zoomState = {};
+let pan = null;
+
+function setZoom(svg, k, anchor) {
+  const fit = svg._fit, vb = svg._box;
+  if (!fit || !vb) return;
+  k = Math.min(16, Math.max(1, k));
+  const key = pstate.projectId + ':' + svg.dataset.slot;
+  if (k === 1) { delete zoomState[key]; drawSlot(svg); return; }
+  const w = fit.w / k, h = fit.h / k;
+  const a = anchor || { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
+  /* keep the anchor point under the cursor while zooming */
+  const nx = a.x - (a.x - vb.x) * (w / vb.w), ny = a.y - (a.y - vb.y) * (h / vb.h);
+  zoomState[key] = { k, cx: nx + w / 2, cy: ny + h / 2 };
+  drawSlot(svg);
+}
+function svgPoint(svg, e) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
 /* Draw one slot into its <svg>. A fixed viewBox is kept while dragging. */
 function drawSlot(svg) {
   const slotId = svg.dataset.slot;
   try {
     const comp = computeSlot(slotId);
     const { inner, box } = pieceMarkup(comp);
-    const vb = svg._fixedBox || box;
+    svg._fit = box;
+    /* Zoom: k = how much bigger than "fit", centred on (cx, cy) in inches. */
+    const z = zoomState[pstate.projectId + ':' + slotId];
+    let vb = box;
+    if (z && z.k !== 1) {
+      const w = box.w / z.k, h = box.h / z.k;
+      vb = { x: z.cx - w / 2, y: z.cy - h / 2, w, h };
+    }
+    vb = svg._fixedBox || vb;
     svg._box = vb;
+    const zl = svg.closest('.piece-card')?.querySelector('.zoom-level');
+    if (zl) zl.textContent = Math.round((z?.k || 1) * 100) + '%';
     svg.setAttribute('viewBox', `${n3(vb.x)} ${n3(vb.y)} ${n3(vb.w)} ${n3(vb.h)}`);
     svg.dataset.mirror = comp.m < 0 ? '1' : '0';
     svg.innerHTML = gridMarkup(vb) + inner;
@@ -536,7 +827,25 @@ function drawSlot(svg) {
 }
 
 /* ---------- Pattern page UI ---------- */
+/* Older index.html files lack the seam-allowance fields and the show/hide
+   boxes; add them here so the pattern page never breaks because of that. */
+function ensurePatternUI() {
+  if (!$('#seamGrid') && $('#optionGrid')) {
+    $('#optionGrid').insertAdjacentHTML('afterend',
+      '<div class="panel-subhead">Seam allowance</div><div class="measure-grid full" id="seamGrid"></div>');
+  }
+  if (!$('.draft-toggles') && $('#pieceTabs')) {
+    $('#pieceTabs').insertAdjacentHTML('afterend', `
+      <div class="draft-toggles">
+        <label><input type="checkbox" data-show="dims" checked> Dimensions</label>
+        <label><input type="checkbox" data-show="seam" checked> Seam allowance</label>
+        <label><input type="checkbox" data-show="formulas"> Formulas</label>
+      </div>`);
+  }
+}
+
 function initPattern() {
+  ensurePatternUI();
   const PD = DATA.pattern;
   const saved = store.get('wdas-pattern', {});
   const defaults = mDefaults = Object.fromEntries(PD.measurements.map(m => [m.id, m.default]));
@@ -545,7 +854,15 @@ function initPattern() {
   pstate.clientId = clients[saved.clientId] ? saved.clientId : null;
   pstate.opts = saved.opts || {};
   pstate.overrides = saved.overrides || {};
+  pstate.sa = saved.sa || {};
+  pstate.show = { dims: true, seam: true, formulas: false, ...(saved.show || {}) };
   pstate.unit = saved.unit === 'cm' ? 'cm' : 'in';
+
+  /* Show / hide: dimension lines, seam allowance, formula labels. */
+  $$('[data-show]').forEach(cb => {
+    cb.checked = !!pstate.show[cb.dataset.show];
+    cb.onchange = () => { pstate.show[cb.dataset.show] = cb.checked; savePattern(); renderPattern(); };
+  });
   pstate.projectId = PD.projects[saved.projectId] ? saved.projectId : Object.keys(PD.projects)[0];
 
   renderProjectTabs();
@@ -584,6 +901,7 @@ function initPattern() {
     const v = parseFloat(inp.value);
     if (!Number.isFinite(v)) return;
     if (inp.dataset.kind === 'm') { pstate.m[inp.dataset.key] = fromUnit(v); markClientDirty(true); }
+    else if (inp.dataset.kind === 's') pstate.sa[inp.dataset.key] = fromUnit(v);
     else (pstate.opts[pstate.projectId] ||= {})[inp.dataset.key] = fromUnit(v);
     savePattern();
     renderPattern();
@@ -592,6 +910,7 @@ function initPattern() {
   $('#resetMeasurements').onclick = () => {
     /* With a client selected, go back to that client's last saved values. */
     pstate.m = pstate.clientId ? { ...defaults, ...clients[pstate.clientId].m } : { ...defaults };
+    pstate.sa = {};
     markClientDirty(false);
     delete pstate.opts[pstate.projectId];
     savePattern();
@@ -609,6 +928,7 @@ function initPattern() {
     const copy = JSON.parse(JSON.stringify(DATA));
     if (!pstate.clientId) copy.pattern.measurements.forEach(m => (m.default = +(+pstate.m[m.id]).toFixed(3)));
     copy.pattern.clients = Object.values(clients);
+    (copy.pattern.seamAllowances || []).forEach(s => (s.default = +(+saValue(s.id)).toFixed(3)));
     for (const [pid, p] of Object.entries(copy.pattern.projects)) {
       for (const k of Object.keys(p.options || {})) p.options[k].value = +(+optionValue(pid, k)).toFixed(3);
     }
@@ -635,15 +955,57 @@ function initPattern() {
   };
 
   /* Dragging points: delegated on the grid, tracked on window. */
+  /* Zoom: Ctrl/⌘ + wheel or trackpad pinch, and the − / + / fit buttons. */
+  $('#pieceGrid').addEventListener('wheel', e => {
+    const svg = e.target.closest('svg[data-slot]');
+    if (!svg || !(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    const z = zoomState[pstate.projectId + ':' + svg.dataset.slot];
+    setZoom(svg, (z?.k || 1) * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01), svgPoint(svg, e));
+  }, { passive: false });
+  $('#pieceGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-zoom]');
+    if (!b) return;
+    const svg = b.closest('.piece-card').querySelector('svg[data-slot]');
+    if (!svg) return;
+    const z = zoomState[pstate.projectId + ':' + svg.dataset.slot];
+    const k = z?.k || 1;
+    const step = 0.05;                                   // each click = 5%
+    const next = Math.round((b.dataset.zoom === 'in' ? k + step : k - step) * 100) / 100;
+    setZoom(svg, b.dataset.zoom === 'fit' ? 1 : next);
+  });
+  $('#pieceGrid').addEventListener('dblclick', e => {
+    const svg = e.target.closest('svg[data-slot]');
+    if (svg && !e.target.closest('.d-handle')) setZoom(svg, 1);
+  });
+
   $('#pieceGrid').addEventListener('pointerdown', e => {
     const h = e.target.closest('.d-handle');
-    if (!h) return;
+    if (!h) {
+      /* Drag on an empty spot of a zoomed piece = move the view. */
+      const svg = e.target.closest('svg[data-slot]');
+      const z = svg && zoomState[pstate.projectId + ':' + svg.dataset.slot];
+      if (svg && z && e.button === 0) {
+        pan = { svg, z, x: e.clientX, y: e.clientY, cx: z.cx, cy: z.cy };
+        svg.classList.add('panning');
+        e.preventDefault();
+      }
+      return;
+    }
     const svg = h.ownerSVGElement;
     svg._fixedBox = svg._box;
     drag = { svg, slot: svg.dataset.slot, point: h.dataset.point, mirror: svg.dataset.mirror === '1' };
     e.preventDefault();
   });
   window.addEventListener('pointermove', e => {
+    if (pan) {
+      const vb = pan.svg._box;
+      const scale = Math.min(pan.svg.clientWidth / vb.w, pan.svg.clientHeight / vb.h);
+      pan.z.cx = pan.cx - (e.clientX - pan.x) / scale;
+      pan.z.cy = pan.cy - (e.clientY - pan.y) / scale;
+      drawSlot(pan.svg);
+      return;
+    }
     if (!drag) return;
     const pt = drag.svg.createSVGPoint();
     pt.x = e.clientX; pt.y = e.clientY;
@@ -654,6 +1016,7 @@ function initPattern() {
     drawSlot(drag.svg);
   });
   window.addEventListener('pointerup', () => {
+    if (pan) { pan.svg.classList.remove('panning'); pan = null; return; }
     if (!drag) return;
     drag.svg._fixedBox = null;
     drag = null;
@@ -779,6 +1142,7 @@ function renderInputs() {
   $('#optionsFor').textContent = p.name;
   $('#optionGrid').innerHTML = Object.entries(p.options || {}).map(([k, o]) =>
     field('o', k, o.label, optionValue(pstate.projectId, k))).join('') || '<div class="small-note">No options for this project.</div>';
+  if ($('#seamGrid')) $('#seamGrid').innerHTML = (DATA.pattern.seamAllowances || []).map(sa => field('s', sa.id, sa.label, saValue(sa.id))).join('');
 }
 
 function visibleSlots() {
@@ -807,10 +1171,16 @@ function renderPattern() {
     const pieceName = DATA.pattern.pieces[slot.piece]?.name || slot.piece;
     return `<article class="piece-card">
       <header>
-        <div><h4>${esc(def.label)}</h4><small>${esc(pieceName)}${slot.mirror ? ' · mirrored' : ''} · ${esc(slot.cut || '')}</small></div>
-        <button class="mini-btn" data-export="${id}">SVG</button>
+        <div><h4>${esc(def.label)}</h4><small>${esc(pieceName)} · ${esc(slot.cut || '')}</small></div>
       </header>
       <svg data-slot="${id}" preserveAspectRatio="xMidYMid meet" aria-label="${esc(def.label)} pattern piece"></svg>
+      <footer class="piece-tools">
+        <button class="mini-btn" data-zoom="out" title="Zoom out 5%">−</button>
+        <span class="zoom-level">100%</span>
+        <button class="mini-btn" data-zoom="in" title="Zoom in 5%">＋</button>
+        <button class="mini-btn" data-zoom="fit" title="Fit to window">⤢</button>
+        <button class="mini-btn export" data-export="${id}">SVG</button>
+      </footer>
     </article>`;
   }).join('');
 
@@ -852,6 +1222,10 @@ function exportDraft(slotIds) {
   const w = x - 1;
   const css = `.d-outline{fill:none;stroke:#2d373b;stroke-width:.03}.d-guide{fill:none;stroke:#8a9a9d;stroke-width:.015;stroke-dasharray:.15 .12}
 .d-dart{fill:none;stroke:#c0565f;stroke-width:.025}.d-label{fill:#45707a;font-family:Arial,sans-serif}
+.d-seam{fill:none;stroke:#d0342c;stroke-width:.025;stroke-dasharray:.01 .09;stroke-linecap:round;vector-effect:none}
+.d-dim,.d-ext{stroke:#6d9eaa;stroke-width:.012}.d-ext{stroke-opacity:.6}
+.d-dimtext{fill:#2d5f6b;font-family:Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff}
+.d-mark{fill:#fff;stroke:#6d9eaa;stroke-width:.015}
 .d-title{fill:#2d373b;opacity:.25;font-family:Georgia,serif;text-anchor:middle}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${n3(w)}in" height="${n3(h)}in" viewBox="0 0 ${n3(w)} ${n3(h)}"><style>${css}</style>${body}</svg>`;
   const who = pstate.clientId ? clients[pstate.clientId].name.trim().replace(/[^\p{L}\p{N}]+/gu, '-') + '-' : '';
