@@ -64,7 +64,7 @@ async function init() {
 function initNav() {
   /* Section bar: [small index, page title] for each page. */
   const labels = {
-    home: ['Prologue', 'Dreams Begin Here'],
+    home: ['Prologue', 'Your Dreams Begin Here'],
     pattern: ['Chapter 01 · Pattern Making', 'Shape the Blueprint'],
     design: ['Chapter 02 · Fashion Design', 'See Yourself in the Dream'],
     portfolio: ['Chapter 03 · Portfolio', 'The Dream Lives On']
@@ -1641,10 +1641,14 @@ function initPattern() {
   $('#projectTabs').addEventListener('click', e => {
     const b = e.target.closest('[data-project]');
     if (!b) return;
+    const same = b.dataset.project === pstate.projectId;
+    const scroll = $('#projectTabs').scrollLeft;
     pstate.projectId = b.dataset.project;
     pstate.filter = 'all';
     savePattern();
     renderProjectTabs(); renderInputs(); renderPattern();
+    $('#projectTabs').scrollLeft = scroll;
+    princessFx($(`.project-card[data-project="${pstate.projectId}"]`), same);
   });
 
   $('#pieceTabs').addEventListener('click', e => {
@@ -1902,6 +1906,31 @@ function initClients() {
     selectClient(null);
     clientNote(`Deleted ${c.name}.`);
   };
+}
+
+/* "Princess transformation" when a project is chosen: a soft glow at her feet,
+   white / pale gold sparkles, rising fairy dust and a little twirl. */
+function princessFx(card) {
+  if (!card || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  card.querySelector('.fx-layer')?.remove();
+  const fx = document.createElement('span');
+  fx.className = 'fx-layer';
+  const colors = ['#ffffff', '#fff6dc', '#ffffff', '#fbeec4'];   // white and pale gold
+  let html = '<span class="fx-glow"></span>';
+  for (let i = 0; i < 22; i++) {
+    const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 70;
+    const size = 6 + Math.random() * 10, delay = Math.random() * 0.35;
+    html += `<span class="fx-spark" style="--dx:${(Math.cos(ang) * dist).toFixed(1)}px;--dy:${(Math.sin(ang) * dist - 20).toFixed(1)}px;` +
+      `--s:${size.toFixed(1)}px;--d:${delay.toFixed(2)}s;--c:${colors[i % colors.length]};--r:${Math.round(Math.random() * 180)}deg"></span>`;
+  }
+  for (let i = 0; i < 10; i++) {   // little stars drifting upward like fairy dust
+    html += `<span class="fx-dust" style="--x:${(10 + Math.random() * 80).toFixed(1)}%;--d:${(0.2 + Math.random() * 0.6).toFixed(2)}s;--h:${(60 + Math.random() * 90).toFixed(0)}px"></span>`;
+  }
+  fx.innerHTML = html;
+  card.querySelector('.project-thumb').appendChild(fx);
+  card.classList.remove('is-transforming'); void card.offsetWidth;
+  card.classList.add('is-transforming');
+  setTimeout(() => { fx.remove(); card.classList.remove('is-transforming'); }, 1700);
 }
 
 function renderProjectTabs() {

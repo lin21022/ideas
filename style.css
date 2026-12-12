@@ -2504,3 +2504,62 @@ img.lace-corner {
 .opt-fields { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px }
 .opt-fields .measure label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .opt-fields .measure-range { grid-column:span 2 }
+
+/* ===== Project cards: no font change when chosen; princess transformation effect ===== */
+.project-card.active .project-name { color:var(--ink); font-style:normal }
+.project-thumb { position:relative }
+.project-thumb img { transition:transform .5s ease, filter .5s ease }
+.project-card.is-transforming .project-thumb img { animation:fxTwirl 1.3s cubic-bezier(.3,.7,.3,1) }
+@keyframes fxTwirl {
+  0% { transform:scale(1) }
+  30% { transform:scale(.95) }
+  60% { transform:scale(1.04) }
+  100% { transform:scale(1) }
+}
+}
+.fx-layer { position:absolute; inset:0; pointer-events:none; overflow:visible; z-index:2 }
+.fx-glow {
+  position:absolute; left:50%; top:55%; width:160px; height:160px; margin:-80px 0 0 -80px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,.75) 35%, rgba(255,255,255,0) 70%);
+  animation:fxGlow 1.3s ease-out forwards
+}
+@keyframes fxGlow { 0% { transform:scale(.2); opacity:0 } 30% { opacity:1 } 100% { transform:scale(1.7); opacity:0 } }
+.fx-ring {
+  position:absolute; left:50%; top:55%; width:60px; height:60px; margin:-30px 0 0 -30px; border-radius:50%;
+  border:2px solid rgba(255,230,170,.9); box-shadow:0 0 14px rgba(255,236,190,.9);
+  animation:fxRing 1s .1s ease-out forwards; opacity:0
+}
+@keyframes fxRing { 0% { transform:scale(.3); opacity:.9 } 100% { transform:scale(3.4); opacity:0 } }
+.fx-spark {
+  position:absolute; left:50%; top:55%; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  background:var(--c); filter:drop-shadow(0 0 4px rgba(255,236,180,.95));
+  clip-path:polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  opacity:0; animation:fxSpark 1.2s var(--d) cubic-bezier(.2,.8,.3,1) forwards
+}
+@keyframes fxSpark {
+  0% { transform:translate(0,0) scale(.2) rotate(0); opacity:0 }
+  20% { opacity:1 }
+  100% { transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r)); opacity:0 }
+}
+.fx-dust {
+  position:absolute; left:var(--x); bottom:12%; width:5px; height:5px; border-radius:50%;
+  background:#fff; box-shadow:0 0 6px 2px rgba(255,238,190,.9);
+  opacity:0; animation:fxDust 1.4s var(--d) ease-out forwards
+}
+@keyframes fxDust { 0% { transform:translateY(0); opacity:0 } 25% { opacity:1 } 100% { transform:translateY(calc(var(--h) * -1)); opacity:0 } }
+.project-card.is-transforming { box-shadow:0 0 0 1px var(--blue-deep), 0 0 28px rgba(255,232,180,.75), 0 10px 24px rgba(71,112,138,.14) }
+@media (prefers-reduced-motion: reduce) { .project-card.is-transforming .project-thumb img { animation:none } }
+
+/* Princess effect: glow at the feet, pale gold ring, white / pale gold sparkles */
+.fx-glow {
+  top:auto; bottom:4%; width:150px; height:70px; margin:0 0 0 -75px; border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.95) 0%, rgba(255,245,220,.6) 40%, rgba(255,245,220,0) 72%);
+  animation:fxGlowFeet 1.4s ease-out forwards
+}
+@keyframes fxGlowFeet { 0% { transform:scale(.3); opacity:0 } 30% { opacity:1 } 100% { transform:scale(1.9,1.5); opacity:0 } }
+.fx-ring { border:2px solid rgba(250,234,196,.9); box-shadow:0 0 12px rgba(255,244,218,.9) }
+.fx-spark { filter:drop-shadow(0 0 4px rgba(255,244,214,.95)) }
+.fx-dust { background:#fff; box-shadow:0 0 6px 2px rgba(255,240,205,.9) }
+.project-card.is-transforming { box-shadow:0 0 0 1px var(--blue-deep), 0 0 28px rgba(250,232,190,.8), 0 10px 24px rgba(71,112,138,.14) }
+
+.fx-ring { display:none }
