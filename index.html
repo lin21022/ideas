@@ -58,7 +58,7 @@
                   <div class="eyebrow">Where Dreams Are Sewn · Digital Couture Atelier</div>
                   <h1>Dreams Begin <em>Here</em></h1>
                   <div class="cover-rule">
-                    <span></span><i></i><span class="script"> Little Details, Lasting Memories </span><i></i><span></span>
+                    <span>20</span><i></i><span class="script">measured, drafted &amp; sewn with love</span><i></i><span>26</span>
                   </div>
                 </div>
                 <p class="cover-side right">Measured<br>with care,<br>made to last</p>
@@ -205,11 +205,7 @@
           <!-- Project choice -->
           <div class="project-bar">
             <div class="panel-kicker">Project</div>
-            <div class="chips project-tabs" id="projectTabs"></div>
-            <div class="project-info">
-              <h2 id="patternProjectName"></h2>
-              <p id="patternProjectDesc"></p>
-            </div>
+            <div class="project-cards" id="projectTabs"></div>
           </div>
 
           <!-- Row 1: client (left) → her measurements (right) -->
@@ -243,7 +239,7 @@
               <div class="block-head">
                 <div>
                   <div class="panel-kicker">02 · Body measurements</div>
-                  <h3>Body Measurements</h3>
+                  <h3>Measurements</h3>
                 </div>
                 <div class="block-tools">
                   <div class="unit-switch">
@@ -257,16 +253,25 @@
               <div class="small-note">Body measurements belong to the selected client. Save the client to keep them.</div>
               <div class="measure-sub">
                 <div>
-                  <div class="panel-subhead">Garment options · <span id="optionsFor"></span></div>
-                  <div class="measure-grid wide" id="optionGrid"></div>
-                </div>
-                <div>
                   <div class="panel-subhead">Seam allowance</div>
                   <div class="measure-grid wide" id="seamGrid"></div>
                 </div>
               </div>
             </section>
           </div>
+
+          <!-- Detail design: options in rows with diagrams, and the front view -->
+          <section class="block options-block" id="optionsBlock">
+            <div class="block-head">
+              <div>
+                <div class="panel-kicker">03 · Detail design</div>
+                <h3 id="optionsFor"></h3>
+              </div>
+            </div>
+            <div class="options-layout">
+              <div class="opt-rows" id="optionGrid"></div>
+            </div>
+          </section>
 
           <!-- Row 2: the draft (left) beside its calculated numbers (right) -->
           <div class="pm-main">
@@ -292,23 +297,35 @@
                 <span class="k-outline">Stitch line</span>
                 <span class="k-seam">Cut line</span>
                 <span class="k-guide">Guide</span>
+                <span class="k-grain">Grain line</span>
                 <span class="k-dart">Dart</span>
+                <span class="k-process">New line (draft)</span>
                 <span class="k-dim">Dimension</span>
                 <span class="k-drag">Drag a dot to adjust</span>
                 <span class="k-zoom">⌘ / Ctrl + scroll to zoom · drag to pan · double-click to fit</span>
               </div>
             </section>
 
+            <!-- Sleeve: its own block under the garment (hidden for bottoms / sleeveless) -->
+            <section class="block sleeve-block" id="sleeveBlock">
+              <div class="block-head">
+                <div>
+                  <div class="panel-kicker">Sleeve</div>
+                  <h3>Sleeve pattern</h3>
+                </div>
+              </div>
+              <div class="piece-grid" id="sleeveGrid"></div>
+            </section>
+
             <aside class="pm-side">
               <section class="block calc-block" id="calcBlock">
                 <div class="block-head">
                   <div>
-                    <div class="panel-kicker">03 · Calculations</div>
+                    <div class="panel-kicker">04 · Calculations</div>
                     <h3>Drafting numbers</h3>
                   </div>
                 </div>
-                <div class="calculation-note" id="derivedNote"></div>
-                <div class="calc-list" id="calcList"></div>
+                                <div class="calc-list" id="calcList"></div>
                 <label class="upload">
                   ＋ Import pattern template (.json)
                   <input type="file" id="patternUpload" accept=".json,application/json">

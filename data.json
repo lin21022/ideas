@@ -155,6 +155,18 @@
           { "id": "pencil", 
             "name": "直筒裙", 
             "files": "assets/design/skirt/pencil" 
+          },
+          {
+            "id": "paopao",
+            "name": "花苞裙",
+            "files": "assets/design/skirt/paopao",
+            "shaded": true
+          },
+          {
+            "id": "fish",
+            "name": "魚尾裙",
+            "files": "assets/design/skirt/fish",
+            "shaded": true
           }
         ]
       },
@@ -332,16 +344,6 @@
       "HL": "HT < 62.99 ? 7.75 : 8",
       "yBust": "BL/2 + 1/2"
     },
-    "derivedNotes": [
-      {
-        "label": "Hip length (height < 160 cm → 7¾ in, otherwise 8 in)",
-        "expr": "HL"
-      },
-      {
-        "label": "Bust line = ½ + Back L/2",
-        "expr": "yBust"
-      }
-    ],
     "slots": [
       {
         "id": "front",
@@ -361,155 +363,681 @@
       }
     ],
     "projects": {
-      "qipao": {
-        "name": "Qipao dress",
-        "description": "Close-fitting bodice with bust and waist darts, a slightly tapered side seam and a short sleeve.",
+      "onepiece": {
+        "name": "One-piece dress",
+        "builder": "dress",
+        "style": "dart",
         "options": {
           "length": {
-            "label": "Length below waist",
-            "value": 24
+            "label": "Length",
+            "value": 24,
+            "group": "Skirt",
+            "tip": "Below the waist"
           },
-          "hemOffset": {
-            "label": "Hem taper (−) / flare (+)",
-            "value": -0.75
+          "silhouette": {
+            "label": "Silhouette",
+            "type": "choice",
+            "value": "hline",
+            "choices": [
+              {
+                "value": "pencil",
+                "label": "Pencil (tapered)",
+                "flare": -2
+              },
+              {
+                "value": "hline",
+                "label": "H-line (straight)",
+                "flare": 0
+              },
+              {
+                "value": "aline",
+                "label": "A-line",
+                "flare": 8
+              }
+            ],
+            "group": "Skirt"
+          },
+          "flareExtra": {
+            "label": "Hem width ±",
+            "value": 0,
+            "group": "Skirt",
+            "tip": "Extra hem width for half the garment (− tapers)"
+          },
+          "sleeve": {
+            "label": "Sleeve",
+            "type": "choice",
+            "value": "set",
+            "choices": [
+              {
+                "value": "set",
+                "label": "Set-in"
+              },
+              {
+                "value": "none",
+                "label": "Sleeveless"
+              }
+            ],
+            "group": "Sleeve"
           },
           "sleeveLength": {
             "label": "Sleeve length",
-            "value": 8
+            "value": 8,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
           },
           "sleeveHem": {
-            "label": "Sleeve hem width",
-            "value": 12.5
+            "label": "Sleeve hem",
+            "value": 12.5,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
           }
-        },
-        "slots": {
-          "front": {
-            "piece": "bodiceFront",
-            "cut": "Cut 1 on fold"
+        }
+      },
+      "armholePrincess": {
+        "name": "Armhole princess dress",
+        "builder": "dress",
+        "style": "armhole",
+        "options": {
+          "length": {
+            "label": "Length",
+            "value": 40,
+            "group": "Skirt",
+            "tip": "Below the waist"
           },
-          "backLeft": {
-            "piece": "bodiceBack",
-            "mirror": true,
-            "cut": "Cut 1"
+          "armholePoint": {
+            "label": "Armhole point",
+            "value": 0.4,
+            "unit": "ratio",
+            "min": 0.33,
+            "max": 0.5,
+            "step": 0.01,
+            "group": "Bodice",
+            "control": "range",
+            "hint": "⅓ – ½",
+            "from": "from the shoulder point"
           },
-          "backRight": {
-            "piece": "bodiceBack",
-            "cut": "Cut 1"
+          "silhouette": {
+            "label": "Silhouette",
+            "type": "choice",
+            "value": "aline",
+            "choices": [
+              {
+                "value": "pencil",
+                "label": "Pencil (tapered)",
+                "flare": -3
+              },
+              {
+                "value": "hline",
+                "label": "Straight",
+                "flare": 0
+              },
+              {
+                "value": "aline",
+                "label": "A-line",
+                "flare": 12
+              },
+              {
+                "value": "flared",
+                "label": "Flared",
+                "flare": 28
+              },
+              {
+                "value": "umbrella",
+                "label": "Umbrella",
+                "flare": 56
+              }
+            ],
+            "group": "Skirt"
+          },
+          "flareExtra": {
+            "label": "Hem width ±",
+            "value": 0,
+            "group": "Skirt",
+            "tip": "Extra hem width for half the garment (− tapers)"
           },
           "sleeve": {
-            "piece": "sleeve",
-            "cut": "Cut 2 (mirror)"
+            "label": "Sleeve",
+            "type": "choice",
+            "value": "set",
+            "choices": [
+              {
+                "value": "set",
+                "label": "Set-in"
+              },
+              {
+                "value": "none",
+                "label": "Sleeveless"
+              }
+            ],
+            "group": "Sleeve"
+          },
+          "sleeveLength": {
+            "label": "Sleeve length",
+            "value": 8,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
+          },
+          "sleeveHem": {
+            "label": "Sleeve hem",
+            "value": 12.5,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
+          }
+        }
+      },
+      "shoulderPrincess": {
+        "name": "Shoulder princess dress",
+        "builder": "dress",
+        "style": "shoulder",
+        "options": {
+          "length": {
+            "label": "Length",
+            "value": 42,
+            "group": "Skirt",
+            "tip": "Below the waist"
+          },
+          "shoulderPoint": {
+            "label": "Shoulder point",
+            "value": 0.5,
+            "unit": "ratio",
+            "min": 0.33,
+            "max": 0.67,
+            "step": 0.01,
+            "group": "Bodice",
+            "control": "range",
+            "hint": "⅓ – ⅔",
+            "from": "from the neck point"
+          },
+          "silhouette": {
+            "label": "Silhouette",
+            "type": "choice",
+            "value": "flared",
+            "choices": [
+              {
+                "value": "pencil",
+                "label": "Pencil (tapered)",
+                "flare": -3
+              },
+              {
+                "value": "hline",
+                "label": "Straight",
+                "flare": 0
+              },
+              {
+                "value": "aline",
+                "label": "A-line",
+                "flare": 12
+              },
+              {
+                "value": "flared",
+                "label": "Flared",
+                "flare": 28
+              },
+              {
+                "value": "umbrella",
+                "label": "Umbrella",
+                "flare": 56
+              }
+            ],
+            "group": "Skirt"
+          },
+          "flareExtra": {
+            "label": "Hem width ±",
+            "value": 0,
+            "group": "Skirt",
+            "tip": "Extra hem width for half the garment (− tapers)"
+          },
+          "sleeve": {
+            "label": "Sleeve",
+            "type": "choice",
+            "value": "set",
+            "choices": [
+              {
+                "value": "set",
+                "label": "Set-in"
+              },
+              {
+                "value": "none",
+                "label": "Sleeveless"
+              }
+            ],
+            "group": "Sleeve"
+          },
+          "sleeveLength": {
+            "label": "Sleeve length",
+            "value": 8,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
+          },
+          "sleeveHem": {
+            "label": "Sleeve hem",
+            "value": 12.5,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
+          }
+        }
+      },
+      "bodiceSkirt": {
+        "name": "Bodice & skirt dress",
+        "builder": "bodiceSkirt",
+        "options": {
+          "dart": {
+            "label": "Dart",
+            "type": "choice",
+            "value": "dart",
+            "choices": [
+              {
+                "value": "dart",
+                "label": "Side + waist dart"
+              },
+              {
+                "value": "armhole",
+                "label": "Armhole princess"
+              },
+              {
+                "value": "shoulder",
+                "label": "Shoulder princess"
+              }
+            ],
+            "group": "Bodice"
+          },
+          "armholePoint": {
+            "label": "Armhole point",
+            "value": 0.4,
+            "unit": "ratio",
+            "min": 0.33,
+            "max": 0.5,
+            "step": 0.01,
+            "showIf": {
+              "dart": "armhole"
+            },
+            "group": "Bodice",
+            "control": "range",
+            "hint": "⅓ – ½",
+            "from": "from the shoulder point"
+          },
+          "shoulderPoint": {
+            "label": "Shoulder point",
+            "value": 0.5,
+            "unit": "ratio",
+            "min": 0.33,
+            "max": 0.67,
+            "step": 0.01,
+            "showIf": {
+              "dart": "shoulder"
+            },
+            "group": "Bodice",
+            "control": "range",
+            "hint": "⅓ – ⅔",
+            "from": "from the neck point"
+          },
+          "bodiceLength": {
+            "label": "Bodice length",
+            "value": 0,
+            "group": "Join line",
+            "tip": "Below the waist (− above)"
+          },
+          "joinType": {
+            "label": "Join line",
+            "type": "choice",
+            "value": "straight",
+            "choices": [
+              {
+                "value": "straight",
+                "label": "Straight"
+              },
+              {
+                "value": "curve",
+                "label": "Curve"
+              }
+            ],
+            "group": "Join line"
+          },
+          "joinSlant": {
+            "label": "Centre slant ±",
+            "value": 0,
+            "showIf": {
+              "joinType": "straight"
+            },
+            "group": "Join line",
+            "tip": "+ dips to the centre / − rises"
+          },
+          "joinCurve": {
+            "label": "Centre curve ±",
+            "value": 0,
+            "showIf": {
+              "joinType": "curve"
+            },
+            "group": "Join line",
+            "tip": "+ curves down / − curves up"
+          },
+          "skirtAngle": {
+            "label": "Skirt angle",
+            "value": 270,
+            "unit": "deg",
+            "min": 10,
+            "max": 360,
+            "step": 5,
+            "group": "Skirt"
+          },
+          "sectorSpread": {
+            "label": "Widening",
+            "type": "choice",
+            "value": "off",
+            "group": "Skirt",
+            "choices": [
+              {
+                "value": "off",
+                "label": "Off"
+              },
+              {
+                "value": "on",
+                "label": "On"
+              }
+            ]
+          },
+          "sectorEase": {
+            "label": "Widening ease",
+            "value": 12,
+            "group": "Skirt",
+            "showIf": {
+              "sectorSpread": "on"
+            },
+            "tip": "Extra width across the whole skirt"
+          },
+          "skirtLength": {
+            "label": "Skirt length",
+            "value": 32,
+            "group": "Skirt"
+          },
+          "sleeve": {
+            "label": "Sleeve",
+            "type": "choice",
+            "value": "set",
+            "choices": [
+              {
+                "value": "set",
+                "label": "Set-in"
+              },
+              {
+                "value": "none",
+                "label": "Sleeveless"
+              }
+            ],
+            "group": "Sleeve"
+          },
+          "sleeveLength": {
+            "label": "Sleeve length",
+            "value": 8,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
+          },
+          "sleeveHem": {
+            "label": "Sleeve hem",
+            "value": 12.5,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
           }
         }
       },
       "top": {
-        "name": "Basic top",
-        "description": "Bodice block finished just below the hip, with a long sleeve.",
+        "name": "Top",
+        "builder": "top",
         "options": {
-          "length": {
-            "label": "Length below waist",
-            "value": 8.5
+          "dart": {
+            "label": "Dart",
+            "type": "choice",
+            "value": "dart",
+            "choices": [
+              {
+                "value": "dart",
+                "label": "Side + waist dart"
+              },
+              {
+                "value": "armhole",
+                "label": "Armhole princess"
+              },
+              {
+                "value": "shoulder",
+                "label": "Shoulder princess"
+              }
+            ],
+            "group": "Bodice"
           },
-          "hemOffset": {
-            "label": "Hem taper (−) / flare (+)",
-            "value": 0.5
+          "armholePoint": {
+            "label": "Armhole point",
+            "value": 0.4,
+            "unit": "ratio",
+            "min": 0.33,
+            "max": 0.5,
+            "step": 0.01,
+            "showIf": {
+              "dart": "armhole"
+            },
+            "group": "Bodice",
+            "control": "range",
+            "hint": "⅓ – ½",
+            "from": "from the shoulder point"
+          },
+          "shoulderPoint": {
+            "label": "Shoulder point",
+            "value": 0.5,
+            "unit": "ratio",
+            "min": 0.33,
+            "max": 0.67,
+            "step": 0.01,
+            "showIf": {
+              "dart": "shoulder"
+            },
+            "group": "Bodice",
+            "control": "range",
+            "hint": "⅓ – ⅔",
+            "from": "from the neck point"
+          },
+          "topLength": {
+            "label": "Length",
+            "value": 4,
+            "group": "Hem line",
+            "tip": "Below the waist (− above)"
+          },
+          "hemType": {
+            "label": "Hem line",
+            "type": "choice",
+            "value": "straight",
+            "choices": [
+              {
+                "value": "straight",
+                "label": "Straight"
+              },
+              {
+                "value": "curve",
+                "label": "Curve"
+              }
+            ],
+            "group": "Hem line"
+          },
+          "hemSlant": {
+            "label": "Centre slant ±",
+            "value": 0,
+            "showIf": {
+              "hemType": "straight"
+            },
+            "group": "Hem line",
+            "tip": "+ dips to the centre / − rises"
+          },
+          "hemCurve": {
+            "label": "Centre curve ±",
+            "value": 0,
+            "showIf": {
+              "hemType": "curve"
+            },
+            "group": "Hem line",
+            "tip": "+ curves down / − curves up"
+          },
+          "sleeve": {
+            "label": "Sleeve",
+            "type": "choice",
+            "value": "set",
+            "choices": [
+              {
+                "value": "set",
+                "label": "Set-in"
+              },
+              {
+                "value": "none",
+                "label": "Sleeveless"
+              }
+            ],
+            "group": "Sleeve"
           },
           "sleeveLength": {
             "label": "Sleeve length",
-            "value": 23
+            "value": 8,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
           },
           "sleeveHem": {
-            "label": "Sleeve hem width",
-            "value": 9
-          }
-        },
-        "slots": {
-          "front": {
-            "piece": "bodiceFront",
-            "cut": "Cut 1 on fold"
-          },
-          "backLeft": {
-            "piece": "bodiceBack",
-            "mirror": true,
-            "cut": "Cut 1"
-          },
-          "backRight": {
-            "piece": "bodiceBack",
-            "cut": "Cut 1"
-          },
-          "sleeve": {
-            "piece": "sleeve",
-            "cut": "Cut 2 (mirror)"
+            "label": "Sleeve hem",
+            "value": 12.5,
+            "showIf": {
+              "sleeve": "set"
+            },
+            "group": "Sleeve"
           }
         }
       },
-      "skirt": {
-        "name": "A-line skirt",
-        "description": "Waist-to-hem skirt block with one dart per panel and a controlled hem flare. No sleeve.",
+      "bottom": {
+        "name": "Bottom",
+        "builder": "bottom",
+        "sleeve": false,
         "options": {
+          "cut": {
+            "label": "Cut",
+            "type": "choice",
+            "value": "panel",
+            "choices": [
+              {
+                "value": "panel",
+                "label": "Panel"
+              },
+              {
+                "value": "sector",
+                "label": "Sector (circle)"
+              }
+            ],
+            "group": "Skirt"
+          },
           "length": {
-            "label": "Skirt length",
-            "value": 24
+            "label": "Length",
+            "value": 24,
+            "group": "Skirt"
           },
-          "hemOffset": {
-            "label": "Hem flare",
-            "value": 2.5
-          }
-        },
-        "slots": {
-          "front": {
-            "piece": "skirtFront",
-            "cut": "Cut 1 on fold"
+          "silhouette": {
+            "label": "Silhouette",
+            "type": "choice",
+            "value": "aline",
+            "choices": [
+              {
+                "value": "pencil",
+                "label": "Pencil (tapered)",
+                "flare": -2
+              },
+              {
+                "value": "hline",
+                "label": "H-line (straight)",
+                "flare": 0
+              },
+              {
+                "value": "aline",
+                "label": "A-line",
+                "flare": 6
+              },
+              {
+                "value": "flared",
+                "label": "Flared",
+                "flare": 14
+              }
+            ],
+            "showIf": {
+              "cut": "panel"
+            },
+            "group": "Skirt"
           },
-          "backLeft": {
-            "piece": "skirtBack",
-            "mirror": true,
-            "cut": "Cut 1"
+          "flareExtra": {
+            "label": "Hem width ±",
+            "value": 0,
+            "showIf": {
+              "cut": "panel"
+            },
+            "group": "Skirt",
+            "tip": "Extra hem width for half the garment (− tapers)"
           },
-          "backRight": {
-            "piece": "skirtBack",
-            "cut": "Cut 1"
-          }
-        }
-      },
-      "gown": {
-        "name": "Gown dress",
-        "description": "The bodice block extended into a long, flared skirt, with a long sleeve.",
-        "options": {
-          "length": {
-            "label": "Length below waist",
-            "value": 40
+          "skirtAngle": {
+            "label": "Skirt angle",
+            "value": 180,
+            "unit": "deg",
+            "min": 10,
+            "max": 360,
+            "step": 5,
+            "showIf": {
+              "cut": "sector"
+            },
+            "group": "Skirt"
           },
-          "hemOffset": {
-            "label": "Hem flare",
-            "value": 9
+          "sectorSpread": {
+            "label": "Widening",
+            "type": "choice",
+            "value": "off",
+            "group": "Skirt",
+            "choices": [
+              {
+                "value": "off",
+                "label": "Off"
+              },
+              {
+                "value": "on",
+                "label": "On"
+              }
+            ],
+            "showIf": {
+              "cut": "sector"
+            }
           },
-          "sleeveLength": {
-            "label": "Sleeve length",
-            "value": 23
+          "sectorEase": {
+            "label": "Widening ease",
+            "value": 12,
+            "group": "Skirt",
+            "showIf": {
+              "cut": "sector",
+              "sectorSpread": "on"
+            },
+            "tip": "Extra width across the whole skirt"
           },
-          "sleeveHem": {
-            "label": "Sleeve hem width",
-            "value": 9
-          }
-        },
-        "slots": {
-          "front": {
-            "piece": "bodiceFront",
-            "cut": "Cut 1 on fold"
-          },
-          "backLeft": {
-            "piece": "bodiceBack",
-            "mirror": true,
-            "cut": "Cut 1"
-          },
-          "backRight": {
-            "piece": "bodiceBack",
-            "cut": "Cut 1"
-          },
-          "sleeve": {
-            "piece": "sleeve",
-            "cut": "Cut 2 (mirror)"
+          "waistEase": {
+            "label": "Waist ease",
+            "value": 0.5,
+            "showIf": {
+              "cut": "sector"
+            },
+            "group": "Skirt"
           }
         }
       }
@@ -739,107 +1267,123 @@
             "text": "B/12",
             "value": "neckW",
             "x": "neckW/2",
-            "y": "-0.45"
+            "y": "-0.45",
+            "note": "Front neck width."
           },
           {
             "text": "B/12 + ¼",
             "value": "neckD",
             "x": "-0.35",
             "y": "neckD",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Front neck depth."
           },
           {
             "text": "drop",
             "value": "shDrop",
             "x": "shX + 0.3",
             "y": "shDrop/2 + 0.1",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Shoulder slope."
           },
           {
             "text": "Shoulder W/2",
             "value": "shX",
             "x": "shX/2 + 0.9",
-            "y": "shDrop + 1"
+            "y": "shDrop + 1",
+            "note": "Places the shoulder point."
           },
           {
             "text": "Back W/2",
             "value": "chestX",
             "x": "chestX - 0.3",
             "y": "yBust*0.6",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Chest-width guide; its ⅔ point is the armhole’s deepest point."
           },
           {
             "text": "½ + Back L/2",
             "value": "yBust",
             "x": "-0.35",
             "y": "yBust",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Bust / underarm line."
           },
           {
             "text": "B/4 + ½",
             "value": "bustX",
             "x": "bustX/2",
-            "y": "yBust - 0.3"
+            "y": "yBust - 0.3",
+            "note": "Bust width to the side seam."
           },
           {
             "text": "BPL + ¼",
             "value": "bpY",
             "x": "-0.35",
             "y": "bpY",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Bust point height."
           },
           {
             "text": "BPW/2",
             "value": "bpX",
             "x": "bpX/2",
-            "y": "bpY - 0.3"
+            "y": "bpY - 0.3",
+            "note": "Bust point from centre front; waist dart and princess line run through it."
           },
           {
             "text": "front waist +1½",
             "value": "yWaist - yWaistBack",
             "x": "-0.35",
             "y": "yWaist",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Extra front length for the bust (same as the side dart)."
           },
           {
             "text": "W/4 + 2",
             "value": "waistX",
             "x": "(bpX + dartHalf + waistX)/2",
-            "y": "yWaist - 0.3"
+            "y": "yWaist - 0.3",
+            "note": "Waist width, dart included."
           },
           {
             "text": "dart ¾ + ¾",
             "value": "dartHalf*2",
             "x": "bpX + dartHalf + 0.3",
             "y": "yWaist + 1.2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Waist dart intake."
           },
           {
             "text": "hip length",
             "value": "min(HL, length)",
             "x": "hipX + 0.35",
             "y": "(yWaist + yHip)/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Waist to hip line."
           },
           {
             "text": "H/4 + ½",
             "value": "hipX",
             "x": "hipX/2",
-            "y": "yHip - 0.3"
+            "y": "yHip - 0.3",
+            "note": "Hip width."
           },
           {
             "text": "length",
             "value": "length",
             "x": "0.35",
             "y": "yWaist + length*0.75",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Below the waist to the hem."
           },
           {
             "text": "side dart ¾ + ¾",
             "value": "sideDartHalf*2",
             "x": "P.sdMid.x + 0.35",
             "y": "P.sdMid.y",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Side dart intake; closed in princess styles."
           }
         ],
         "outline": [
@@ -1147,86 +1691,99 @@
             "text": "B/12",
             "value": "neckW",
             "x": "neckW/2",
-            "y": "-neckRise - 0.45"
+            "y": "-neckRise - 0.45",
+            "note": "Back neck width."
           },
           {
             "text": "⅝",
             "value": "neckRise",
             "x": "neckW + 0.3",
             "y": "-neckRise/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Back neck rise."
           },
           {
             "text": "½ Shoulder W",
             "value": "shX",
             "x": "shX/2 + 1",
-            "y": "0.75"
+            "y": "0.75",
+            "note": "Places the shoulder point."
           },
           {
             "text": "½ Back W",
             "value": "backHalfW",
             "x": "backHalfW - 0.3",
             "y": "yBust*0.55",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Back-width guide for the armhole."
           },
           {
             "text": "½ + Back L/2",
             "value": "yBust",
             "x": "-0.35",
             "y": "yBust",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Bust / underarm line."
           },
           {
             "text": "B/4 − ½",
             "value": "bustX",
             "x": "bustX/2",
-            "y": "yBust - 0.3"
+            "y": "yBust - 0.3",
+            "note": "Bust width to the side seam."
           },
           {
             "text": "Back length",
             "value": "yWaist",
             "x": "-0.35",
             "y": "yWaist",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Neck to waist."
           },
           {
             "text": "W/4 + ½ + dart",
             "value": "waistX",
             "x": "(dartX + waistX)/2 + 0.6",
-            "y": "yWaist - 0.3"
+            "y": "yWaist - 0.3",
+            "note": "Waist width, dart included."
           },
           {
             "text": "BPW/2",
             "value": "dartX",
             "x": "dartX/2",
-            "y": "yWaist + 0.7"
+            "y": "yWaist + 0.7",
+            "note": "Back dart position; the back princess line runs through it."
           },
           {
             "text": "dart ½ + ½",
             "value": "dartW",
             "x": "dartX + dartW/2 + 0.3",
             "y": "yWaist + 1.6",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Back waist dart intake."
           },
           {
             "text": "hip length",
             "value": "min(HL, length)",
             "x": "hipX + 0.35",
             "y": "(yWaist + yHip)/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Waist to hip line."
           },
           {
             "text": "H/4 − ½",
             "value": "hipX",
             "x": "hipX/2",
-            "y": "yHip - 0.3"
+            "y": "yHip - 0.3",
+            "note": "Hip width."
           },
           {
             "text": "length",
             "value": "length",
             "x": "0.35",
             "y": "yWaist + length*0.75",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Below the waist to the hem."
           }
         ],
         "outline": [
@@ -1258,7 +1815,7 @@
           {
             "edge": "centerBack",
             "d": "Z",
-            "sa": "saCB"
+            "sa": "saSide"
           }
         ],
         "marks": [
@@ -1463,26 +2020,30 @@
             "value": "capH",
             "x": "-hw - 0.35",
             "y": "capH/2",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Bust ÷ 6 − ½. Height of the sleeve cap."
           },
           {
             "text": "Upper arm + 2",
             "value": "bicep",
             "x": "0",
-            "y": "capH - 0.3"
+            "y": "capH - 0.3",
+            "note": "Bicep width with ease."
           },
           {
             "text": "sleeve length",
             "value": "SLen",
             "x": "0.35",
             "y": "capH + (SLen - capH)/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Shoulder to hem."
           },
           {
             "text": "hem",
             "value": "sleeveHem",
             "x": "0",
-            "y": "SLen + 0.6"
+            "y": "SLen + 0.6",
+            "note": "Sleeve hem width."
           },
           {
             "text": "back",
@@ -1634,54 +2195,61 @@
             "text": "W/4 + ¼ + dart",
             "value": "waistX",
             "x": "waistX/2",
-            "y": "-raise - 0.5"
+            "y": "-raise - 0.5",
+            "note": "Front waist width, dart included."
           },
           {
             "text": "raise",
             "value": "raise",
             "x": "waistX + 0.3",
             "y": "-raise/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Side waist lift."
           },
           {
             "text": "dart",
             "value": "dartW",
             "x": "dartX",
-            "y": "dartLen + 0.6"
+            "y": "dartLen + 0.6",
+            "note": "Front dart intake."
           },
           {
             "text": "hip length",
             "value": "yHip",
             "x": "-0.35",
             "y": "yHip",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Waist to hip line."
           },
           {
             "text": "H/4 + ½",
             "value": "hipX",
             "x": "hipX/2",
-            "y": "yHip - 0.3"
+            "y": "yHip - 0.3",
+            "note": "Hip width."
           },
           {
             "text": "length",
             "value": "length",
             "x": "0.35",
             "y": "(yHip + yHem)/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Skirt length."
           },
           {
             "text": "flare",
             "value": "hemOffset",
             "x": "hemX + 0.3",
             "y": "yHem - 0.4",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Hem flare at the side."
           }
         ],
         "outline": [
           {
             "edge": "waist",
             "d": "M CFW Q wc WS",
-            "sa": "saWaist"
+            "sa": "saUpper"
           },
           {
             "edge": "side",
@@ -1828,54 +2396,61 @@
             "text": "W/4 − ¼ + dart",
             "value": "waistX",
             "x": "waistX/2",
-            "y": "-raise - 0.5"
+            "y": "-raise - 0.5",
+            "note": "Back waist width, dart included."
           },
           {
             "text": "CB drop",
             "value": "cbDrop",
             "x": "-0.35",
             "y": "cbDrop",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Centre back waist drop."
           },
           {
             "text": "dart",
             "value": "dartW",
             "x": "dartX",
-            "y": "dartLen + 0.6"
+            "y": "dartLen + 0.6",
+            "note": "Back dart intake."
           },
           {
             "text": "hip length",
             "value": "yHip",
             "x": "-0.35",
             "y": "yHip",
-            "anchor": "end"
+            "anchor": "end",
+            "note": "Waist to hip line."
           },
           {
             "text": "H/4 − ½",
             "value": "hipX",
             "x": "hipX/2",
-            "y": "yHip - 0.3"
+            "y": "yHip - 0.3",
+            "note": "Hip width."
           },
           {
             "text": "length",
             "value": "length",
             "x": "0.35",
             "y": "(yHip + yHem)/2",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Skirt length."
           },
           {
             "text": "flare",
             "value": "hemOffset",
             "x": "hemX + 0.3",
             "y": "yHem - 0.4",
-            "anchor": "start"
+            "anchor": "start",
+            "note": "Hem flare at the side."
           }
         ],
         "outline": [
           {
             "edge": "waist",
             "d": "M CBW Q wc WS",
-            "sa": "saWaist"
+            "sa": "saUpper"
           },
           {
             "edge": "side",
@@ -1890,7 +2465,7 @@
           {
             "edge": "centerBack",
             "d": "Z",
-            "sa": "saCB"
+            "sa": "saSide"
           }
         ],
         "dims": [
@@ -1937,27 +2512,20 @@
       {
         "id": "saUpper",
         "label": "Above underarm",
+        "note": "Neckline & armhole",
         "default": 0.5
       },
       {
         "id": "saSide",
-        "label": "Below underarm",
+        "label": "Side",
+        "note": "Side & princess seams",
         "default": 1
       },
       {
         "id": "saHem",
         "label": "Hem",
-        "default": 1
-      },
-      {
-        "id": "saCB",
-        "label": "Centre back",
-        "default": 1
-      },
-      {
-        "id": "saWaist",
-        "label": "Skirt waist",
-        "default": 0.5
+        "note": "Skirt / top hem",
+        "default": 1.5
       }
     ]
   }

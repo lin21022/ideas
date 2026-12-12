@@ -2150,6 +2150,263 @@ img.lace-corner {
   max-width:300px
 }
 
+/* ===== Garment builders: sleeve block, choices, grain line ===== */
+.pm-side { grid-column:2; grid-row:1 / span 2 }
+.draft-block, .sleeve-block { grid-column:1 }
+.sleeve-block[hidden] { display:none }
+#sleeveGrid {
+  display:grid;
+  grid-template-columns:minmax(0,560px);
+  justify-content:center;
+  margin-top:16px
+}
+#sleeveGrid .piece-card {
+  display:flex;
+  flex-direction:column;
+  background:var(--white);
+  border:1px solid var(--line)
+}
+#sleeveGrid .piece-card header {
+  height:60px;
+  padding:10px 14px;
+  border-bottom:1px solid var(--line-soft);
+  overflow:hidden
+}
+#sleeveGrid .piece-card h4 {
+  margin:0 0 4px;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:20px;
+  line-height:1.1
+}
+#sleeveGrid .piece-card small {
+  display:block;
+  font-size:10.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted)
+}
+#sleeveGrid .piece-card svg {
+  width:100%;
+  height:520px;
+  display:block;
+  touch-action:none;
+  user-select:none
+}
+#sleeveGrid .piece-tools {
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:0 8px;
+  border-top:1px solid var(--line-soft)
+}
+#pieceGrid > .piece-error { grid-column:1 / -1; min-height:200px }
+.d-grain {
+  fill:none;
+  stroke:#8a9a9d;
+  stroke-width:1;
+  stroke-dasharray:14 4 2 4;
+  vector-effect:non-scaling-stroke
+}
+.draft-key .k-grain:before {
+  border-top:1px dashed #8a9a9d
+}
+.measure select { cursor:pointer; font-size:17px }
+.calc-summary summary { color:var(--blue-deep) }
+@media(max-width:1180px) {
+  .pm-side, .draft-block, .sleeve-block { grid-column:auto; grid-row:auto }
+  #sleeveGrid .piece-card svg { height:440px }
+}
+
+/* Draft process lines */
+.d-process { fill:none; stroke:#2f78a8; stroke-width:1.7; vector-effect:non-scaling-stroke }
+.d-proc-cut { fill:none; stroke:#2f78a8; stroke-width:1.4; stroke-dasharray:7 4; vector-effect:non-scaling-stroke }
+.d-pmark { fill:#fff; stroke:#2f78a8; stroke-width:1.4; vector-effect:non-scaling-stroke }
+.d-plabel { fill:#2f78a8; font-family:var(--sans); font-weight:500 }
+.draft-key .k-process:before { border-top:2px solid #2f78a8 }
+
+#pieceGrid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#pieceGrid .piece-card.is-draft { grid-column:span 2 }
+#pieceGrid .piece-card.is-draft svg { height:760px }
+#pieceGrid.single .piece-card.is-draft { grid-column:1 / -1 }
+#pieceGrid .piece-card.is-draft header { background:linear-gradient(90deg,#eef4f8,transparent) }
+@media(max-width:1180px) { #pieceGrid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:700px) { #pieceGrid { grid-template-columns:1fr } #pieceGrid .piece-card.is-draft { grid-column:auto } #pieceGrid .piece-card.is-draft svg { height:560px } }
+
+/* ===== Project cards with front-view thumbnails ===== */
+.project-bar { display:block; padding:16px 22px 18px }
+.project-cards {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:12px;
+  margin-top:10px
+}
+.project-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:10px 8px 12px;
+  background:var(--white);
+  border:1px solid var(--line-soft);
+  cursor:pointer;
+  transition:border-color .2s, box-shadow .2s, transform .2s
+}
+.project-card:hover { border-color:var(--blue-mid); transform:translateY(-2px) }
+.project-card.active { border-color:var(--blue-deep); box-shadow:0 0 0 1px var(--blue-deep), 0 10px 24px rgba(71,112,138,.14) }
+.project-thumb { display:block; width:100%; height:170px }
+.project-thumb .sketch { width:100%; height:100% }
+.project-name {
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.2;
+  text-align:center;
+  color:var(--ink)
+}
+.project-card.active .project-name { color:var(--blue-deep); font-style:italic }
+
+/* ===== Garment design block ===== */
+.options-block { margin-bottom:22px }
+.options-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:26px;
+  align-items:start
+}
+.opt-row {
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:20px;
+  padding:16px 0;
+  border-top:1px solid var(--line-soft)
+}
+.opt-row:first-child { border-top:0; padding-top:4px }
+.opt-illus {
+  margin:0;
+  height:170px;
+  background:linear-gradient(180deg,#f6f9fb,#eef4f7);
+  border:1px solid var(--line-soft)
+}
+.opt-illus .sketch { width:100%; height:100% }
+.opt-row-title {
+  margin:2px 0 10px;
+  font-family:var(--serif);
+  font-size:21px;
+  font-style:italic;
+  color:var(--blue-deep)
+}
+.opt-fields {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px 18px
+}
+.opt-num {
+  display:inline-grid;
+  place-items:center;
+  width:17px;
+  height:17px;
+  margin-right:6px;
+  border-radius:50%;
+  background:var(--blue-deep);
+  color:#fff;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0;
+  vertical-align:1px
+}
+.front-preview {
+  position:sticky;
+  top:160px;
+  margin:0;
+  padding:12px 14px 14px;
+  background:linear-gradient(180deg,#f6f9fb,#edf3f7);
+  border:1px solid var(--line-soft)
+}
+.front-preview-art { height:440px }
+.front-preview-art .sketch { width:100%; height:100% }
+.front-preview figcaption { margin-top:6px; font-size:11.5px; color:var(--muted); text-align:center }
+
+/* Sketch drawing */
+.sketch .sk-form > * { fill:#e6edf1; stroke:#cbd7de; stroke-width:.8; vector-effect:non-scaling-stroke }
+.sketch .sk-garment { fill:#fdfefe; stroke:#26343e; stroke-width:1.3; stroke-linejoin:round; vector-effect:non-scaling-stroke }
+.sketch .sk-hl-fill { fill:#dcebf4 }
+.sketch .sk-hl-soft { fill:#f1f7fb }
+.sketch .sk-line { fill:none; stroke:#26343e; stroke-width:1; vector-effect:non-scaling-stroke }
+.sketch .sk-thin { stroke:#9a7480; stroke-width:.9 }
+.sketch .sk-fold { fill:none; stroke:#9fb1bc; stroke-width:.8; vector-effect:non-scaling-stroke }
+.sketch .sk-hl { stroke:#2f78a8; stroke-width:2.4 }
+.sketch .sk-arrow { fill:none; stroke:#2f78a8; stroke-width:1.2; vector-effect:non-scaling-stroke }
+.sketch .sk-arrowhead { fill:#2f78a8 }
+.sketch .sk-dot { fill:#2f78a8; stroke:#fff; stroke-width:1; vector-effect:non-scaling-stroke }
+.sketch .sk-badge circle { fill:#2f78a8; stroke:#fff; stroke-width:1; vector-effect:non-scaling-stroke }
+.sketch .sk-badge text { fill:#fff; text-anchor:middle; font-family:var(--sans); font-weight:500 }
+
+/* ===== Calculation notes ===== */
+.calc-item { border-top:1px solid var(--line-soft); padding:8px 0 }
+.calc-item .calc-row { border-top:0; padding:0 }
+.calc-note {
+  margin-top:3px;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--muted)
+}
+.measure-sub { grid-template-columns:1fr }
+
+@media(max-width:1180px) {
+  .project-cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .options-layout { grid-template-columns:1fr }
+  .front-preview { position:static }
+}
+@media(max-width:700px) {
+  .project-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .opt-row { grid-template-columns:110px minmax(0,1fr); gap:12px }
+  .opt-illus { height:140px }
+  .opt-fields { grid-template-columns:1fr }
+}
+
+/* ===== Sketch style matched to the project illustrations ===== */
+.sketch .sk-paper { fill:#fcf6ef }
+.sketch .sk-skin { fill:#f2dcc8; stroke:#cfae94; stroke-width:.7; vector-effect:non-scaling-stroke }
+.sketch .sk-hair { fill:#b8b0a6; stroke:#8f867c; stroke-width:.6; vector-effect:non-scaling-stroke }
+.sketch .sk-shoe { fill:#f4efe9; stroke:#bdb2a7; stroke-width:.6; vector-effect:non-scaling-stroke }
+.sketch .sk-shadow { fill:rgba(120,105,95,.14); stroke:none }
+.sketch .sk-garment { fill:url(#skCloth); stroke:#2b3640; stroke-width:1.15 }
+.sketch .sk-hl-fill { fill:#bcd5e6 }
+.sketch .sk-hl-soft { fill:#cfe0ec }
+.sketch .sk-line { stroke:#2b3640; stroke-width:1.05 }
+.sketch .sk-thin { stroke:#4a5862; stroke-width:.8 }
+.sketch .sk-fold { stroke:#a4b1bb; stroke-width:.7 }
+.sketch .sk-qband { fill:none; stroke:rgba(47,120,168,.35); stroke-width:6; stroke-linecap:round; vector-effect:non-scaling-stroke }
+.sketch .sk-qhit { fill:transparent; cursor:grab }
+.sketch .sk-qdot { fill:#2f78a8; stroke:#fff; stroke-width:1.6; vector-effect:non-scaling-stroke; cursor:grab }
+.sketch .sk-qdot:hover { fill:#1f5f8a }
+.opt-illus, .front-preview { background:#fcf6ef; border-color:#eadfd3 }
+
+/* Project cards: the illustrations */
+.project-thumb { height:210px; overflow:hidden; background:#fcf6ef }
+.project-thumb img { width:100%; height:100%; object-fit:contain; display:block }
+.project-card { padding:0 0 12px; overflow:hidden }
+.project-card .project-name { padding:0 6px }
+
+/* Princess point slider */
+.measure-range { grid-column:span 2 }
+.range-wrap { display:flex; align-items:center; gap:10px; margin-top:6px }
+.range-wrap span { font-family:var(--serif); font-size:18px; color:var(--muted) }
+.range-wrap input[type=range] { flex:1; accent-color:var(--blue-deep); cursor:pointer; border:0; padding:0 }
+.measure-range output { display:block; margin-top:4px; font-size:12px; color:var(--blue-deep); letter-spacing:.04em }
+
+/* ===== Section bar: a little taller, smaller text and buttons ===== */
+.topbar { height:82px; padding-top:28px }
+.crumb-index { font-size:10px; letter-spacing:.24em }
+.crumb-title { font-size:19px }
+.top-actions .pill { padding:4px 11px; font-size:9px; letter-spacing:.14em }
+.canvas-card { top:166px; height:min(860px,calc(100vh - 186px)) }
+.pm-side { top:166px }
+.front-preview { top:170px }
+.calc-block { max-height:calc(100vh - 182px) }
+
 /* Three Rooms, One Dream：位置 */
 .chapters {
   padding-top:120px;          /* 標題離上方（封面）的距離：數字越大，整段越往下 */
@@ -2161,3 +2418,89 @@ img.lace-corner {
 .chapters-head h2 {
   margin-top:14px;           /* 標題和上面小字「THE ATELIER」的距離 */
 }
+
+/* ===== Garment design: illustrations with numbered markers ===== */
+.opt-row { grid-template-columns:220px minmax(0,1fr); gap:26px; padding:20px 0 }
+.opt-illus { height:220px; overflow:hidden; background:#fcf6ef; border:1px solid #eadfd3 }
+.opt-illus .illus { width:100%; height:100%; display:block }
+.illus .il-paper { fill:#fcf6ef }
+.illus .il-arrow { fill:none; stroke:#2f78a8; stroke-width:1.6; vector-effect:non-scaling-stroke }
+.illus .il-head { fill:#2f78a8 }
+.illus .il-lead { stroke:#2f78a8; stroke-width:1; stroke-dasharray:3 2; vector-effect:non-scaling-stroke }
+.illus .il-dot { fill:#2f78a8; stroke:#fff; stroke-width:1.5; vector-effect:non-scaling-stroke }
+.illus .il-badge circle { fill:#2f78a8; stroke:#fff; stroke-width:1.5; vector-effect:non-scaling-stroke }
+.illus .il-badge text { fill:#fff; text-anchor:middle; font-family:var(--sans); font-weight:600 }
+/* Row titles: same style as the "Seam allowance" heading, in bold */
+.opt-row-title {
+  margin:0 0 12px;
+  font-family:var(--sans);
+  font-style:normal;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink)
+}
+.front-preview-art { height:auto }
+.front-preview-art img { display:block; width:100%; height:auto; max-height:560px; object-fit:contain; margin:0 auto }
+.front-preview figcaption { display:none }
+.front-preview { padding:12px 14px }
+/* Fractions on the slider: one font, one style */
+.frac { font-family:var(--serif); font-size:17px; font-style:normal; letter-spacing:0; white-space:nowrap; color:var(--muted) }
+.frac sup, .frac sub { font-size:.72em; line-height:0 }
+.frac sup { vertical-align:.45em }
+.frac sub { vertical-align:-.15em }
+.measure label i .frac { font-size:13px }
+.range-wrap span { font-size:inherit }
+
+/* ===== Project cards: one row that scrolls left–right ===== */
+.project-cards {
+  display:flex;
+  flex-wrap:nowrap;
+  gap:14px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  padding:4px 2px 12px;
+  scrollbar-width:thin
+}
+.project-card { flex:0 0 190px; scroll-snap-align:start }
+@media(max-width:700px) {
+  .project-card { flex-basis:150px }
+  .opt-row { grid-template-columns:130px minmax(0,1fr); gap:14px }
+  .opt-illus { height:150px }
+}
+.range-wrap .frac { font-size:19px; color:var(--muted) }
+.measure label i .frac { font-size:14px; color:var(--muted) }
+.front-preview .panel-subhead { margin-top:0; padding-top:0; border-top:0 }
+.frac, .range-wrap .frac, .measure label i .frac { font-family:var(--sans); font-size:13px; font-weight:500; letter-spacing:.04em; color:var(--muted) }
+.range-wrap .frac { font-size:14px }
+#seamGrid { grid-template-columns:repeat(3,minmax(0,220px)) !important }
+#seamGrid .measure label i { display:block; margin-top:3px; font-style:normal; font-size:11px; letter-spacing:.04em; text-transform:none; color:var(--blue-deep) }
+
+/* ===== Detail design: compact, fits one screen ===== */
+.opt-row { grid-template-columns:118px minmax(0,1fr); gap:18px; padding:9px 0; align-items:center }
+.opt-row:first-child { padding-top:2px }
+.opt-illus { height:112px }
+.opt-row-title { margin:0 0 6px }
+.front-preview { position:sticky; top:170px; padding:10px 10px 8px }
+.front-preview .panel-subhead { margin-bottom:4px; font-size:11px }
+.front-preview-art img { max-height:min(440px, calc(100vh - 330px)) }
+.options-block { max-height:none }
+
+/* Detail design: one column (front view removed) */
+.options-layout { grid-template-columns:1fr }
+
+/* Draft / pattern pieces: each window fits the screen height (no scrolling to see a whole piece) */
+#pieceGrid .piece-card svg,
+#pieceGrid .piece-card.is-draft svg,
+#pieceGrid.single .piece-card svg,
+#sleeveGrid .piece-card svg { height:max(320px, calc(100vh - 300px)) }
+@media(max-width:700px) {
+  #pieceGrid .piece-card svg, #pieceGrid .piece-card.is-draft svg, #sleeveGrid .piece-card svg { height:min(520px, calc(100vh - 260px)) }
+}
+
+/* Detail design fields: same boxes as the rest of the page, labels on one line */
+.opt-fields { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px }
+.opt-fields .measure label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.opt-fields .measure-range { grid-column:span 2 }
